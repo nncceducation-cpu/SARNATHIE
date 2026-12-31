@@ -330,7 +330,7 @@ function render(){
  renderSteps()}
 function startQuiz(){allow=new Set();pending=null;notes=[];quiz={order:QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5),i:0,pick:{},checked:false,right:0,done:0};setStep('observe');render()}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i==-2)return startQuiz();quiz=null;pi=i;notes=[];allow=new Set();pending=null;S=JSON.parse(JSON.stringify(PRESET[i].s));setStep('observe');render()};
-$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s=='tool'){suckTool=suckTool=='finger'?'soother':'finger';renderSteps()}else if(b.dataset.s=='auto'){auto=!auto;step='observe';stepT0=performance.now();renderSteps()}else setStep(b.dataset.s)};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s=='tool'){suckTool=suckTool=='finger'?'soother':'finger';stepT0=performance.now();renderSteps()}else if(b.dataset.s=='auto'){auto=!auto;step='observe';stepT0=performance.now();renderSteps()}else setStep(b.dataset.s)};
 $('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.q=='check'){const s=view();quiz.checked=true;quiz.done++;if(stage({...quiz.pick,v:{loc:'alert'}}).g==stage(s).g||KEYS.every(k=>quiz.pick[k]==s[k]))quiz.right++}
  else if(b.dataset.q=='next'){if(quiz.i==QUIZ.length-1)return startQuiz();quiz.i++;quiz.pick={};quiz.checked=false;setStep('observe')}
@@ -367,7 +367,10 @@ $('baby').innerHTML=`<defs><linearGradient id="GL" x1="0" x2="1"><stop offset="0
 <text id="biteT" x="150" y="150" text-anchor="end">bite</text>
 <circle id="elb" r="4.5" fill="var(--acc)" stroke="#fff" stroke-width="1.5"/>
 </g>
-<g id="hP">${hPoint}</g><g id="hG">${hGrasp}</g>
+<defs><clipPath id="lipClip" clipPathUnits="userSpaceOnUse"><path id="lipCut" d="M-60 -20H60V240H-60Z"/></clipPath></defs>
+<g id="oralSeal"><ellipse rx="8.5" ry="5.1" fill="#bf655d"/><ellipse rx="6.35" ry="3.85" fill="#642d33"/></g>
+<g id="hP"><g clip-path="url(#lipClip)">${hPoint}</g></g>
+<g id="lipEdge"><path d="M-8 -.8Q-4 -4.6 0 -3.3Q4 -4.6 7 -.6" stroke="#c66b62" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M-7.9 0Q-6.2 4 -1.1 4.1" fill="none" stroke="#e28a7c" stroke-linecap="round" stroke-width="1.6"/></g><g id="hG">${hGrasp}</g>
 <circle id="rip" fill="none" stroke="var(--acc)" stroke-width="3"/>
 <g id="inset" transform="translate(286 16)"><rect width="104" height="86" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="52" y="15" text-anchor="middle" style="fill:var(--mute);font-size:9.5px">side view</text>
 <circle cx="14" cy="64" r="9" fill="var(--sk2)" stroke="var(--edge)"/><path d="M22 66H66" stroke="var(--sk2)" stroke-width="13" stroke-linecap="round"/><path id="inT" stroke="var(--sk2)" stroke-width="9" stroke-linecap="round"/><path id="inS" stroke="var(--sk2)" stroke-width="7" stroke-linecap="round"/><path id="inA" fill="none" stroke="var(--acc)" stroke-width="1.6"/><text id="inX" x="98" y="80" text-anchor="end" style="font-size:13px">90°</text></g>`;
@@ -654,7 +657,7 @@ function caption(s,tau){const q=quiz&&!quiz.checked,c=(t,f,h)=>`<b>${t}</b> ${q?
   if(tau<5)return c('Tone, scarf sign: the arm is drawn across the chest.',['The elbow reaches the midline but does not cross it, then recoils (normal).','The elbow crosses the midline with little resistance (hypotonia).'+nr,'The arm wraps across like a scarf with no resistance (flaccid).'+nr,'The arm barely moves (rigid).'][T],'Where does the elbow stop relative to the dashed midline, and does the arm recoil?');
   if(tau<10)return c('Tone, popliteal angle: thigh on the abdomen, knee extended.',['About 90°, with recoil (normal).','Wide, about 140° (hypotonia).'+nr,'The knee extends fully, about 180° (flaccid).'+nr,'The knee will not extend (rigid).'][T],'Read the angle in the side view; does the leg recoil?');
   return c('Tone, heel to ear: the foot is drawn toward the same-side ear.',['Resistance limits the upward movement.','The leg moves farther toward the head (hypotonia).'+nr,'The leg lifts with minimal resistance (flaccid).'+nr,'The leg cannot be flexed up (rigid).'][T],'How far does the foot travel, and does the leg recoil?')}
- if(step=='suck')return c('Suck: '+(suckTool=='finger'?'gloved little finger on the palate.':'soother in the mouth.'),['Vigorous, rhythmic sucking.','Weak, poorly sustained suck with occasional biting.','No suck.'][s.suck-1],'Judge the strength and rhythm of sucking.');
+ if(step=='suck')return c((s.resp===3?'Isolated reflex demonstration (airway equipment hidden). ':'')+(suckTool=='finger'?'Suck with a gloved finger.':'Suck with a soother.'),['Vigorous, rhythmic sucking.','Weak, poorly sustained suck with occasional biting.','No suck.'][s.suck-1],'Judge the strength and rhythm of sucking.');
  if(step=='moro')return c('Moro: head and shoulders supported, then released a short way.',['Complete: arms abduct and extend with hands opening, then adduct and flex; the infant may cry.','Incomplete: partial abduction only.','Absent: no response.'][s.moro-1],'Watch the arms and hands after the release.');
  return c('Pupils: penlight to each eye.',s.pup==1?'Normal size with brisk constriction.':s.pup==2?'Constricted, still reacting.':{fixed:'Dilated and non-reactive.',skew:'Skew deviation of the eyes.',var:'Unequal in size and non-reactive.'}[s.v.pup]||'Dilated and non-reactive.','Use the close-up below the baby.')}
 
@@ -726,15 +729,43 @@ function animateExam(s,step,t,tau,T,coma){
  const suckOn=step=='suck'&&tau>.9&&tau<5.9,vent=s.resp==3,bite=suckOn&&s.suck==2&&tau%4.4>2.3&&tau%4.4<3;
  const pulse=!suckOn?0:s.suck==1?(tau%2<1.55?.5+.5*Math.sin(6.283*2.2*tau):0):s.suck==2?(tau%4.4<1.6?.35*(.5+.5*Math.sin(6.283*.9*tau)):0):0;
  const open=cry?0:sm(eyeO,.02,.8);
- const crying=cry&&!vent;
- E.drawBody(out,rs,{shift:roll*.82,bob:crying?.65*Math.sin(11*t):.18*rs,gaze:fe*2.2*Math.sin(t*.83)+1.15*br,open,cry:crying,suck:suckOn&&!vent&&s.suck<3&&!bite,pulse,jaw:crying?2+1.6*Math.sin(11*t):pulse});
- show(E.suckw,false);show(E.ett,vent);show(E.biteT,bite);
+ const crying=cry&&!vent&&step!=='suck';
+ E.drawBody(out,rs,{shift:roll*.82,bob:crying?.65*Math.sin(11*t):.18*rs,gaze:fe*2.2*Math.sin(t*.83)+1.15*br,open,cry:crying,suck:suckOn&&s.suck<3&&!bite,pulse,jaw:crying?2+1.6*Math.sin(11*t):pulse});
+ show(E.suckw,false);show(E.ett,vent&&step!=='suck');show(E.biteT,bite);
  // examiner
- const sp=step=='suck'?sm(tau,.3,.9)-sm(tau,5.8,6.4):0,useS=step=='suck'&&suckTool=='soother';
- show(E.sooth,useS&&sp>.02);if(useS)place(E.sooth,200+(bite?1.5*Math.sin(t*40):0),mix(196,137.4+1.5*pulse,sp),0,1,1-.04*pulse),E.sooth.style.opacity=Math.min(1,sp*2);
- const pOn=step=='suck'?(useS?0:sp):stim;show(E.hP,pOn>.02);
- if(pOn>.02){if(step=='suck')place(E.hP,mix(250,205,pOn)+(bite?1.2*Math.sin(t*40):0),mix(170,137.4,pOn)+ty+1.5*pulse,-58,1,.78);
-  else{const fx=out.L.F[0],fy=out.L.F[1]+2,fl=tau>.95&&tau<1.3?3*Math.sin((tau-.95)*40):0;place(E.hP,mix(fx-46,fx,pOn)+fl,mix(fy+60,fy,pOn)-fl,36,1,.88)}E.hP.style.opacity=Math.min(1,pOn*2)}
+ const oral=step==='suck',useS=oral&&suckTool==='soother';
+ const approach=oral?sm(tau,.10,.60)-sm(tau,6,6.56):0;
+ const inside=oral?sm(tau,.58,.94)-sm(tau,5.67,6.04):0;
+ const opening=oral?sm(tau,.35,.60)-sm(tau,6.03,6.28):0;
+ const mxLip=200+.82*roll+.43*(fe*2.2*Math.sin(t*.83)+1.15*br);
+ const myLip=137.2+.18*rs+.8*pulse;
+ const squeeze=bite?.74:1-.09*pulse,ang=-56,fingerScale=.76;
+ show(E.oralSeal,opening>.01&&!useS);show(E.lipEdge,opening>.01&&!useS);
+ for(const e of [E.oralSeal,E.lipEdge]){
+  e.setAttribute('transform',`translate(${mxLip} ${myLip}) scale(${.96-.16*inside-.045*pulse} ${squeeze*opening})`);
+  e.style.opacity=opening
+ }
+ show(E.sooth,useS&&approach>.01);
+ if(useS){
+  place(E.sooth,mix(226,mxLip,approach),mix(190,myLip+2*(1-inside),approach),-13*(1-approach),1,.94-.045*pulse);
+  E.sooth.style.opacity=Math.min(1,approach*4)
+ }
+ const pOn=oral?(useS?0:approach):stim;show(E.hP,pOn>.01);
+ if(pOn>.01){
+  if(oral){
+   // Advance along the finger's own axis, keeping its entry point anchored at the lips.
+   const travel=inside*(19+2.2*pulse);
+   const dx=-Math.sin(ang*D)*fingerScale,dy=Math.cos(ang*D)*fingerScale;
+   place(E.hP,mix(266,mxLip,approach)-dx*travel,mix(184,myLip,approach)-dy*travel,ang,1,fingerScale);
+   const cut=travel-3.5-1.3*inside;
+   E.lipCut.setAttribute('d',`M-60 ${cut}H-6.5Q0 ${cut+3.6*inside} 6.5 ${cut+3*inside}H60V240H-60Z`)
+  }else{
+   E.lipCut.setAttribute('d','M-60 -20H60V240H-60Z');
+   const fx=out.L.F[0],fy=out.L.F[1]+2,fl=tau>.95&&tau<1.3?3*Math.sin((tau-.95)*40):0;
+   place(E.hP,mix(fx-46,fx,pOn)+fl,mix(fy+60,fy,pOn)-fl,36,1,.88)
+  }
+  E.hP.style.opacity=Math.min(1,pOn*3)
+ }
  const rp=step=='observe'?sm(tau,1,1.05)*(1-sm(tau,1.05,1.6)):0;show(E.rip,rp>.01);if(rp>.01){E.rip.setAttribute('cx',out.L.F[0]);E.rip.setAttribute('cy',out.L.F[1]);E.rip.setAttribute('r',6+22*sm(tau,1,1.6));E.rip.style.opacity=rp}
  const gOn=step=='tone'?hold:0;show(E.hG,gOn>.02);
  if(gOn>.02){const off=(1-gOn)*50;if(ph==0)place(E.hG,out.L.W[0]+off,out.L.W[1]+2,-96,1,.8);else place(E.hG,out.L.A[0]-off,out.L.A[1]+6,96,-1,.8);E.hG.style.opacity=Math.min(1,gOn*2)}
