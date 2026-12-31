@@ -99,7 +99,7 @@ details{font-size:13px;color:var(--mute)}details summary{cursor:pointer;font-wei
 <div id="note" aria-live="polite"></div>
 <div class="row" id="ctl"></div>
 <details><summary>How this page stages the exam</summary>
-<p>Six categories. Primitive reflexes takes the more abnormal of suck and Moro; autonomic system takes the most abnormal of heart rate, respiration and pupils. Moderate or severe encephalopathy needs abnormal findings (code 2 or 3) in at least three of the six categories; the majority decides between moderate and severe, and a tie is settled by level of consciousness. Abnormal findings in one or two categories, or a hyperalert or irritable infant, are shown as mild. A clinical seizure is flagged separately.</p><p>Findings that cannot coexist are prevented: when a choice contradicts another row (for example decerebrate posturing with normal tone or normal activity), the other row is moved to the nearest consistent finding and the reason is shown. Combinations that are possible but unusual are treated the same way by default; each one can be allowed with an explicit override, and the override can be removed again.</p></details>
+<p>Six categories. Primitive reflexes takes the more abnormal of suck and Moro; autonomic system takes the most abnormal of heart rate, respiration and pupils. Moderate or severe encephalopathy needs abnormal findings (code 2 or 3) in at least three of the six categories; the majority decides between moderate and severe, and a tie is settled by level of consciousness. Abnormal findings in one or two categories, or a hyperalert or irritable infant, are shown as mild. A clinical seizure is flagged separately.</p><p>Findings that cannot coexist are prevented: when a choice contradicts another row (for example decerebrate posturing with normal tone or normal activity), the other row is moved to the nearest consistent finding and the reason is shown. Combinations that are possible but unusual are treated the same way by default; a pop-up asks you either to override and keep the combination or to go back and revise, and an override can be removed again.</p></details>
 </section>
 
 <style>
@@ -148,6 +148,14 @@ details{font-size:13px;color:var(--mute)}details summary{cursor:pointer;font-wei
 <p class="foot">Scoring wording adapted from the Sarnat scoring tool supplied for this page (normal/mild, moderate, severe; codes 1 to 3). Medications such as opioids, anticonvulsants and sedatives alter these findings. The newborn is a stylised illustration, and the preset and test cases are illustrative, not patient data. For education only; not for clinical decision-making.</p>
 </div>
 </div>
+<style>
+#modal{position:fixed;inset:0;z-index:50;background:rgba(15,20,30,.55);display:grid;place-items:center;padding:16px}#modal[hidden]{display:none}
+#modal .box{background:var(--card);border-radius:20px;border:2px solid var(--mild);max-width:470px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#modal h3{margin:0 0 6px;font:800 22px/1.2 Fraunces,serif;color:var(--mild)}#modal p{margin:8px 0;font-size:14.5px}#modal ul{margin:6px 0;padding-left:20px;font-size:14.5px}
+#modal .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#modal button{border-radius:11px;padding:9px 14px;font-weight:800;font-size:14px;border:1.5px solid var(--line);background:var(--card)}
+#mback{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff}#mov{border-color:var(--mild)!important;color:var(--mild)}
+</style>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mttl" hidden><div class="box"><h3 id="mttl">⚠ Unusual combination</h3><div id="mtxt"></div><div class="btns"><button id="mback">Go back and revise</button><button id="mov">Override and keep it</button></div></div></div>
 <svg width="0" height="0" style="position:absolute"><defs><clipPath id="mec"><ellipse cx="32" cy="20" rx="16" ry="10"/></clipPath><clipPath id="ec"><ellipse rx="9.5" ry="7.2"/></clipPath><clipPath id="pc"><ellipse rx="34" ry="24"/></clipPath></defs></svg>
 </main>
 
@@ -241,8 +249,14 @@ function repair(s,key,lockVar,al=allow){if(isValid(s,al))return[];
  if(!best)return[];const t=fromIdx(best),ch=[];KEYS.forEach((k,i)=>{if(best[i]!=cur[i]&&i!=ki){const r=pre.find(r=>r.k.includes(k));ch.push({k,why:r?r.why:'Changed to stay consistent with the other findings.',soft:!!(r&&r.soft)})}s[k]=t[k]});
  for(const k in t.v)if(OPTS[k].some(o=>o[0]==s[k]&&o[1]))s.v[k]=t.v[k];return ch}
 // A click: apply it, then repair. If only an unusual (not impossible) combination stood in the way, remember it so the user can override.
-function pick(k,c,v){if(S[k]!=c){S[k]=c;if(VAR[k]&&VAR[k][c])S.v[k]=VAR[k][c][0][0]}if(v)S.v[k]=v;
- const intent=clone(S),t=clone(S);notes=repair(S,k,!!v);repair(t,k,!!v,ALL);const hits=softHits(t).filter(i=>!allow.has(i));pending=hits.length?{intent,k,lv:!!v,hits}:null}
+function pick(k,c,v){const prev=clone(S);if(S[k]!=c){S[k]=c;if(VAR[k]&&VAR[k][c])S.v[k]=VAR[k][c][0][0]}if(v)S.v[k]=v;
+ const intent=clone(S),t=clone(S),rowsB=repair(t,k,!!v,ALL).map(c=>c.k),hits=softHits(t).filter(i=>!allow.has(i));
+ const strict=clone(S),chA=repair(strict,k,!!v);
+ // If the contradiction rules alone would leave an unusual combination, but a fully consistent exam is reachable by
+ // adjusting only the rows those rules already force, take it. Otherwise the click itself is what makes the exam unusual:
+ // never apply that silently; hold the click and make the user choose in the pop-up.
+ if(hits.length&&!chA.every(c=>rowsB.includes(c.k))){pending={intent,k,lv:!!v,hits};S=prev;notes=[]}else{pending=null;S=strict;notes=chA}}
+function goBack(){pending=null}
 function override(){if(!pending)return;pending.hits.forEach(i=>allow.add(i));S=clone(pending.intent);notes=repair(S,pending.k,pending.lv);pending=null}
 function clearOverride(){allow=new Set();pending=null;notes=repair(S,'hr',false)}
 
@@ -295,11 +309,14 @@ function render(){
  const nm=k=>ITEMS.find(i=>i.k==k).n,cur=k=>{const it=ITEMS.find(i=>i.k==k),vv=VAR[k]&&VAR[k][S[k]];return vv?vv.find(v=>v[0]==S.v[k])[1]:it.o[S[k]-1]};
  let nh='';
  if(!quiz){if(notes.length)nh+=`<div class="nt adj"><b>Adjusted to keep the exam consistent</b>${notes.map(n=>`<span>${nm(n.k)} → ${cur(n.k)}. ${n.why}</span>`).join('')}</div>`;
-  if(pending)nh+=`<div class="nt soft"><b>Unusual together, so other rows were adjusted</b>${pending.hits.map(i=>`<span>${SOFT[i][1]}</span>`).join('')}<button data-ov>Override: allow this combination</button></div>`;
   const so=softHits(S);if(so.length)nh+=`<div class="nt soft"><b>Unusual together, allowed by your override</b>${so.map(i=>`<span>${SOFT[i][1]}</span>`).join('')}<button data-unov>Remove override</button></div>`}
  else if(quiz.checked){const ps=fromIdx(KEYS.map(k=>OPTS[k].findIndex(o=>o[0]==quiz.pick[k]))),hv=buildValid(ALL).some(v=>KEYS.every((k,i)=>OPTS[k][v[i]][0]==quiz.pick[k]))?[]:HARD.filter(r=>r[1](ps));
   if(hv.length)nh+=`<div class="nt hard"><b>Your scoring combined findings that cannot coexist</b>${hv.map(r=>`<span>${r[2]}</span>`).join('')}</div>`}
  $('note').innerHTML=nh;
+ const md=$('modal'),was=md.hidden;md.hidden=!pending||!!quiz;
+ if(pending&&!quiz){const k=pending.k,it=ITEMS.find(i=>i.k==k),c=pending.intent[k],vv=VAR[k]&&VAR[k][c],lab=vv?vv.find(v=>v[0]==pending.intent.v[k])[1]:it.o[c-1];
+  $('mtxt').innerHTML=`<p>You chose <b>${it.n}: ${lab}</b>. With the rest of this exam that is unusual:</p><ul>${pending.hits.map(i=>`<li>${SOFT[i][1]}</li>`).join('')}</ul><p>Nothing has been changed yet. Override to keep it, or go back and revise your choice.</p>`;
+  if(was)$('mback').focus()}
  if(!quiz)document.querySelectorAll('#tbl .cell').forEach(b=>{const k=b.dataset.k,c=+b.dataset.c;if(S[k]==c)return;const t=JSON.parse(JSON.stringify(S));t[k]=c;
   const ok=(VAR[k]&&VAR[k][c]?VAR[k][c].map(v=>v[0]):[t.v[k]]).some(v=>{t.v[k]=v;return isValid(t)});if(!ok)b.classList.add('adj')});
  $('ctl').innerHTML=quiz?(quiz.checked?`<button class="go" data-q="next">${quiz.i==QUIZ.length-1?'↻ Restart test':'Next case ▶'}</button><span>Cases staged correctly: ${quiz.right} of ${quiz.done}</span>`
@@ -318,7 +335,9 @@ function pickCell(el,vbtn){const k=el.dataset.k,c=+el.dataset.c,it=ITEMS.find(i=
  if(quiz){if(!quiz.checked){quiz.pick[k]=c;render()}return}
  pi=-1;pick(k,c,vbtn&&vbtn.dataset.v);setStep(it.step);render()}
 $('tbl').onclick=e=>{const d=e.target.closest('[data-demo]');if(d)return setStep(ITEMS.find(i=>i.k==d.dataset.demo).step);const c=e.target.closest('.cell');if(c)pickCell(c,e.target.closest('.vars button'))};
-$('note').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.hasAttribute('data-ov')?override():clearOverride();render()};
+$('note').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearOverride();render()};
+$('mov').onclick=()=>{override();render()};$('mback').onclick=()=>{goBack();render()};
+addEventListener('keydown',e=>{if(pending&&e.key=='Escape'){goBack();render()}});
 $('tbl').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.classList.contains('cell')){e.preventDefault();pickCell(e.target)}};
 
 /* ---------- the newborn rig ---------- */
