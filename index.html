@@ -382,7 +382,7 @@ const dir=(a,s)=>[s*Math.sin(a*D),Math.cos(a*D)];
 // the chin rests on the chest). Everything attached to the head (lips, finger, soother, tube) follows these two numbers.
 const HS=.82,HDY=4;
 const P0={roll:-65,wr:0,ank:0,pf:0,tl:1,sl:1,ua:1,fa:1,sx:0,lift:0,fs:.82};
-const POSE={normal:{...P0,sh:46,el:-133,wr:8,roll:46,hip:23,kn:-45,ank:36,open:.1,tl:.6,sl:.86,fa:.9},
+const POSE={normal:{...P0,sh:46,el:-133,wr:8,roll:46,hip:30,kn:-46,ank:28,open:.1,tl:.38,sl:.7,fa:.9},
  distal:{...P0,sh:23,el:-41,wr:-35,roll:-36,hip:26,kn:-46,ank:23,pf:.34,open:0},
  ext:{...P0,sh:15,el:-5,hip:12,kn:-5,ank:4,open:.5},
  frog:{...P0,sh:44,el:-30,hip:80,kn:-110,ank:48,open:.65},
@@ -522,26 +522,29 @@ function makeSurface(canvas,scale){
   depth.fill(-120);pix.fill(0);
   // The jaw projects in front of the soft tissues of the neck.
   const jaw=159+HDY+f.bob+HS*f.jaw,offset=f.shift*.28+f.gaze*.18;
-  for(let j=Math.floor(135*scale);j<183*scale;j++){
+  for(let j=Math.floor(135*scale);j<193*scale;j++){
    const y=j/scale,u=sm(y,151,181),cx=200+offset*(1-u);
-   const w=20.3+3.5*(1-sm(y,138,153))+23.5*sm(y,154,173);
+   const w=22+2.5*(1-sm(y,138,153))+6*sm(y,158,176)+16*sm(y,174,191);
    for(let i=Math.ceil((cx-w)*scale);i<(cx+w)*scale;i++){
     const x=i/scale-cx,a=abs(x),p=j*W+i;
     const curve=y-jaw+.0105*x*x+.025*offset*x;
     const fold=Math.exp(-((curve-3.6)**2)/3.7)*sm(23-a,0,11);
     const hollow=Math.exp(-((y-172)**2)/23-x*x/39);
     const side=Math.exp(-((a-16+u*9)**2)/23);
-    depth[p]=11.5+(16.6+4.5*u)*sqrt(max(0,1-x*x/(w*w)))+.85*side-.95*fold-1.4*hollow;
+    depth[p]=11.5+(16.6+4.5*u)*sqrt(max(0,1-x*x/(w*w)))+.2*side-.95*fold-.6*hollow;
     mat[p]=1;tone[p]=fold*12
    }
   }
+  // A small, soft slope from the short neck to each shoulder, laid down before the trunk so the chest blends into it
+  // without a seam (a newborn has no trapezius bulk: the head sits almost directly on rounded shoulders).
+  for(const side of [-1,1])sweep([200+side*21,175.5,9],[200+side*37,182.5,12],[11,11.2,11.5],1,4);
   // Continuous knitted romper with chest expansion, ribbing and leg openings.
   for(let j=Math.round(151*scale);j<307*scale;j++){
    const y=j/scale,v=(y-151)/156,waist=42+2*Math.cos(v*7)+4*Math.exp(-((v-.57)**2)/.032)+1.8*rs*Math.sin(v*3.4);
    const w=(waist+4*Math.exp(-((v-.15)**2)/.01))*sqrt(max(0,1-Math.pow(abs(2*v-1),5)));
    for(let i=Math.ceil((200-w)*scale);i<(200+w)*scale;i++){
     const x=i/scale-200,a=abs(x),p=j*W+i;
-    const hem=305-.013*x*x,neck=165+.005*x*x;
+    const hem=305-.013*x*x,neck=164+.008*x*x;
     if(y<neck||y>hem)continue;
     const diaper=y>254+4*Math.cos(x*.064);const fold=.17*Math.sin(.23*y+.07*x+Math.sin(.13*x))+.55*Math.sin(.17*y+.14*x)*sm(a,15,45)+.24*Math.cos(y*.16-.05*x);
     const dist=min(y-neck,hem-y,w-a),seam=dist<4?1.8*Math.sin(dist*.78):0;
@@ -549,13 +552,13 @@ function makeSurface(canvas,scale){
      const sternum=Math.exp(-x*x/42-((y-198)**2)/380);
      const belly=Math.exp(-x*x/1250-((y-236)**2)/710);
      const pit=Math.exp(-x*x/14-((y-243)**2)/9);
-     const collar=.53*Math.exp(-((y-178+.12*a)**2)/7)*sm(a,4,14);
+     const collar=.15*Math.exp(-((y-178+.12*a)**2)/7)*sm(a,4,14);
      const rib=Math.exp(-((y-210+.27*a)**2)/14)*sm(a,3,26);
      const pec=Math.exp(-((a-21)**2)/221-((y-196)**2)/140);
      const foldLine=Math.exp(-((y-248+.16*a)**2)/6)*sm(a,15,37);
-     const chest=12+pec*1.38-rib*.68-foldLine*.78+sqrt(max(0,1-x*x/(w*w)))*(23+2*rs)+belly*(5+2*rs)-sternum*.7-pit*3.6+collar;
-     depth[p]=mix(depth[p]<-100?12:depth[p],chest,sm(y-neck,0,13));
-     mat[p]=1;tone[p]=pit*42+pec*4+foldLine*6;continue
+     const chest=12+pec*.45-rib*.25-foldLine*.35+sqrt(max(0,1-x*x/(w*w)))*(23+2*rs)+belly*(5+2*rs)-sternum*.3-pit*3.6+collar;
+     depth[p]=mix(depth[p]<-100?12:depth[p],chest,sm(y-neck,0,20));
+     mat[p]=1;tone[p]=pit*42+pec*1.5+foldLine*3;continue
     }
     depth[p]=15+sqrt(max(0,1-x*x/(w*w)))*(25+4*Math.sin(v*3.6)+2.7*rs)+fold+seam;
     mat[p]=(y>262&&y<271&&a>27)?4:2;tone[p]=dist<4?12:0
@@ -567,10 +570,9 @@ function makeSurface(canvas,scale){
    sweep(k,a,[13,12.3,12.7,11.4,9.8,8.4,7.9],1,2.3);
    ball(k[0],k[1],k[2]+3,12,12.4,11.3,1,5,3);
    foot(p,side);
-   const shoulder=[200+side*40,183,13+24*p.reach],e=p.e3;
-   sweep(shoulder,e,[14.8,15.3,14.6,13.2,11.9,11.2]);
+   const shoulder=[200+side*38.5,183.5,13+24*p.reach],e=p.e3;
+   sweep(shoulder,e,[13,13.5,13.4,12.8,12,11.3]);
    sweep(e,p.w3,[11.2,11.9,11.6,10.3,9,7.2]);hand(p,side);
-   sweep([200+side*23,177,11],[200+side*40,183,13],[14,14.5,13],1,4);
   }
   sculptHead(f);
   const skin=[236,163,136],cloth=[241,245,245],nail=[234,158,143],stride=Math.max(1,Math.round(3*scale));
@@ -667,6 +669,7 @@ function caption(s,tau){const q=quiz&&!quiz.checked,c=(t,f,h)=>`<b>${t}</b> ${q?
  return c('Pupils: penlight to each eye.',s.pup==1?'Normal size with brisk constriction.':s.pup==2?'Constricted, still reacting.':{fixed:'Dilated and non-reactive.',skew:'Skew deviation of the eyes.',var:'Unequal in size and non-reactive.'}[s.v.pup]||'Dilated and non-reactive.','Use the close-up below the baby.')}
 
 /* ---------- animation loop ---------- */
+let ampNow=0,cryNow=0,easedAt=-1e9; // eased movement levels of the main picture (see 'amp' below)
 function animateExam(s,step,t,tau,T,coma){
  
  const base=POSE[s.post==1?'normal':s.post==3?(s.v.post=='decort'?'decort':'decer'):(POSE[s.v.post]?s.v.post:'distal')];
@@ -676,11 +679,19 @@ function animateExam(s,step,t,tau,T,coma){
  if(s.loc==1){if(s.v.loc=='hyper'){eyeO=1.25;jit=1}else if(s.v.loc=='irrit')cry=Math.sin(t*.8)>-.45;if(s.v.loc!='hyper'){const blink=(t+.16*Math.sin(t*.83))%4.1;eyeO*=1-sm(blink,0,.075)+sm(blink,.108,.235)}}
  const isMain=E.surface.id==='surface',settle=isMain&&step==='observe'?t-settledAt:100;
  const irritable=s.v.loc==='irrit',hyper=s.v.loc==='hyper'; // hyperalert: wide-eyed and jittery, startles, but does not cry
- const soothed=settle<(irritable?1.2:3.6);
+ const soothedFor=irritable?1.2:3.6,soothed=settle<soothedFor;
+ // Soothing takes hold over a third of a second and wears off over half a second, so the limbs settle and resume
+ // instead of snapping. lull is 0 away from a soothing spell (and always 0 on the thumbnails).
+ let lull=0,cryMove=0;
  if(step==='observe'&&s.loc===1&&!s.seiz){
    if(irritable&&!soothed&&tau>6.7&&Math.sin(1.14*t)>.47)cry=true;
    if(!hyper&&!soothed&&tau>1.22&&tau<(irritable?5.9:2.6))cry=(!irritable||tau<2.6||tau>2.92&&tau<4.18||tau>4.52);
-   if(soothed){cry=false;f*=.32;br*=.2;eyeO*=.28}
+   lull=sm(settle,0,.35)*(1-sm(settle,soothedFor,soothedFor+.5));
+   if(soothed)cry=false;f*=mix(1,.32,lull);br*=mix(1,.2,lull);eyeO*=mix(1,.28,lull);
+   // Limb agitation while crying. The face changes at once, but the limbs build up and settle over a few tenths
+   // of a second, so they never jump when a cry starts or stops.
+   if(!hyper){const end=irritable?5.9:2.6,w=sm(tau,1.22,1.5)*(1-sm(tau,end,end+.4));
+    cryMove=(irritable?Math.max(w,sm(Math.sin(t*.8),-.45,-.2),sm(tau,6.7,6.85)*sm(Math.sin(1.14*t),.47,.62)):w)*(1-lull)}
  }
  const fe=coma?0:Math.max(f,(s.loc==1?.95:.6)*br*(s.post==3?.2:1));
  // manoeuvre envelopes
@@ -692,12 +703,54 @@ function animateExam(s,step,t,tau,T,coma){
   ty=-4*sm(tau,.4,1)+9*sm(tau,1.2,1.3)-5*sm(tau,1.4,2);hold=sm(tau,.15,.4)-sm(tau,1.22,1.4);if(s.moro==1&&s.loc===1&&tau>1.7&&tau<4.3)cry=true}
  const sz=s.seiz?Math.pow(1-(t*2.6%1),3):0;if(s.seiz){eyeO=.04;cry=false}
  const out={};let popAng=50;
- [['L',-1,0],['R',1,1]].forEach(([k,sd,i])=>{const p={...base},wv=(a,b,q)=>Math.sin(t*a*1.2+b+q)*.64+Math.sin(t*a*2.05+b*1.7+q*1.3)*.36,
-   // two thirds of each joint's movement is shared by both sides (symmetrical), one third is that side's own (variable)
-   n=(a,b)=>.68*wv(a,b,0)+.32*wv(a*.88,b,2.3+i*2.1),
-   // one whole-body bout envelope with a gradual onset and end, never fully still
-   env=.42+.58*sm(.5+.3*Math.sin(t*.47)+.25*Math.sin(t*.27+1),.2,.78),ff=(s.seiz?0:fe)*env;
-  p.curl=ff*(.5+.5*n(2,1));p.ank+=9*ff*n(1.45,1);p.wr+=5*ff*n(1.13,2);p.sh+=10*ff*n(1.3,0);p.el+=16*ff*n(1.7,1);p.wr+=10*ff*n(2.1,2);p.hip+=9*ff*n(1.1,3)+(i==0&&!coma?14*br:0);p.kn+=14*ff*n(1.5,4);p.open+=.3*ff*(n(.9,5)*.5+.5);
+ // ---- spontaneous movement ----
+ // Measured on the demonstration video (optical flow, same scale as this drawing), the fastest limb of an active
+ // newborn moves at about 40 px/s half of the time and above 130 px/s a tenth of the time: separate kicks and reaches
+ // with short lulls between them, not a steady sway. So movement here is a train of discrete excursions. Each one
+ // starts from rest, follows a bell-shaped speed curve (as real limb movements do) and returns to rest, which keeps
+ // it smooth at any speed. Most are made by both sides together (symmetrical), a few by one limb alone, and their
+ // timing and size vary from one to the next (spontaneous). Decreased activity is the same repertoire made small,
+ // slow and rare.
+ const R=s.act==1?1:.5,rare=s.act==1?1:.55,
+   rnd=(n,k)=>{let h=Math.imul(n|0,374761393)^Math.imul(k|0,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296},
+   ease=x=>x<=0?0:x>=1?1:x*x*x*(10+x*(6*x-15)),
+   // At most one excursion per time slot. It begins and ends at rest inside its slot, so successive ones never
+   // collide, and a larger one takes longer. lag lets one side trail the other; side gives each its own size.
+   burst=(L,seed,chance,d0,d1,hold,lag,side)=>{const c=(t-lag)*R+seed*7.31,n=Math.floor(c/L),u=c-n*L;if(rnd(n,seed)>chance*rare)return 0;
+     const size=rnd(n,seed+3),d=mix(d0,d1,.35*rnd(n,seed+1)+.65*size),x=(u-(L-d)*rnd(n,seed+2))/d;if(x<=0||x>=1)return 0;
+     const go=.34+.12*rnd(n,seed+4),stay=hold*rnd(n,seed+5);
+     return(.5+.5*size)*(.82+.18*rnd(n,seed+6+side))*(x<go?ease(x/go):x<go+stay?1:1-ease((x-go-stay)/(1-go-stay)))};
+ const bout=s.act==1?.7+.3*sm(.5+.34*Math.sin(t*.61)+.3*Math.sin(t*.37+1),.1,.6):.6;
+ // Quieter while being handled for tone and suck, and quieter still while the head is held for the Moro, so that
+ // the reflex (or its absence) is not confused with the baby's own movement.
+ const calm=step==='observe'||step==='pupils'?1:step==='moro'?.15:.3;
+ // quieter still for the moment the examiner holds the foot to flick the sole
+ let amp=s.seiz||coma?0:calm*(1-.85*stim)*Math.max(f*bout,(s.loc==1?.95:.6)*br*(s.post==3?.2:1));
+ // On the main picture the level of movement is eased over a few tenths of a second, so the limbs glide instead of
+ // jumping when the step changes, Stimulate or Soothe is pressed, or a finding is changed. A thumbnail always shows
+ // one unchanging state, so it needs none.
+ if(isMain){const dt=t-easedAt,k=dt>0&&dt<.25?1-Math.exp(-dt/.15):1;ampNow+=(amp-ampNow)*k;cryNow+=(cryMove-cryNow)*k;easedAt=t;amp=ampNow;cryMove=cryNow}
+ [['L',-1,0],['R',1,1]].forEach(([k,sd,i])=>{const p={...base},
+   // slow background sway, two thirds shared by both sides
+   wv=(a,b)=>.66*Math.sin(t*a*R*1.4+b)+.34*Math.sin(t*a*.9*R*1.4+b+2.3+i*2.1),
+   both=(a,b,x,y)=>1-(1-x*a)*(1-y*b),
+   // the leg whose sole was flicked stays drawn up (withdrawal) while that response lasts, rather than kicking out
+   KQ=amp*(i==0?1-.75*br:1)*both(burst(1.5,11,.72,.6,1.0,.12,.09*i,i),burst(1.9,51+20*i,.28,.6,1.0,.12,0,0),.92,.8),
+   RQ=amp*both(burst(2.1,31,.66,.8,1.4,.3,.11*(1-i),i),burst(2.5,91+20*i,.26,.8,1.4,.3,0,0),.92,.8);
+  // legs: from a flexed posture a kick extends hip and knee, the legs staying close to parallel (adducted) and never
+  // fully straight (a term newborn keeps some hip and knee flexion); from an extended posture it is a partial flexion
+  if(base.tl<.9){p.tl=mix(p.tl,.92,KQ);p.sl=mix(p.sl,.98,KQ);p.hip=mix(p.hip,6,KQ);p.kn=mix(p.kn,-13,KQ);p.ank=mix(p.ank,10,KQ)}
+  else{p.tl=mix(p.tl,.8,KQ);p.sl=mix(p.sl,.9,KQ);p.hip=mix(p.hip,Math.min(84,p.hip+14),KQ);p.kn=mix(p.kn,Math.max(-128,p.kn-36),KQ);p.ank+=8*KQ}
+  // between kicks the limbs are never quite still: a slow writhing of knee and elbow, always toward the side that is
+  // free to move (a flexed joint unfolds a little, an extended one bends a little), fading while a kick or reach is under way
+  p.kn+=(base.tl<.9?10*wv(1.5,4):-10*(.5+.5*wv(1.5,4)))*amp*(1-KQ);
+  p.hip+=5*amp*wv(1.3,3)*(1-.6*KQ)+(i==0&&!coma?14*br:0);p.ank+=6*amp*wv(1.9,1);p.curl=amp*(.5+.5*wv(2.6,1));
+  // arms: from a flexed posture the arm lifts and unfolds part of the way and the hand opens, to a different place each
+  // time (out to the side, or up beside the head); the elbow stays bent, which is what tells this apart from the
+  // straight-armed spread of a Moro reflex. From an extended posture the arm flexes a little
+  if(base.el<-90){p.el=mix(p.el,-85+15*wv(.23,4),RQ);p.sh+=(44+30*wv(.19,1))*RQ}else p.el=mix(p.el,Math.max(-150,p.el-40),RQ);
+  p.el+=(base.el<-90?1:-1)*16*amp*(.5+.5*wv(1.7,1))*(1-RQ);
+  p.sh+=10*amp*wv(1.5,0);p.wr+=9*amp*wv(2.3,2);p.open=mix(p.open,.75,RQ)+.15*amp*(.5+.5*wv(2.9,5));
   if(jit){const j=Math.sin(t*38+i)*1.6;p.el+=j;p.kn+=j}
   if(i==0&&sc){const g=SCARF[T];const release=p.roll>0?Math.sin(Math.PI*sc):0;
    p.roll=mix(p.roll,-83,sc);p.sh=mix(p.sh,g.sh,sc);p.el=mix(mix(p.el,g.el,sc),-48,release);p.sx=g.sx*sc;p.wr=mix(p.wr,0,sc);p.fa=mix(p.fa,1,sc);p.open=mix(p.open,.3,sc)}
@@ -720,7 +773,7 @@ function animateExam(s,step,t,tau,T,coma){
   if(m1||m2){const reach=sm(m1,0,1);p.roll=mix(p.roll,p.roll>0?52:-45,m1);p.sh=mix(p.sh,106,m1);p.el=mix(p.el,-8,m1*(.8+.2*reach));p.wr=mix(p.wr,-9,m1);p.fa=mix(p.fa,1,m1);p.open=mix(p.open,s.moro==1?1:.3,Math.min(1,m1*1.4));p.hip=mix(p.hip,30,m1*.8);p.kn=mix(p.kn,-52,m1*.8);p.ank=mix(p.ank,26,m1);p.tl=mix(p.tl,1,m1);p.sl=mix(p.sl,1,m1);
    const returnArc=sm(m2,0,.5);const cross=p.roll>0?Math.sin(Math.PI*returnArc):0;
    p.roll=mix(p.roll,-65,returnArc);p.sh=mix(p.sh,30,m2);p.el=mix(mix(p.el,-138,m2),-52,cross);p.wr=mix(p.wr,-8,m2);p.open=mix(p.open,.1,m2)}
-  if(cry&&!coma&&s.act!==3&&step==='observe'){p.el-=9*Math.sin(5*t+i);p.sh+=8*Math.cos(3*t+i);p.hip+=7*Math.sin(t*5.1+i);p.kn-=9*Math.cos(4*t+i)}
+  if(cryMove&&!coma&&s.act!==3){p.el-=9*cryMove*Math.sin(5*t+i);p.sh+=8*cryMove*Math.cos(3*t+i);p.hip+=7*cryMove*Math.sin(t*5.1+i);p.kn-=9*cryMove*Math.cos(4*t+i)}
   if(sz&&i==1){p.sh+=10*sz;p.el+=24*sz;p.hip+=8*sz;p.kn-=14*sz;p.open=0}
   out[k]=limb(k,sd,p)});
  // body, chest, head
