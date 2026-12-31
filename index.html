@@ -62,16 +62,16 @@ header p{margin:6px 0 0;color:var(--mute);font-weight:600}
 .pp svg{flex:1;min-width:0;max-height:96px}.pp div{font-size:12px;color:var(--mute);width:104px;line-height:1.3}.pp b{display:block;color:var(--ink);font-size:13px}
 .mon{display:flex;align-items:stretch;gap:10px;background:#0f1418;border-radius:14px;padding:8px 12px;color:#fff}
 .mon canvas{flex:1;min-width:0;height:84px;display:block}
-.mon div{display:grid;gap:2px;text-align:right;min-width:74px;align-content:center}
+.mon div{display:grid;gap:2px;text-align:right;min-width:112px;align-content:center}.mon small{white-space:nowrap}
 .mon b{font:800 23px/1 Fraunces,serif;display:block}.mon small{font-size:9.5px;opacity:.7;display:block}
-#vHR{color:#4ade80}#vSP{color:#5cc8ff}#vRR{color:#ffd166;font-size:15px}
+#vHR{color:#4ade80}#vSP{color:#5cc8ff}#vRR{color:#ffd166}
 </style>
 <section class="card stage">
 <svg id="baby" viewBox="0 0 400 436" role="img" aria-label="Animated newborn demonstrating the current examination findings"></svg>
 <div id="steps" aria-label="Examination step"></div><div id="response"><button id="touch">Stimulate foot</button> <button id="calm">Soothe</button><div style="font-size:12px;color:var(--mute);margin-top:5px" id="feedback" aria-live="polite">Select the feet to stimulate or the torso to soothe.</div></div>
 <p id="cap"></p>
 <div class="pp"><svg id="pup" viewBox="0 0 220 84" role="img" aria-label="Close-up of both pupils during the penlight test"></svg><div><b>Pupils, penlight</b><span id="pcap"></span></div></div>
-<div class="mon"><canvas id="mon" aria-hidden="true"></canvas><div><span><b id="vHR">–</b><small>heart rate /min</small></span><span><b id="vSP">–</b><small>SpO₂ %</small></span><span><b id="vRR">–</b><small>breathing</small></span></div></div>
+<div class="mon"><canvas id="mon" aria-hidden="true"></canvas><div><span><b id="vHR">–</b><small id="vHL">heart rate /min</small></span><span><b id="vSP">–</b><small>SpO₂ %</small></span><span><b id="vRR">–</b><small id="vRL">resp /min</small></span></div></div>
 </section>
 
 <div>
@@ -103,7 +103,7 @@ details{font-size:13px;color:var(--mute)}details summary{cursor:pointer;font-wei
 <div id="note" aria-live="polite"></div>
 <div class="row" id="ctl"></div>
 <details><summary>How this page stages the exam</summary>
-<p>Six categories. Primitive reflexes takes the more abnormal of suck and Moro; autonomic system takes the most abnormal of heart rate, respiration and pupils. Moderate or severe encephalopathy needs abnormal findings (code 2 or 3) in at least three of the six categories; the majority decides between moderate and severe, and a tie is settled by level of consciousness. Abnormal findings in one or two categories, or a hyperalert or irritable infant, are shown as mild. A clinical seizure is flagged separately.</p><p>Findings that cannot coexist are prevented: when a choice contradicts another row (for example decerebrate posturing with normal tone or normal activity), the other row is moved to the nearest consistent finding and the reason is shown. Combinations that are possible but unusual are treated the same way by default; a pop-up asks you either to override and keep the combination or to go back and revise, and an override can be removed again.</p></details>
+<p>Six categories. Primitive reflexes takes the more abnormal of suck and Moro; autonomic system takes the most abnormal of heart rate, respiration and pupils. Moderate or severe encephalopathy needs abnormal findings (code 2 or 3) in at least three of the six categories; the majority decides between moderate and severe, and a tie is settled by level of consciousness. Abnormal findings in one or two categories, or a hyperalert or irritable infant, are shown as mild. A clinical seizure is flagged separately.</p><p>The monitor follows the heart rate and respiration findings and, within each finding, the infant's state. A hyperalert or irritable infant is shown with the sympathetic picture of mild encephalopathy, consistent tachycardia above 160 and rapid breathing, which the tool still codes 1 (“above 100 per minute or consistent tachycardia”). Code 2 is bradycardia under 100 with only occasional rises above 120, and periodic breathing with the saturation falling below 80% after each pause; code 3 is a rate that swings widely, and apnoea or a ventilator. Beat-to-beat variation shrinks as encephalopathy deepens. Heart rate is judged before cooling starts, because cooling itself slows it.</p><p>Findings that cannot coexist are prevented: when a choice contradicts another row (for example decerebrate posturing with normal tone or normal activity), the other row is moved to the nearest consistent finding and the reason is shown. Combinations that are possible but unusual are treated the same way by default; a pop-up asks you either to override and keep the combination or to go back and revise, and an override can be removed again.</p></details>
 </section>
 
 <style>
@@ -172,7 +172,7 @@ const ITEMS=[
  {k:'tone',cat:3,n:'Tone',step:'tone',o:['Normal resistance','Hypotonia (focal or general)','3a flaccid or 3b rigid']},
  {k:'suck',cat:4,n:'Suck',step:'suck',o:['Vigorous','Weak, or bite','Absent']},
  {k:'moro',cat:4,n:'Moro',step:'moro',o:['Complete','Incomplete','Absent']},
- {k:'hr',cat:5,n:'Heart rate',step:'observe',o:['Above 100 /min','Bradycardia under 100, occasional rises above 120','Variable: swings between under 100 and above 120']},
+ {k:'hr',cat:5,n:'Heart rate',step:'observe',o:['Above 100 /min, or consistent tachycardia','Bradycardia under 100, occasional rises above 120','Variable: swings between under 100 and above 120']},
  {k:'resp',cat:5,n:'Respiration',step:'observe',o:['Spontaneous; periodic breathing without desaturation','Periodic breathing with desaturation (SpO₂ under 80%)','Apnea or ventilator support']},
  {k:'pup',cat:5,n:'Pupils',step:'pupils',o:['Normal size, reactive to light','Constricted, reacting to light','Dilated or variable in size and non-reactive; skew deviation']}];
 const CATS=['Level of consciousness','Spontaneous activity','Posture','Tone','Primitive reflexes','Autonomic system'],CSHORT=['Consciousness','Activity','Posture','Tone','Reflexes','Autonomic'];
@@ -349,11 +349,13 @@ $('tbl').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.classList.conta
 // examiner's gloved hand: "point" has one finger extended (tip at 0,0); "grasp" wraps what sits at 0,0
 const hPoint=`<path d="M-1 112h32l5 110h-42z" fill="#e3b79a" stroke="#bf8f78"/><rect class="gv" x="-4" y="92" width="38" height="34" rx="10"/><path class="gc" d="M-3 118h36M-3 122h36"/><rect class="gv" x="-13" y="44" width="54" height="60" rx="16"/><path class="gv" d="M-9 76q-12-4-13-22a6.5 6.5 0 0 1 13-1q0 10 6 16z"/>${[13,25,36].map(x=>`<circle class="gv" cx="${x}" cy="48" r="7.6"/>`).join('')}<path class="gv" d="M-6.2 50V4a6.2 6.2 0 0 1 12.4 0V50z"/><path class="gc" d="M-4 17h8M-4 32h8M4 52q9-8 18 0M18 52q8-7 16 0"/>`;
 const hGrasp=`<path d="M-14 70h28l5 110h-38z" fill="#e3b79a" stroke="#bf8f78"/><rect class="gv" x="-17" y="48" width="34" height="36" rx="10"/><path class="gc" d="M-16 76h32M-16 80h32"/><rect class="gv" x="-24" y="4" width="48" height="56" rx="15"/><path class="gv" d="M-22 30q-13-8-12-34a6 6 0 0 1 12 0q0 14 7 22z"/>${[-15,-5,5,15].map((x,i)=>`<path class="gv" d="M${x-5.2} 14V${-14+Math.abs(i-1.5)*3}a5.2 5.2 0 0 1 10.4 0V14z"/>`).join('')}<path class="gc" d="M-18 -2h7M-8 -4h7M2 -4h7M12 -2h7"/>`;
-// "hold": a hand cupped round what sits at 0,0, thumb on the near side and fingers on the far side (it holds the knee)
+// "hold": a hand that reaches across from the right of the picture and hooks over what sits at 0,0 (the knee):
+// fingers over the far (head) side, a short thumb on the near side, open toward the left, so that the thigh below
+// it, the lower leg coming out of it and the examiner's other hand all stay in view
 const hHold=(()=>{const P=(r,a)=>`${(r*Math.cos(a*Math.PI/180)).toFixed(1)} ${(r*Math.sin(a*Math.PI/180)).toFixed(1)}`,
  // one curled finger: part of a ring, r to its middle and w thick, from angle a0 to a1 (degrees, clockwise on screen)
  curl=(r,w,a0,a1)=>{const o=r+w/2,n=r-w/2,sw=a1>a0?1:0,big=Math.abs(a1-a0)>180?1:0;return `<path class="gv" d="M${P(o,a0)}A${o} ${o} 0 ${big} ${sw} ${P(o,a1)}A${w/2} ${w/2} 0 0 ${sw} ${P(n,a1)}A${n} ${n} 0 ${big} ${1-sw} ${P(n,a0)}A${w/2} ${w/2} 0 0 ${sw} ${P(o,a0)}Z"/>`};
- return `<path d="M-14 86h28l5 110h-38z" fill="#e3b79a" stroke="#bf8f78"/><rect class="gv" x="-17" y="64" width="34" height="36" rx="10"/><path class="gc" d="M-16 92h32M-16 96h32"/>`+curl(29.5,11,60,-24)+curl(26,11.5,56,-40)+`<rect class="gv" x="-25" y="17" width="50" height="58" rx="17"/>`+curl(22.5,12,50,-56)+curl(22.5,13,130,224)+`<path class="gc" d="M-13 32q13 6 26 0"/>`})();
+ return `<path d="M88 -14h262l0 28h-262z" fill="#e3b79a" stroke="#bf8f78"/><rect class="gv" x="64" y="-17" width="36" height="34" rx="10"/><path class="gc" d="M92 -16v32M96 -16v32"/>`+curl(29.5,11,10,-116)+curl(26,11.5,6,-102)+`<rect class="gv" x="15" y="-25" width="58" height="50" rx="17"/>`+curl(22.5,12,2,-90)+curl(22.5,13,12,64)+`<path class="gc" d="M34 -13q6 13 0 26"/>`})();
 $('baby').innerHTML=`<defs><linearGradient id="GL" x1="0" x2="1"><stop offset="0" stop-color="#5f8fe6"/><stop offset=".45" stop-color="#9dbdf7"/><stop offset="1" stop-color="#4f7fd6"/></linearGradient><radialGradient id="linen"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#e1ebe9"/></radialGradient></defs>
 <rect x="1" y="1" width="398" height="434" rx="26" fill="url(#linen)"/>
 <g id="under"><g id="hM0">${hGrasp}</g><g id="hM1">${hGrasp}</g></g>
@@ -651,14 +653,54 @@ const SCARF=[{sh:-72,sx:4,el:-26},{sh:-90,sx:15,el:-20},{sh:-96,sx:25,el:-8},{sh
  // heel to ear with the leg straightened: how long the leg looks from above at its limit (short = still tilted up
  // toward the viewer, 1 = lying flat beside the trunk, more = the pelvis has rolled up too), the knee bend that
  // remains, the hip angle drawn in the side view, and what the heel reaches
- HEELLEN=[.46,.94,1.22,.38],HEELKNEE=[-15,-8,-3,-44],HEELSIDE=[117,157,178,70],HEELTO=['to the umbilicus','to the upper chest','to the ear','will not lift'];
+ HEELLEN=[.71,.94,1.22,.38],HEELKNEE=[-12,-8,-3,-44],
+ // where the straightened leg points at its limit (0 = toward the feet, 90 = straight out to the side, 180 = toward
+ // the head): out beside the flank with normal tone, closer to the trunk and head as resistance falls
+ HEELHIP=[135,157,168,150],HEELSIDE=[117,157,178,70],HEELTO=['to the umbilicus','to the upper chest','to the ear','will not lift'];
 
 /* ---------- physiology signals ---------- */
-let spo2=97,pupL=9,pupR=9,lastT=0;
-function hrAt(s,t){return s.hr==1?138+5*Math.sin(t/3):s.hr==2?86+3*Math.sin(t/2)+38*(sm(t%15,10,10.6)-sm(t%15,12.6,13.6)):Math.min(158,Math.max(68,112+46*Math.sin(t/2.7)+8*Math.sin(t*1.9)))}
-function respAt(s,t){if(s.resp==1)return Math.sin(6.283*.8*t);
- if(s.resp==2){const c=t%11;return c<6.5?Math.sin(6.283*.9*c)*sm(c,0,.6)*(1-sm(c,5.9,6.5)):0}
- const v=Math.pow(Math.max(0,Math.sin(6.283*.6*t)),.5);return s.v.resp=='a'?Math.max(v,.45*Math.max(0,Math.sin(6.283*.23*t+1))):v}
+// Heart rate, breathing and oxygen saturation follow the autonomic findings of the scoring tool and, within each
+// finding, the infant's state, so that the monitor fits what the infant is doing and the stage of encephalopathy:
+//  normal: 120 to 160 a minute with lively variation from beat to beat, faster while crying; regular breathing at
+//   40 to 60 a minute;
+//  mild (hyperalert or irritable: a sympathetic picture): consistent tachycardia above 160 and rapid breathing above
+//   60, which the tool still codes 1 ("above 100 per minute or consistent tachycardia");
+//  moderate (code 2: a parasympathetic picture): bradycardia under 100 with only occasional rises above 120; periodic
+//   breathing, the saturation falling below 80% after each pause and the heart rate dipping with it;
+//  severe (code 3): a rate that is not constant and swings widely between under 100 and above 120; apnoea or a
+//   ventilator.
+// Variation from beat to beat shrinks as the encephalopathy deepens and is almost fixed in coma.
+let spo2=97,spT=97,hrNow=138,pupL=9,pupR=9,lastT=0;
+const vit={cry:0,br:0,m1:0,key:''}, // what the infant in the main picture is doing just now (set by animateExam)
+ LOCK=s=>s.loc==3?4:s.loc==2?3:s.v.loc=='hyper'?1:s.v.loc=='irrit'?2:0, // 0 alert, 1 hyperalert, 2 irritable, 3 lethargic, 4 coma
+ BRF=[.78,1.08,.9,.68,.58]; // breaths per second when breathing unaided: about 47, 65, 54, 41 and 35 a minute
+// periodic breathing: runs of breaths that swell and fade, separated by pauses of 7 and 8 seconds
+function pbAt(t){const c=t%37.5;return c<11?[c,11,0]:c<18?[c-11,7,1]:c<29.5?[c-18,11.5,0]:[c-29.5,8,1]} // [seconds into the run or pause, its length, paused]
+function respAt(s,t){const k=LOCK(s);
+ if(s.resp==1)return [1,1,1,.85,.7][k]*(1+.1*Math.sin(.29*t))*Math.sin(6.283*BRF[k]*t+.35*Math.sin(.37*t)+.2*Math.sin(.83*t+1));
+ if(s.resp==2){const [c,L,p]=pbAt(t);return p?0:Math.sin(6.283*.9*c)*sm(c,0,1.6)*(1-sm(c,L-1.9,L))}
+ const v=Math.pow(Math.max(0,Math.sin(6.283*.6667*t)),.5);return s.v.resp=='a'?Math.max(v,.45*Math.max(0,Math.sin(6.283*.27*t+1+.6*Math.sin(.21*t)))):v}
+// One step of the monitor. Returns the heart rate, the breathing rate and a word for the breathing pattern.
+function vitals(s,t,dt){const k=LOCK(s),pb=s.resp==2?pbAt(t):null,ex=x=>1-Math.exp(-dt/x),key=s.hr+'/'+k+'/'+s.resp+s.v.resp,fresh=key!==vit.key;vit.key=key;
+ // a different exam is a different infant: start from its own values, not from where the last one left off
+ if(fresh)spo2=spT=s.resp==2?96.5:s.resp==3?96:[97.5,98,97.5,96.5,95.5][k];
+ // saturation: during a pause it starts to fall after a second and a half and goes on falling until a little after
+ // breathing has started again (the blood takes that long to reach the probe), then recovers
+ if(pb){if(pb[2]&&pb[0]>1.5)spT=Math.max(66,spT-3.4*dt);else if(!pb[2]&&pb[0]>1.2)spT+=(96.5-spT)*ex(2.2)}
+ else spT+=((s.resp==3?96:[97.5,98,97.5,96.5,95.5][k]-2.5*vit.cry)-spT)*ex(2.5);
+ spo2+=(spT+.5*Math.sin(.23*t)+.3*Math.sin(.71*t+1)-spo2)*ex(.6);
+ // heart rate: where it is heading, then how quickly it gets there (it rises faster than it settles)
+ let tg,hv;
+ if(s.hr==3){tg=108+40*Math.max(-1,Math.min(1,.62*Math.sin(.19*t+1.1)+.38*Math.sin(.31*t+.4*Math.sin(.11*t))+.25*Math.sin(.53*t+2)));hv=.8}
+ else if(s.hr==2){ // bradycardia; the occasional rise above 120 comes by itself every half minute or so, and with arousal in a lethargic infant
+  const b=[90,90,90,88,85][k];if(fresh)hrNow=b;
+  tg=mix(b,128,Math.max(sm(Math.sin(6.283*t/41+.6*Math.sin(6.283*t/67)),.95,.985),k==3?vit.br:0))+(k<3?4*vit.cry:0);hv=[3,2.5,3,2.2,1][k]}
+ else{const b=[140,170,166,124,116][k];if(fresh)hrNow=b;tg=b+[30,0,18,0,0][k]*vit.cry+[8,6,6,12,0][k]*vit.br+10*vit.m1;hv=[5,2.5,3,2.2,.8][k]}
+ if(spo2<93)tg-=(s.hr==1&&(k==1||k==2)?.3:s.hr==1&&k==4?.6:.9)*(93-spo2); // the heart slows as the saturation falls
+ if(s.hr==3&&fresh)hrNow=tg;else hrNow+=(tg-hrNow)*ex(s.hr==3?1:tg>hrNow?1.2:s.hr==2?1.8:3);
+ const hr=Math.max(s.hr==1?(k==1||k==2?161:104):64,hrNow+hv*(.55*Math.sin(.9*t+1)+.3*Math.sin(.37*t+2)+.25*Math.sin(2.3*t))),
+  rr=s.resp==3?40:pb?(pb[2]?0:Math.round(53+2*Math.sin(.5*t))):Math.round(60*BRF[k]*(1+.03*Math.sin(.31*t))+7*vit.cry);
+ return{hr,rr,pat:s.resp==3?(s.v.resp=='a'?'vent + own':'vent only'):pb?(pb[2]?'pause':'periodic'):vit.cry?'crying':rr>60?'rapid':'regular'}}
 
 /* ---------- pupil close-up ---------- */
 $('pup').innerHTML=['L','R'].map((k,i)=>`<g transform="translate(${58+i*104} 42)"><g clip-path="url(#pc)"><ellipse rx="34" ry="24" fill="#fff"/><g id="pi${k}"><circle r="21" fill="#55627a"/><circle r="21" fill="none" stroke="#39445a" stroke-width="2"/><circle id="pp${k}" r="9" fill="#0b0d12"/><circle cx="-6" cy="-6" r="3" fill="#fff" opacity=".8"/></g><circle id="pg${k}" r="40" fill="#ffe680" opacity="0"/></g><ellipse rx="34" ry="24" fill="none" stroke="#4a2b36" stroke-width="2.2"/></g>`).join('');
@@ -711,7 +753,7 @@ function animateExam(s,step,t,tau,T,coma){
  let m1=0,m2=0,ty=0,sc=0,pop=0,heel=0,hold=0,ph=-1,nudge=0;
  if(step=='tone'){ph=tau<5?0:tau<10?1:2;const u=tau-ph*5,go=sm(u,.9,2.4),lax=T==1||T==2;
   // normal or rigid: the limb springs back when released; hypotonic or flaccid: no recoil, so the examiner carries it back
-  const back=lax?sm(u,3.5,4.5):T==3?sm(u,3.55,3.65):sm(u,3.55,3.85);hold=sm(u,.3,.8)-(lax?sm(u,4.5,4.8):sm(u,3.5,3.7));const v=go*(1-back);if(ph==0)sc=v;else if(ph==1)pop=v;else heel=v;
+  const back=lax?sm(u,3.5,4.5):T==3?sm(u,3.55,ph==2?3.8:3.65):sm(u,3.55,ph==2?4.1:3.85);hold=sm(u,.3,.8)-(lax?sm(u,4.5,4.8):sm(u,3.5,3.7));const v=go*(1-back);if(ph==0)sc=v;else if(ph==1)pop=v;else heel=v;
   // scarf sign: the examiner's hand gives the elbow a few gentle nudges toward the midline once the arm is across
   if(ph==0)nudge=Math.max(0,Math.sin(6.283*1.5*u))*sm(u,.9,1.2)*(1-sm(u,2.9,3.4))}
  if(step=='moro'){const k=[1,.42,0][s.moro-1];m1=k*(sm(tau,1.28,1.6)-sm(tau,2,2.5));m2=s.moro==1?sm(tau,2,2.6)-sm(tau,3.6,4.4):0;
@@ -777,12 +819,15 @@ function animateExam(s,step,t,tau,T,coma){
   if(i==0&&sc){const g=SCARF[T];const release=p.roll>0?Math.sin(Math.PI*sc):0;
    p.roll=mix(p.roll,-83,sc);p.sh=mix(p.sh,g.sh,sc);p.el=mix(mix(p.el,g.el,sc),-48,release);p.sx=g.sx*sc+1.8*nudge*sc;p.wr=mix(p.wr,0,sc);p.fa=mix(p.fa,1,sc);p.open=mix(p.open,.3,sc)}
   if(i===0 && ph>0){
-   const u=tau-5*ph, raise=ph===1?sm(u,.3,1.2)-sm(u,4.2,4.9):Math.min(1,HEEL[T]*3)*heel;
+   const u=tau-5*ph, raise=ph===1?sm(u,.3,1.2)-(T==1||T==2?sm(u,4.2,4.9):sm(u,3.75,4.6)):Math.min(1,HEEL[T]*3)*heel;
    popAng=mix(48,POPL[T],pop);
    const h=HEEL[T]*heel;
    // Project the raised shin continuously through depth. Never reverse a segment length.
    const theta=(ph===1?popAng:52+113*h)*D;
-   const lateral=.34*Math.sin(theta),down=Math.cos(theta);
+   // The lower leg of the popliteal manoeuvre is drawn swung out to the infant's side, so that it turns about the
+   // knee in the plane of the picture: the angle between thigh and lower leg can be seen directly, and the hand at
+   // the ankle is clear of the hand on the knee.
+   const lateral=(ph===1?.8:.34)*Math.sin(theta),down=Math.cos(theta);
    const shin=Math.atan2(lateral,down)/D;
    // Heel to ear: as resistance falls the pelvis rolls up and the leg unfolds, so the foot travels from the
    // umbilicus (normal) up the chest (hypotonia) to the ear (flaccid).
@@ -790,13 +835,14 @@ function animateExam(s,step,t,tau,T,coma){
    p.examLeg=raise>0;
    if(ph===1){p.hip=mix(p.hip,171,raise);p.kn=mix(p.kn,Math.min(0,shin-171),raise);p.tl=mix(p.tl,.78,raise);p.sl=mix(p.sl,Math.hypot(lateral,down),raise);p.rise=13*Math.sin(theta)}
    else{
-    // Heel to ear: the examiner straightens (flattens) the leg and draws the foot toward the ear on the same side,
-    // the leg travelling up beside the trunk. How far it gets before resistance stops it is the finding: about the
-    // level of the umbilicus with normal tone, well up the chest in hypotonia, the ear when flaccid, hardly at all
-    // when rigid. Seen from above, a straight leg that is only part of the way up is foreshortened; as it comes down
-    // flat beside the trunk and head it shows its full length, and the pelvis rolls up to let the foot reach.
-    const len=HEELLEN[T];
-    p.hip=mix(p.hip,171,raise);p.kn=mix(p.kn,HEELKNEE[T],raise);p.tl=mix(p.tl,len,raise);p.sl=mix(p.sl,len*1.04,raise);p.rise=10*(1-sm(len,.4,1))}
+    // Heel to ear: the examiner draws the foot up beside the trunk toward the ear on the same side, and the leg
+    // straightens out as it goes: first the thigh swings up alongside the trunk, then the knee is extended. The
+    // leg is drawn clear of the trunk so that it can be seen to be straight. How far the foot gets before resistance
+    // stops it is the finding: about the level of the umbilicus with normal tone, well up the chest in hypotonia,
+    // the ear when flaccid (the pelvis rolling up to let it), hardly at all when rigid.
+    const len=HEELLEN[T],R=Math.min(1,HEEL[T]*3),sw=sm(heel,0,.75)*R,ex=sm(heel,.25,1)*R,
+      arc=1-.22*Math.sin(Math.PI*sm(heel,0,.75)); // the leg looks shorter in mid-swing, while it is lifted
+    p.hip=mix(p.hip,HEELHIP[T],sw);p.kn=mix(p.kn,HEELKNEE[T],ex);p.tl=mix(p.tl,len,sw)*arc;p.sl=mix(p.sl,len*1.04,ex)*arc;p.rise=10*(1-sm(len,.4,1))}
    p.raise=raise;p.lift=34*hh*hh;p.ank=mix(p.ank,-18,raise)
   }
   if(m1||m2){const reach=sm(m1,0,1);p.roll=mix(p.roll,p.roll>0?52:-45,m1);p.sh=mix(p.sh,106,m1);p.el=mix(p.el,-8,m1*(.8+.2*reach));p.wr=mix(p.wr,-9,m1);p.fa=mix(p.fa,1,m1);p.open=mix(p.open,s.moro==1?1:.3,Math.min(1,m1*1.4));p.hip=mix(p.hip,30,m1*.8);p.kn=mix(p.kn,-52,m1*.8);p.ank=mix(p.ank,26,m1);p.tl=mix(p.tl,1,m1);p.sl=mix(p.sl,1,m1);
@@ -824,6 +870,7 @@ function animateExam(s,step,t,tau,T,coma){
  const pulse=!suckOn?0:s.suck==1?(tau%2<1.55?.5+.5*Math.sin(6.283*2.2*tau):0):s.suck==2?(tau%4.4<1.6?.35*(.5+.5*Math.sin(6.283*.9*tau)):0):0;
  const open=cry?0:sm(eyeO,.02,.8);
  const crying=cry&&!vent&&step!=='suck';
+ if(isMain){vit.cry=cry&&step!=='suck'?1:0;vit.br=br;vit.m1=m1} // for the monitor: the heart answers crying, arousal and the Moro
  E.drawBody(out,rs,{shift:roll*.82,bob:crying?.65*Math.sin(11*t):.18*rs,gaze:fe*2.2*Math.sin(t*.83)+1.15*br,open,cry:crying,suck:suckOn&&s.suck<3&&!bite,pulse,jaw:crying?2+1.6*Math.sin(11*t):pulse});
  show(E.suckw,false);show(E.ett,vent&&step!=='suck');show(E.biteT,bite);
  // examiner
@@ -869,11 +916,11 @@ function animateExam(s,step,t,tau,T,coma){
   // (for the popliteal angle its fingertips sit behind the ankle, clear of the knee that the other hand is holding)
   if(ph==0)place(E.hG,out.L.El[0]-9-off,out.L.El[1]+3,82,-1,.8);else place(E.hG,out.L.A[0]-off-(ph==1?13:0),out.L.A[1]+6,96,-1,.8);
   E.hG.style.opacity=Math.min(1,gOn*2);
-  // Popliteal angle: the other hand holds the knee, thumb on one side and fingers on the other, keeping the thigh
-  // on the abdomen while the leg is extended.
-  if(E.hK&&ph==1){place(E.hK,out.L.K[0]-off*.5,out.L.K[1]+off*.87,6,1,.72);E.hK.style.opacity=Math.min(1,gOn*2)}
+  // Popliteal angle: the other hand reaches across the abdomen and holds the knee, fingers over it and thumb
+  // beside it, keeping the thigh on the abdomen while the leg is extended. It leaves the outer side free.
+  if(E.hK&&ph==1){place(E.hK,out.L.K[0]+off,out.L.K[1]+off*.14,8,1,.72);E.hK.style.opacity=Math.min(1,gOn*2)}
   // Heel to ear: the other hand steadies the pelvis on the nappy.
-  if(E.hG2&&ph==2){place(E.hG2,205+off*.5,287+ty+off,-14,1,.78);E.hG2.style.opacity=Math.min(1,gOn*2)}}
+  if(E.hG2&&ph==2){place(E.hG2,215+off*.5,292+ty+off,-6,1,.78);E.hG2.style.opacity=Math.min(1,gOn*2)}}
  const mOn=step=='moro'?hold:0;show(E.under,mOn>.02);if(mOn>.02){const o=(1-mOn)*30;place(E.hM0,159-o,150+ty-o,160,1,.84);place(E.hM1,241+o,150+ty-o,-160,-1,.84);E.under.style.opacity=Math.min(1,mOn*2)}
  show(E.midl,ph==0);show(E.elb,ph==0&&hold>.05);if(ph==0){E.elb.setAttribute('cx',out.L.El[0]);E.elb.setAttribute('cy',out.L.El[1])}
  show(E.inset,ph==1||ph==2);E.inX.style.fontSize=ph==2?'10.5px':'13px';
@@ -940,13 +987,15 @@ let prevPaint=-100;function frame(now){if(now-prevPaint<32){requestAnimationFram
  PE.pgL.setAttribute('opacity',on&&pt<2.4?.5:on?.2:0);PE.pgR.setAttribute('opacity',on&&pt>=2.4?.5:on?.2:0);
  const hid=quiz&&!quiz.checked;$('pcap').textContent=(on?'Light on':'Light off')+(hid?'':': '+(s.pup==1?'brisk constriction':s.pup==2?'small, reacting':pv=='skew'?'eyes skewed, no reaction':pv=='var'?'unequal, no reaction':'dilated, no reaction'));
  // monitor
- const hr=hrAt(s,t);if(s.resp==2){const c=t%11;spo2+=((c>6.5||c<.8?72:97)-spo2)*dt/1.9}else spo2+=(97-spo2)*dt;
- if(W){const nx=mx+dt*W/5;ph2+=dt*hr/60;const y1=Hh*.42-ecg((ph2%1)*60/hr/.36)*Hh*.36,y2=Hh*.84-rs*Hh*.12;
+ const V=vitals(s,t,dt),hr=V.hr;
+ if(W){const nx=mx+dt*W/5,y2=Hh*.84-rs*Hh*.12;let y1=py1;
   cx.clearRect(nx,0,W*.05,Hh);cx.lineWidth=2*(devicePixelRatio||1);cx.lineJoin='round';
-  cx.strokeStyle='#4ade80';cx.beginPath();cx.moveTo(mx,py1);cx.lineTo(nx,y1);cx.stroke();
+  // the QRS complex is much shorter than a frame, so the ECG is drawn with eight points per frame
+  cx.strokeStyle='#4ade80';cx.beginPath();cx.moveTo(mx,py1);for(let i=1;i<=8;i++){ph2+=dt*hr/480;y1=Hh*.42-ecg((ph2%1)*60/hr/.36)*Hh*.36;cx.lineTo(mx+(nx-mx)*i/8,y1)}cx.stroke();
   cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(mx,py2);cx.lineTo(nx,y2);cx.stroke();mx=nx;py1=y1;py2=y2;if(mx>W){mx=0;cx.clearRect(0,0,W*.05,Hh)}}
  if((now/250|0)!=((now-dt*1000)/250|0)){$('vHR').textContent=Math.round(hr);$('vSP').textContent=Math.round(spo2);$('vSP').style.color=spo2<80?'#ff6b6b':'#5cc8ff';
-  $('vRR').textContent=s.resp==1?'regular':s.resp==2?(rs==0?'pause':'periodic'):s.v.resp=='a'?'vent + own':'vent only';$('cap').innerHTML=caption(s,tau)}
+  $('vRR').textContent=V.rr;$('vRL').textContent='resp /min · '+V.pat;
+  $('vHL').textContent=quiz&&!quiz.checked?'heart rate /min':s.hr==3?'heart rate · variable':s.hr==2?'heart rate · bradycardia':hr>160?'heart rate · tachycardia':'heart rate /min';$('cap').innerHTML=caption(s,tau)}
  requestAnimationFrame(frame)}
 
 $('touch').onclick=()=>{setStep('observe');stepT0-=640;$('feedback').textContent='Foot stimulus applied. Watch the face and limbs.'};
