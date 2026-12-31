@@ -349,6 +349,11 @@ $('tbl').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.classList.conta
 // examiner's gloved hand: "point" has one finger extended (tip at 0,0); "grasp" wraps what sits at 0,0
 const hPoint=`<path d="M-1 112h32l5 110h-42z" fill="#e3b79a" stroke="#bf8f78"/><rect class="gv" x="-4" y="92" width="38" height="34" rx="10"/><path class="gc" d="M-3 118h36M-3 122h36"/><rect class="gv" x="-13" y="44" width="54" height="60" rx="16"/><path class="gv" d="M-9 76q-12-4-13-22a6.5 6.5 0 0 1 13-1q0 10 6 16z"/>${[13,25,36].map(x=>`<circle class="gv" cx="${x}" cy="48" r="7.6"/>`).join('')}<path class="gv" d="M-6.2 50V4a6.2 6.2 0 0 1 12.4 0V50z"/><path class="gc" d="M-4 17h8M-4 32h8M4 52q9-8 18 0M18 52q8-7 16 0"/>`;
 const hGrasp=`<path d="M-14 70h28l5 110h-38z" fill="#e3b79a" stroke="#bf8f78"/><rect class="gv" x="-17" y="48" width="34" height="36" rx="10"/><path class="gc" d="M-16 76h32M-16 80h32"/><rect class="gv" x="-24" y="4" width="48" height="56" rx="15"/><path class="gv" d="M-22 30q-13-8-12-34a6 6 0 0 1 12 0q0 14 7 22z"/>${[-15,-5,5,15].map((x,i)=>`<path class="gv" d="M${x-5.2} 14V${-14+Math.abs(i-1.5)*3}a5.2 5.2 0 0 1 10.4 0V14z"/>`).join('')}<path class="gc" d="M-18 -2h7M-8 -4h7M2 -4h7M12 -2h7"/>`;
+// "hold": a hand cupped round what sits at 0,0, thumb on the near side and fingers on the far side (it holds the knee)
+const hHold=(()=>{const P=(r,a)=>`${(r*Math.cos(a*Math.PI/180)).toFixed(1)} ${(r*Math.sin(a*Math.PI/180)).toFixed(1)}`,
+ // one curled finger: part of a ring, r to its middle and w thick, from angle a0 to a1 (degrees, clockwise on screen)
+ curl=(r,w,a0,a1)=>{const o=r+w/2,n=r-w/2,sw=a1>a0?1:0,big=Math.abs(a1-a0)>180?1:0;return `<path class="gv" d="M${P(o,a0)}A${o} ${o} 0 ${big} ${sw} ${P(o,a1)}A${w/2} ${w/2} 0 0 ${sw} ${P(n,a1)}A${n} ${n} 0 ${big} ${1-sw} ${P(n,a0)}A${w/2} ${w/2} 0 0 ${sw} ${P(o,a0)}Z"/>`};
+ return `<path d="M-14 86h28l5 110h-38z" fill="#e3b79a" stroke="#bf8f78"/><rect class="gv" x="-17" y="64" width="34" height="36" rx="10"/><path class="gc" d="M-16 92h32M-16 96h32"/>`+curl(29.5,11,60,-24)+curl(26,11.5,56,-40)+`<rect class="gv" x="-25" y="17" width="50" height="58" rx="17"/>`+curl(22.5,12,50,-56)+curl(22.5,13,130,224)+`<path class="gc" d="M-13 32q13 6 26 0"/>`})();
 $('baby').innerHTML=`<defs><linearGradient id="GL" x1="0" x2="1"><stop offset="0" stop-color="#5f8fe6"/><stop offset=".45" stop-color="#9dbdf7"/><stop offset="1" stop-color="#4f7fd6"/></linearGradient><radialGradient id="linen"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#e1ebe9"/></radialGradient></defs>
 <rect x="1" y="1" width="398" height="434" rx="26" fill="url(#linen)"/>
 <g id="under"><g id="hM0">${hGrasp}</g><g id="hM1">${hGrasp}</g></g>
@@ -370,7 +375,7 @@ $('baby').innerHTML=`<defs><linearGradient id="GL" x1="0" x2="1"><stop offset="0
 <defs><clipPath id="lipClip" clipPathUnits="userSpaceOnUse"><path id="lipCut" d="M-60 -20H60V240H-60Z"/></clipPath></defs>
 <g id="oralSeal"><ellipse rx="8.5" ry="5.1" fill="#bf655d"/><ellipse rx="6.35" ry="3.85" fill="#642d33"/></g>
 <g id="hP"><g clip-path="url(#lipClip)">${hPoint}</g></g>
-<g id="lipEdge"><path d="M-8 -.8Q-4 -4.6 0 -3.3Q4 -4.6 7 -.6" stroke="#c66b62" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M-7.9 0Q-6.2 4 -1.1 4.1" fill="none" stroke="#e28a7c" stroke-linecap="round" stroke-width="1.6"/></g><g id="hG">${hGrasp}</g><g id="hG2">${hGrasp}</g>
+<g id="lipEdge"><path d="M-8 -.8Q-4 -4.6 0 -3.3Q4 -4.6 7 -.6" stroke="#c66b62" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M-7.9 0Q-6.2 4 -1.1 4.1" fill="none" stroke="#e28a7c" stroke-linecap="round" stroke-width="1.6"/></g><g id="hK">${hHold}</g><g id="hG">${hGrasp}</g><g id="hG2">${hGrasp}</g>
 <circle id="rip" fill="none" stroke="var(--acc)" stroke-width="3"/>
 <g id="inset" transform="translate(286 16)"><rect width="104" height="86" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="52" y="15" text-anchor="middle" style="fill:var(--mute);font-size:9.5px">side view</text>
 <circle cx="14" cy="64" r="9" fill="var(--sk2)" stroke="var(--edge)"/><path d="M22 66H66" stroke="var(--sk2)" stroke-width="13" stroke-linecap="round"/><path id="inT" stroke="var(--sk2)" stroke-width="9" stroke-linecap="round"/><path id="inS" stroke="var(--sk2)" stroke-width="7" stroke-linecap="round"/><path id="inA" fill="none" stroke="var(--acc)" stroke-width="1.6"/><text id="inX" x="98" y="80" text-anchor="end" style="font-size:13px">90°</text></g>`;
@@ -382,7 +387,7 @@ const dir=(a,s)=>[s*Math.sin(a*D),Math.cos(a*D)];
 // the chin rests on the chest). Everything attached to the head (lips, finger, soother, tube) follows these two numbers.
 const HS=.82,HDY=4;
 const P0={roll:-65,wr:0,ank:0,pf:0,tl:1,sl:1,ua:1,fa:1,sx:0,lift:0,fs:.82};
-const POSE={normal:{...P0,sh:46,el:-133,wr:8,roll:46,hip:30,kn:-46,ank:28,open:.1,tl:.38,sl:.7,fa:.9},
+const POSE={normal:{...P0,sh:46,el:-133,wr:8,roll:46,hip:30,kn:-46,ank:26,open:.1,tl:.38,sl:.7,fa:.9},
  distal:{...P0,sh:23,el:-41,wr:-35,roll:-36,hip:26,kn:-46,ank:23,pf:.34,open:0},
  ext:{...P0,sh:15,el:-5,hip:12,kn:-5,ank:4,open:.5},
  frog:{...P0,sh:44,el:-30,hip:80,kn:-110,ank:48,open:.65},
@@ -601,7 +606,7 @@ function limb(k,s,p){
  // In this frontal projection the lateral axis is mirrored once by dir().
  // Bend toward the midline on both sides, even during transient movement.
  const limit=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
- p.el=limit(p.el,-154,0);p.kn=limit(p.kn,-138,0);
+ p.el=limit(p.el,-154,0);p.kn=limit(p.kn,p.examLeg?-160:-138,0); // the examined leg is seen end-on: its projected angle may pass the in-plane limit
  p.wr=limit(p.wr,-48,34);
  if(!p.examLeg){
    p.hip=limit(p.hip,0,88);
@@ -619,8 +624,12 @@ function limb(k,s,p){
  const o=limit(p.open,0,1);
  const H=[200+s*24,290-p.lift],t1=dir(p.hip,s),K=[H[0]+50*p.tl*t1[0],H[1]+50*p.tl*t1[1]],b2=p.hip+p.kn,t2=dir(b2,s),A=[K[0]+45*p.sl*t2[0],K[1]+45*p.sl*t2[1]];
  const raise=p.raise||0;
- const pitch=mix((48-83*p.pf-11*sm(-p.kn,0,95)+.12*p.ank)*D,.22,raise);
- const turn=mix((9+.34*p.hip)*D,.44,raise);
+ // Feet. A newborn's ankles rest dorsiflexed and the legs are turned out at the hips, so seen from above the feet
+ // point outward and a little toward the foot of the cot, clear of the shins, where they can be seen. With plantar
+ // flexion (pf) they come into line with the leg, as in decerebrate and decorticate posturing. p.af and p.ft are the
+ // small ankle and foot movements of the baby's own activity.
+ const pitch=mix(mix(-28+(p.af||0),-35-11*sm(-p.kn,0,95)+.12*p.ank,p.pf)*D,.22,raise);
+ const turn=mix(mix(52+.12*p.hip+(p.ft||0),9+.34*p.hip,p.pf)*D,.44,raise);
  // A leg raised for the tone manoeuvres lies over the trunk. Lift the whole limb, hip included, just clear of the
  // abdomen and keep it close to level, so it is lit as a limb and not as a steep, shadowed stump.
  const hz=7+45*raise,kz=mix(10+Math.sqrt(Math.max(0,1-p.tl*p.tl))*44,56,raise);
@@ -638,7 +647,11 @@ const SICK=[['#fbd0bf','#f2b29f','#d8917e','#c98572','#c9566b',0,0],['#f6d7cb','
 let sickNow=-1,legFront=false,suckTool='finger';
 function setSick(l){sickNow=l}
 const TONE=s=>s.tone==1?0:s.tone==2?1:s.v.tone=='b'?3:2; // 0 normal, 1 hypotonia, 2 flaccid, 3 rigid
-const SCARF=[{sh:-72,sx:4,el:-26},{sh:-90,sx:15,el:-20},{sh:-96,sx:25,el:-8},{sh:6,sx:0,el:-60}],POPL=[95,140,178,45],HEEL=[.4,.78,1,.06];
+const SCARF=[{sh:-72,sx:4,el:-26},{sh:-90,sx:15,el:-20},{sh:-96,sx:25,el:-8},{sh:6,sx:0,el:-60}],POPL=[95,140,178,45],HEEL=[.4,.78,1,.06],
+ // heel to ear with the leg straightened: how long the leg looks from above at its limit (short = still tilted up
+ // toward the viewer, 1 = lying flat beside the trunk, more = the pelvis has rolled up too), the knee bend that
+ // remains, the hip angle drawn in the side view, and what the heel reaches
+ HEELLEN=[.46,.94,1.22,.38],HEELKNEE=[-15,-8,-3,-44],HEELSIDE=[117,157,178,70],HEELTO=['to the umbilicus','to the upper chest','to the ear','will not lift'];
 
 /* ---------- physiology signals ---------- */
 let spo2=97,pupL=9,pupR=9,lastT=0;
@@ -661,9 +674,9 @@ addEventListener('resize',size);
 function caption(s,tau){const q=quiz&&!quiz.checked,c=(t,f,h)=>`<b>${t}</b> ${q?h:f}`,T=TONE(s);
  if(step=='observe')return c('Observation.','A stimulus to the sole tests arousal: '+['a prompt response (alert'+(s.v.loc=='hyper'?', hyperalert and jittery':s.v.loc=='irrit'?', irritable and crying':'')+').','a delayed but complete response (lethargic).','no arousal and no movement (stupor or coma).'][s.loc-1]+' Spontaneous activity is '+(s.loc==3?'absent':['normal','decreased','absent'][s.act-1])+'; posture is '+(s.post==1?'flexed':s.post==2?{distal:'strong distal flexion',ext:'complete extension',frog:'frog-legged'}[s.v.post]:s.v.post=='decort'?'decorticate':'decerebrate')+'.','Watch arousal to the sole flick, spontaneous movement, resting posture, colour and the monitor.');
  if(step=='tone'){const nr=' No recoil, so the examiner returns the limb.';
-  if(tau<5)return c('Tone, scarf sign: the hand is drawn across the chest while the elbow is nudged toward the midline.',['The elbow reaches the midline but does not cross it, then recoils (normal).','The elbow crosses the midline with little resistance (hypotonia).'+nr,'The arm wraps across like a scarf with no resistance (flaccid).'+nr,'The arm barely moves (rigid).'][T],'Where does the elbow stop relative to the dashed midline, and does the arm recoil?');
-  if(tau<10)return c('Tone, popliteal angle: one hand fixes the knee on the abdomen, the other extends the leg from behind the ankle.',['About 90°, with recoil (normal).','Wide, about 140° (hypotonia).'+nr,'The knee extends fully, about 180° (flaccid).'+nr,'The knee will not extend (rigid).'][T],'Read the angle in the side view; does the leg recoil?');
-  return c('Tone, heel to ear: one hand steadies the pelvis on the nappy, the other draws the foot toward the same-side ear.',['Resistance limits the upward movement.','The leg moves farther toward the head (hypotonia).'+nr,'The leg lifts with minimal resistance (flaccid).'+nr,'The leg cannot be flexed up (rigid).'][T],'How far does the foot travel, and does the leg recoil?')}
+  if(tau<5)return c('Tone, scarf sign: one hand nudges the elbow toward the midline and tries to carry it across.',['The elbow reaches the midline but does not cross it, then recoils (normal).','The elbow crosses the midline with little resistance (hypotonia).'+nr,'The arm wraps across like a scarf with no resistance (flaccid).'+nr,'The arm barely moves (rigid).'][T],'Where does the elbow stop relative to the dashed midline, and does the arm recoil?');
+  if(tau<10)return c('Tone, popliteal angle: one hand holds the knee on the abdomen, the other extends the leg from behind the ankle.',['About 90°, with recoil (normal).','Wide, about 140° (hypotonia).'+nr,'The knee extends fully, about 180° (flaccid).'+nr,'The knee will not extend (rigid).'][T],'Read the angle in the side view; does the leg recoil?');
+  return c('Tone, heel to ear: one hand steadies the pelvis on the nappy; the other straightens the leg and draws the foot toward the same-side ear.',['The foot stops at about the level of the umbilicus, then the leg recoils (normal).','The foot travels well up the chest (hypotonia).'+nr,'The heel reaches the ear with no resistance (flaccid).'+nr,'The leg cannot be lifted (rigid).'][T],'How far does the foot travel, and does the leg recoil?')}
  if(step=='suck')return c((s.resp===3?'Isolated reflex demonstration (airway equipment hidden). ':'')+(suckTool=='finger'?'Suck with a gloved finger.':'Suck with a soother.'),['Vigorous, rhythmic sucking.','Weak, poorly sustained suck with occasional biting.','No suck.'][s.suck-1],'Judge the strength and rhythm of sucking.');
  if(step=='moro')return c('Moro: head and shoulders supported, then released a short way.',['Complete: arms abduct and extend with hands opening, then adduct and flex; the infant may cry.','Incomplete: partial abduction only.','Absent: no response.'][s.moro-1],'Watch the arms and hands after the release.');
  return c('Pupils: penlight to each eye.',s.pup==1?'Normal size with brisk constriction.':s.pup==2?'Constricted, still reacting.':{fixed:'Dilated and non-reactive.',skew:'Skew deviation of the eyes.',var:'Unequal in size and non-reactive.'}[s.v.pup]||'Dilated and non-reactive.','Use the close-up below the baby.')}
@@ -695,32 +708,37 @@ function animateExam(s,step,t,tau,T,coma){
  }
  const fe=coma?0:Math.max(f,(s.loc==1?.95:.6)*br*(s.post==3?.2:1));
  // manoeuvre envelopes
- let m1=0,m2=0,ty=0,sc=0,pop=0,heel=0,hold=0,ph=-1;
+ let m1=0,m2=0,ty=0,sc=0,pop=0,heel=0,hold=0,ph=-1,nudge=0;
  if(step=='tone'){ph=tau<5?0:tau<10?1:2;const u=tau-ph*5,go=sm(u,.9,2.4),lax=T==1||T==2;
   // normal or rigid: the limb springs back when released; hypotonic or flaccid: no recoil, so the examiner carries it back
-  const back=lax?sm(u,3.5,4.5):T==3?sm(u,3.55,3.65):sm(u,3.55,3.85);hold=sm(u,.3,.8)-(lax?sm(u,4.5,4.8):sm(u,3.5,3.7));const v=go*(1-back);if(ph==0)sc=v;else if(ph==1)pop=v;else heel=v}
+  const back=lax?sm(u,3.5,4.5):T==3?sm(u,3.55,3.65):sm(u,3.55,3.85);hold=sm(u,.3,.8)-(lax?sm(u,4.5,4.8):sm(u,3.5,3.7));const v=go*(1-back);if(ph==0)sc=v;else if(ph==1)pop=v;else heel=v;
+  // scarf sign: the examiner's hand gives the elbow a few gentle nudges toward the midline once the arm is across
+  if(ph==0)nudge=Math.max(0,Math.sin(6.283*1.5*u))*sm(u,.9,1.2)*(1-sm(u,2.9,3.4))}
  if(step=='moro'){const k=[1,.42,0][s.moro-1];m1=k*(sm(tau,1.28,1.6)-sm(tau,2,2.5));m2=s.moro==1?sm(tau,2,2.6)-sm(tau,3.6,4.4):0;
   ty=-4*sm(tau,.4,1)+9*sm(tau,1.2,1.3)-5*sm(tau,1.4,2);hold=sm(tau,.15,.4)-sm(tau,1.22,1.4);if(s.moro==1&&s.loc===1&&tau>1.7&&tau<4.3)cry=true}
  const sz=s.seiz?Math.pow(1-(t*2.6%1),3):0;if(s.seiz){eyeO=.04;cry=false}
  const out={};let popAng=50;
  // ---- spontaneous movement ----
- // Measured on the demonstration video (optical flow, same scale as this drawing), the fastest limb of an active
- // newborn moves at about 40 px/s half of the time and above 130 px/s a tenth of the time: separate kicks and reaches
- // with short lulls between them, not a steady sway. So movement here is a train of discrete excursions. Each one
- // starts from rest, follows a bell-shaped speed curve (as real limb movements do) and returns to rest, which keeps
- // it smooth at any speed. Most are made by both sides together (symmetrical), a few by one limb alone, and their
- // timing and size vary from one to the next (spontaneous). Decreased activity is the same repertoire made small,
- // slow and rare.
- const R=s.act==1?1:.5,rare=s.act==1?1:.55,
-   rnd=(n,k)=>{let h=Math.imul(n|0,374761393)^Math.imul(k|0,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296},
-   ease=x=>x<=0?0:x>=1?1:x*x*x*(10+x*(6*x-15)),
-   // At most one excursion per time slot. It begins and ends at rest inside its slot, so successive ones never
-   // collide, and a larger one takes longer. lag lets one side trail the other; side gives each its own size.
-   burst=(L,seed,chance,d0,d1,hold,lag,side)=>{const c=(t-lag)*R+seed*7.31,n=Math.floor(c/L),u=c-n*L;if(rnd(n,seed)>chance*rare)return 0;
-     const size=rnd(n,seed+3),d=mix(d0,d1,.35*rnd(n,seed+1)+.65*size),x=(u-(L-d)*rnd(n,seed+2))/d;if(x<=0||x>=1)return 0;
-     const go=.34+.12*rnd(n,seed+4),stay=hold*rnd(n,seed+5);
-     return(.5+.5*size)*(.82+.18*rnd(n,seed+6+side))*(x<go?ease(x/go):x<go+stay?1:1-ease((x-go-stay)/(1-go-stay)))};
- const bout=s.act==1?.7+.3*sm(.5+.34*Math.sin(t*.61)+.3*Math.sin(t*.37+1),.1,.6):.6;
+ // The normal general movements of a term newborn are "writhing" movements (Prechtl): the whole body takes part in
+ // a variable sequence of arm, leg, neck and trunk movements of small to moderate amplitude and slow to moderate
+ // speed. They wax and wane and begin and end gradually, and rotations superimposed on flexion and extension, with
+ // slight changes of direction, make the limbs trace ellipses; that is what looks fluent and elegant. Limbs that all
+ // contract and relax together, and brief abrupt movements, are abnormal patterns. So nothing here starts or stops
+ // suddenly. Every joint follows slow sine waves. There is no beat: the pace of the arms and of the legs keeps
+ // changing, so a limb hurries, slows, lingers and moves on, and no two cycles last the same time. The activity
+ // drifts between the arms and the legs, both taking part most of the time. Flexion-extension and rotation run
+ // about a quarter of a cycle apart, which gives the ellipses, and that relation wanders too, so the paths keep
+ // changing shape. The two sides do the same things, to the same extent, without moving in step; the legs drift
+ // between kicking in turn and kicking together. Decreased activity is the same movement made small and slow.
+ const R=s.act==1?1:.6,tt=t*R,
+   // a smooth wave between -1 and 1 that never repeats (three sine waves with no common period)
+   nz=(f,p)=>.5*Math.sin(f*tt+p)+.3*Math.sin(f*1.618*tt+2.1*p+1)+.2*Math.sin(f*2.414*tt+3.3*p+2),
+   // pace: how far a limb is ahead of or behind a steady beat. Its rate of change is what hurries the limb and slows
+   // it: from about a quarter of the average pace to nearly twice it, never backwards.
+   pace=p=>1.65*Math.sin(.53*tt+p)+.74*Math.sin(.89*tt+2.3*p+1)+.32*Math.sin(1.37*tt+3.1*p+2),
+   // focus: the activity drifts between the arms (toward 1) and the legs (toward 0)
+   focus=.5+.62*nz(.41,6.2),part=x=>.18+(1-.18)*sm(x,.15,.95);
+ const bout=s.act==1?.55+(1-.55)*sm(.5+.5*nz(.23,7.1),.2,.8):.9; // the whole baby waxes and wanes
  // Quieter while being handled for tone and suck, and quieter still while the head is held for the Moro, so that
  // the reflex (or its absence) is not confused with the baby's own movement.
  const calm=step==='observe'||step==='pupils'?1:step==='moro'?.15:.3;
@@ -730,30 +748,34 @@ function animateExam(s,step,t,tau,T,coma){
  // jumping when the step changes, Stimulate or Soothe is pressed, or a finding is changed. A thumbnail always shows
  // one unchanging state, so it needs none.
  if(isMain){const dt=t-easedAt,k=dt>0&&dt<.25?1-Math.exp(-dt/.15):1;ampNow+=(amp-ampNow)*k;cryNow+=(cryMove-cryNow)*k;easedAt=t;amp=ampNow;cryMove=cryNow}
- [['L',-1,0],['R',1,1]].forEach(([k,sd,i])=>{const p={...base},
-   // slow background sway, two thirds shared by both sides
-   wv=(a,b)=>.66*Math.sin(t*a*R*1.4+b)+.34*Math.sin(t*a*.9*R*1.4+b+2.3+i*2.1),
-   both=(a,b,x,y)=>1-(1-x*a)*(1-y*b),
-   // the leg whose sole was flicked stays drawn up (withdrawal) while that response lasts, rather than kicking out
-   KQ=amp*(i==0?1-.75*br:1)*both(burst(1.5,11,.72,.6,1.0,.12,.09*i,i),burst(1.9,51+20*i,.28,.6,1.0,.12,0,0),.92,.8),
-   RQ=amp*both(burst(2.1,31,.66,.8,1.4,.3,.11*(1-i),i),burst(2.5,91+20*i,.26,.8,1.4,.3,0,0),.92,.8);
-  // legs: from a flexed posture a kick extends hip and knee, the legs staying close to parallel (adducted) and never
-  // fully straight (a term newborn keeps some hip and knee flexion); from an extended posture it is a partial flexion
-  if(base.tl<.9){p.tl=mix(p.tl,.92,KQ);p.sl=mix(p.sl,.98,KQ);p.hip=mix(p.hip,6,KQ);p.kn=mix(p.kn,-13,KQ);p.ank=mix(p.ank,10,KQ)}
-  else{p.tl=mix(p.tl,.8,KQ);p.sl=mix(p.sl,.9,KQ);p.hip=mix(p.hip,Math.min(84,p.hip+14),KQ);p.kn=mix(p.kn,Math.max(-128,p.kn-36),KQ);p.ank+=8*KQ}
-  // between kicks the limbs are never quite still: a slow writhing of knee and elbow, always toward the side that is
-  // free to move (a flexed joint unfolds a little, an extended one bends a little), fading while a kick or reach is under way
-  p.kn+=(base.tl<.9?10*wv(1.5,4):-10*(.5+.5*wv(1.5,4)))*amp*(1-KQ);
-  p.hip+=5*amp*wv(1.3,3)*(1-.6*KQ)+(i==0&&!coma?14*br:0);p.ank+=6*amp*wv(1.9,1);p.curl=amp*(.5+.5*wv(2.6,1));
-  // arms: from a flexed posture the arm lifts and unfolds part of the way and the hand opens, to a different place each
-  // time (out to the side, or up beside the head); the elbow stays bent, which is what tells this apart from the
-  // straight-armed spread of a Moro reflex. From an extended posture the arm flexes a little
-  if(base.el<-90){p.el=mix(p.el,-85+15*wv(.23,4),RQ);p.sh+=(44+30*wv(.19,1))*RQ}else p.el=mix(p.el,Math.max(-150,p.el-40),RQ);
-  p.el+=(base.el<-90?1:-1)*16*amp*(.5+.5*wv(1.7,1))*(1-RQ);
-  p.sh+=10*amp*wv(1.5,0);p.wr+=9*amp*wv(2.3,2);p.open=mix(p.open,.75,RQ)+.15*amp*(.5+.5*wv(2.9,5));
+ [['L',-1,0],['R',1,1]].forEach(([k,sd,i])=>{const p={...base},side=i?1:-1,
+   // how much the arms and the legs are taking part just now (the same on both sides, so the movement stays
+   // symmetrical), a little more or less on each side, and a different size for every excursion
+   size=q=>.78+(1-.78)*nz(.53,3.7*q+1),
+   // the leg whose sole was flicked stays drawn up (withdrawal) while that response lasts
+   aA=amp*part(1.5*focus+.2*nz(.83,1.3))*(1-.18+.18*nz(.67,2.9*i+.7)),
+   aL=amp*part(1.5*(1-focus)+.2*nz(.71,4.4))*(1-.18+.18*nz(.59,2.9*i+5.2))*(i==0?1-.75*br:1),
+   // phase of this arm and of this leg: the changing pace, with the two sides a varying part of a cycle apart
+   // (the arms a little, the legs anything from together to alternating)
+   thA=2.65*tt+pace(2.2)+side*(.35+.45*nz(.13,5.1)),
+   thL=3.2*tt+1.21*pace(8.3)+side*(.8+.7*nz(.11,3.3)),
+   // E: flexion to extension and back; Q: the rotation that runs a quarter of a cycle behind it (so the hand and
+   // foot go round ellipses, not back and forth along a line); H: a small faster wobble that keeps changing the path
+   EA=aA*Math.pow(.5-.5*Math.cos(thA),1.2)*size(i),QA=aA*Math.sin(thA+.25+.45*nz(.29,9.1+i)),HA=aA*Math.sin(2*thA+.9),
+   EL=aL*Math.pow(.5-.5*Math.cos(thL),1.35)*size(2+i),QL=aL*Math.sin(thL+.25+.45*nz(.31,11.3+i)),HL=aL*Math.sin(2*thL+.6);
+  // legs: from a flexed posture the hip and knee unfold together and fold again, never fully straight, while the
+  // knee circles and the foot turns and flexes at the ankle; from an extended posture the leg flexes a little
+  if(base.tl<.9){p.tl=mix(p.tl,.9,EL);p.sl=mix(p.sl,.97,EL);p.hip=mix(p.hip,7,EL)+(9*QL+3*aL*nz(.9,4+i))*(1-.55*EL);p.kn=mix(p.kn,-14,EL)+7*QL+3*HL;p.ank=mix(p.ank,12,EL)}
+  else{p.tl=mix(p.tl,.8,EL);p.sl=mix(p.sl,.9,EL);p.hip=mix(p.hip,Math.min(84,p.hip+14),EL)+3*QL;p.kn=mix(p.kn,Math.max(-128,p.kn-36),EL)-5*aL*(.5+.5*Math.sin(thL+.25))}
+  p.af=9*QL;p.ft=11*HL;p.hip+=(i==0&&!coma?14*br:0);p.curl=aL*(.5-.5*Math.cos(thL-.6));
+  // arms: from a flexed posture the elbow unfolds part of the way as the arm lifts, the forearm swings round the
+  // upper arm, the wrist follows and the hand opens; from an extended posture the arm flexes a little
+  if(base.el<-90){p.el+=70*EA+5*HA;p.sh+=24*EA+13*QA+9*aA*nz(.8,6+i);p.roll+=44*QA+7*HA;p.open=mix(p.open,.7,Math.min(1,1.2*EA))}
+  else{p.el=mix(p.el,Math.max(-150,p.el-40),EA);p.sh+=9*QA;p.roll+=18*QA}
+  p.wr+=11*aA*Math.sin(thA-.9);p.open+=.12*aA*(.5-.5*Math.cos(thA-.4));
   if(jit){const j=Math.sin(t*38+i)*1.6;p.el+=j;p.kn+=j}
   if(i==0&&sc){const g=SCARF[T];const release=p.roll>0?Math.sin(Math.PI*sc):0;
-   p.roll=mix(p.roll,-83,sc);p.sh=mix(p.sh,g.sh,sc);p.el=mix(mix(p.el,g.el,sc),-48,release);p.sx=g.sx*sc;p.wr=mix(p.wr,0,sc);p.fa=mix(p.fa,1,sc);p.open=mix(p.open,.3,sc)}
+   p.roll=mix(p.roll,-83,sc);p.sh=mix(p.sh,g.sh,sc);p.el=mix(mix(p.el,g.el,sc),-48,release);p.sx=g.sx*sc+1.8*nudge*sc;p.wr=mix(p.wr,0,sc);p.fa=mix(p.fa,1,sc);p.open=mix(p.open,.3,sc)}
   if(i===0 && ph>0){
    const u=tau-5*ph, raise=ph===1?sm(u,.3,1.2)-sm(u,4.2,4.9):Math.min(1,HEEL[T]*3)*heel;
    popAng=mix(48,POPL[T],pop);
@@ -766,14 +788,21 @@ function animateExam(s,step,t,tau,T,coma){
    // umbilicus (normal) up the chest (hypotonia) to the ear (flaccid).
    const hh=ph===2?h:0;
    p.examLeg=raise>0;
-   p.hip=mix(p.hip,171,raise);p.kn=mix(p.kn,Math.min(0,shin-171),raise);
-   p.tl=mix(p.tl,ph===1?.78:mix(.9,1.2,hh),raise);p.sl=mix(p.sl,Math.hypot(lateral,down)*(1+.3*hh),raise);
-   p.raise=raise;p.rise=13*Math.sin(theta);p.lift=34*hh*hh;p.ank=mix(p.ank,-18,raise)
+   if(ph===1){p.hip=mix(p.hip,171,raise);p.kn=mix(p.kn,Math.min(0,shin-171),raise);p.tl=mix(p.tl,.78,raise);p.sl=mix(p.sl,Math.hypot(lateral,down),raise);p.rise=13*Math.sin(theta)}
+   else{
+    // Heel to ear: the examiner straightens (flattens) the leg and draws the foot toward the ear on the same side,
+    // the leg travelling up beside the trunk. How far it gets before resistance stops it is the finding: about the
+    // level of the umbilicus with normal tone, well up the chest in hypotonia, the ear when flaccid, hardly at all
+    // when rigid. Seen from above, a straight leg that is only part of the way up is foreshortened; as it comes down
+    // flat beside the trunk and head it shows its full length, and the pelvis rolls up to let the foot reach.
+    const len=HEELLEN[T];
+    p.hip=mix(p.hip,171,raise);p.kn=mix(p.kn,HEELKNEE[T],raise);p.tl=mix(p.tl,len,raise);p.sl=mix(p.sl,len*1.04,raise);p.rise=10*(1-sm(len,.4,1))}
+   p.raise=raise;p.lift=34*hh*hh;p.ank=mix(p.ank,-18,raise)
   }
   if(m1||m2){const reach=sm(m1,0,1);p.roll=mix(p.roll,p.roll>0?52:-45,m1);p.sh=mix(p.sh,106,m1);p.el=mix(p.el,-8,m1*(.8+.2*reach));p.wr=mix(p.wr,-9,m1);p.fa=mix(p.fa,1,m1);p.open=mix(p.open,s.moro==1?1:.3,Math.min(1,m1*1.4));p.hip=mix(p.hip,30,m1*.8);p.kn=mix(p.kn,-52,m1*.8);p.ank=mix(p.ank,26,m1);p.tl=mix(p.tl,1,m1);p.sl=mix(p.sl,1,m1);
    const returnArc=sm(m2,0,.5);const cross=p.roll>0?Math.sin(Math.PI*returnArc):0;
    p.roll=mix(p.roll,-65,returnArc);p.sh=mix(p.sh,30,m2);p.el=mix(mix(p.el,-138,m2),-52,cross);p.wr=mix(p.wr,-8,m2);p.open=mix(p.open,.1,m2)}
-  if(cryMove&&!coma&&s.act!==3){p.el-=9*cryMove*Math.sin(5*t+i);p.sh+=8*cryMove*Math.cos(3*t+i);p.hip+=7*cryMove*Math.sin(t*5.1+i);p.kn-=9*cryMove*Math.cos(4*t+i)}
+  if(cryMove&&!coma&&s.act!==3){p.el-=9*cryMove*Math.sin(5*t+i);p.sh+=8*cryMove*Math.cos(3*t+i);p.hip+=7*cryMove*(.5+.5*Math.sin(t*5.1+i));p.kn-=9*cryMove*(.5+.5*Math.cos(4*t+i))}
   if(sz&&i==1){p.sh+=10*sz;p.el+=24*sz;p.hip+=8*sz;p.kn-=14*sz;p.open=0}
   out[k]=limb(k,sd,p)});
  // body, chest, head
@@ -833,21 +862,25 @@ function animateExam(s,step,t,tau,T,coma){
  }
  const rp=step=='observe'?sm(tau,1,1.05)*(1-sm(tau,1.05,1.6)):0;show(E.rip,rp>.01);if(rp>.01){E.rip.setAttribute('cx',out.L.F[0]);E.rip.setAttribute('cy',out.L.F[1]);E.rip.setAttribute('r',6+22*sm(tau,1,1.6));E.rip.style.opacity=rp}
  const gOn=step=='tone'?hold:0;show(E.hG,gOn>.02);
- if(E.hG2)show(E.hG2,gOn>.02);
- if(gOn>.02){const off=(1-gOn)*50,u=tau-5*ph;if(ph==0)place(E.hG,out.L.W[0]+off,out.L.W[1]+2,-96,1,.8);else place(E.hG,out.L.A[0]-off,out.L.A[1]+6,96,-1,.8);E.hG.style.opacity=Math.min(1,gOn*2);
-  // The second hand does what the examiner's other hand does in each manoeuvre.
-  if(E.hG2){
-   if(ph==0){ // scarf sign: nudge the elbow toward the midline while the first hand draws the hand across
-    const nudge=2.6*Math.max(0,Math.sin(6.283*1.5*u))*sm(u,.9,1.2)*(1-sm(u,2.9,3.4));
-    place(E.hG2,out.L.El[0]-9-off+nudge,out.L.El[1]+3,82,-1,.72)}
-   else if(ph==1) // popliteal angle: fix the knee on the abdomen while the other hand extends the leg
-    place(E.hG2,out.L.K[0]-9-off*.6,out.L.K[1]+12+off,30,1,.7);
-   else // heel to ear: steady the pelvis with a hand on the nappy
-    place(E.hG2,205+off*.5,287+ty+off,-14,1,.78);
-   E.hG2.style.opacity=Math.min(1,gOn*2)}}
+ if(E.hG2)show(E.hG2,gOn>.02&&ph==2);if(E.hK)show(E.hK,gOn>.02&&ph==1);
+ if(gOn>.02){const off=(1-gOn)*50;
+  // Scarf sign: one hand only. It takes the elbow from the outer side and nudges it toward the midline and, if the
+  // arm lets it, across. Popliteal angle and heel to ear: this hand takes the leg at the ankle.
+  // (for the popliteal angle its fingertips sit behind the ankle, clear of the knee that the other hand is holding)
+  if(ph==0)place(E.hG,out.L.El[0]-9-off,out.L.El[1]+3,82,-1,.8);else place(E.hG,out.L.A[0]-off-(ph==1?13:0),out.L.A[1]+6,96,-1,.8);
+  E.hG.style.opacity=Math.min(1,gOn*2);
+  // Popliteal angle: the other hand holds the knee, thumb on one side and fingers on the other, keeping the thigh
+  // on the abdomen while the leg is extended.
+  if(E.hK&&ph==1){place(E.hK,out.L.K[0]-off*.5,out.L.K[1]+off*.87,6,1,.72);E.hK.style.opacity=Math.min(1,gOn*2)}
+  // Heel to ear: the other hand steadies the pelvis on the nappy.
+  if(E.hG2&&ph==2){place(E.hG2,205+off*.5,287+ty+off,-14,1,.78);E.hG2.style.opacity=Math.min(1,gOn*2)}}
  const mOn=step=='moro'?hold:0;show(E.under,mOn>.02);if(mOn>.02){const o=(1-mOn)*30;place(E.hM0,159-o,150+ty-o,160,1,.84);place(E.hM1,241+o,150+ty-o,-160,-1,.84);E.under.style.opacity=Math.min(1,mOn*2)}
  show(E.midl,ph==0);show(E.elb,ph==0&&hold>.05);if(ph==0){E.elb.setAttribute('cx',out.L.El[0]);E.elb.setAttribute('cy',out.L.El[1])}
- show(E.inset,ph==1);if(ph==1){const hx=66,hy=66,kx=62,ky=38,a=(81-popAng)*D,ax=kx+24*Math.cos(a),ay=ky+24*Math.sin(a);E.inT.setAttribute('d',`M${hx} ${hy}L${kx} ${ky}`);E.inS.setAttribute('d',`M${kx} ${ky}L${ax} ${ay}`);
+ show(E.inset,ph==1||ph==2);E.inX.style.fontSize=ph==2?'10.5px':'13px';
+ if(ph==2){ // side view of heel to ear: a straightened leg lifted from the hip, and what the heel reaches
+  const r=Math.min(1,HEEL[T]*3)*heel,a=mix(64,HEELSIDE[T],r)*D,b=a+mix(46,-HEELKNEE[T],r)*.8*D*-1,kx=66+25*Math.cos(a),ky=66-25*Math.sin(a),ax=kx+21*Math.cos(b),ay=ky-21*Math.sin(b);
+  E.inT.setAttribute('d',`M66 66L${kx} ${ky}`);E.inS.setAttribute('d',`M${kx} ${ky}L${ax} ${ay}`);E.inA.setAttribute('d',`M${ax-2.4} ${ay}a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0`);E.inX.textContent=heel>.7?HEELTO[T]:''}
+ if(ph==1){const hx=66,hy=66,kx=62,ky=38,a=(81-popAng)*D,ax=kx+24*Math.cos(a),ay=ky+24*Math.sin(a);E.inT.setAttribute('d',`M${hx} ${hy}L${kx} ${ky}`);E.inS.setAttribute('d',`M${kx} ${ky}L${ax} ${ay}`);
   E.inA.setAttribute('d',`M${kx+9*Math.cos(81*D)} ${ky+9*Math.sin(81*D)}A9 9 0 0 0 ${kx+9*Math.cos(a)} ${ky+9*Math.sin(a)}`);E.inX.textContent=(quiz&&!quiz.checked?'':'≈ ')+Math.round(popAng)+'°'}
 
  return rs
