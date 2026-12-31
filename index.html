@@ -355,7 +355,7 @@ $('baby').innerHTML=`<defs><linearGradient id="GL" x1="0" x2="1"><stop offset="0
 <g id="body">
 <foreignObject width="400" height="436"><canvas xmlns="http://www.w3.org/1999/xhtml" id="surface" style="display:block;width:400px;height:436px;filter:drop-shadow(2px 5px 5px #39231c38)"></canvas></foreignObject>
 <path id="midl" d="M200 173V269" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 4"/>
-<g id="headg" transform="translate(20 10) scale(.9)">
+<g id="headg" transform="translate(${(200*(1-.82)).toFixed(2)} ${(159+4-164.23*.82).toFixed(2)}) scale(.82)">
 <g id="ett"><path d="M160 127q40 8 80 0l3 12q-43 9-86 0z" fill="#f8f3ea" stroke="#d6ccbc"/><path d="M196 128l2 12M204 128l-2 12" stroke="#d6ccbc"/>
 <g fill="none" stroke-linecap="round"><path d="M332 86L392 40M336 98L396 74" stroke="#cfe0f2" stroke-width="11"/><path d="M332 86L392 40M336 98L396 74" stroke="#93b4d8" stroke-width="11" stroke-dasharray="1.6 4.4" stroke-linecap="butt"/>
 <path d="M201 141C222 142 252 128 312 98" stroke="#a9b8cb" stroke-width="8.6"/><path d="M201 141C222 142 252 128 312 98" stroke="#f3f7fb" stroke-width="6.2"/><path d="M201 141C222 142 252 128 312 98" stroke="#3a7bd5" stroke-width="1.1" transform="translate(0 -2)"/><path d="M214 140C232 138 256 126 300 104" stroke="#4a5670" stroke-width="5" stroke-dasharray="1 8.5" stroke-linecap="butt" opacity=".55"/></g>
@@ -378,8 +378,11 @@ let E={};document.querySelectorAll('#baby [id]').forEach(e=>E[e.id]=e);
 document.querySelector('#ec ellipse').setAttribute('rx',8);document.querySelector('#ec ellipse').setAttribute('ry',5.4);
 const D=Math.PI/180,sm=(x,a,b)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 const dir=(a,s)=>[s*Math.sin(a*D),Math.cos(a*D)];
+// Head size relative to the trunk, and how far the chin sits down onto the chest (a newborn's neck looks short because
+// the chin rests on the chest). Everything attached to the head (lips, finger, soother, tube) follows these two numbers.
+const HS=.82,HDY=4;
 const P0={roll:-65,wr:0,ank:0,pf:0,tl:1,sl:1,ua:1,fa:1,sx:0,lift:0,fs:.82};
-const POSE={normal:{...P0,sh:46,el:-133,wr:8,roll:46,hip:63,kn:-110,ank:53,open:.1,tl:.82,sl:.85,fa:.9},
+const POSE={normal:{...P0,sh:46,el:-133,wr:8,roll:46,hip:41,kn:-96,ank:60,open:.1,tl:.82,sl:.85,fa:.9},
  distal:{...P0,sh:23,el:-41,wr:-35,roll:-36,hip:26,kn:-46,ank:23,pf:.34,open:0},
  ext:{...P0,sh:15,el:-5,hip:12,kn:-5,ank:4,open:.5},
  frog:{...P0,sh:44,el:-30,hip:80,kn:-110,ank:48,open:.65},
@@ -478,7 +481,7 @@ function makeSurface(canvas,scale){
   }
  }
  function sculptHead(f){
-  const size=.9,cx=200+f.shift,bottom=159+f.bob+size*f.jaw,top=bottom-size*(113+f.jaw);
+  const size=HS,cx=200+f.shift,bottom=159+HDY+f.bob+size*f.jaw,top=bottom-size*(113+f.jaw);
   const face=faces[f.cry?3:0],rest=faces[1],purse=faces[2];
   const gauss=(x,y,a,b)=>Math.exp(-x*x/a-y*y/b);
   for(let j=Math.floor(top*scale);j<bottom*scale;j++){
@@ -518,7 +521,7 @@ function makeSurface(canvas,scale){
  return (out,rs,f)=>{
   depth.fill(-120);pix.fill(0);
   // The jaw projects in front of the soft tissues of the neck.
-  const jaw=159+f.bob+.9*f.jaw,offset=f.shift*.28+f.gaze*.18;
+  const jaw=159+HDY+f.bob+HS*f.jaw,offset=f.shift*.28+f.gaze*.18;
   for(let j=Math.floor(135*scale);j<183*scale;j++){
    const y=j/scale,u=sm(y,151,181),cx=200+offset*(1-u);
    const w=20.3+3.5*(1-sm(y,138,153))+23.5*sm(y,154,173);
@@ -574,7 +577,7 @@ function makeSurface(canvas,scale){
   for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){
    const p=j*W+i,z=depth[p];if(z<-100)continue;
    const dx=max(-3,min(3,(depth[p+1]-depth[p-1])*scale*.5)),dy=max(-3,min(3,(depth[p+W]-depth[p-W])*scale*.5));
-   const chinBand=sm(29-abs(i/scale-200-offset),0,8)*sm(j/scale,144,154)*(1-sm(j/scale,161,167)); const inv=1/sqrt(1+dx*dx+dy*dy),diff=mix(max(0,(.83+.34*dx+.42*dy)*inv),.65-.006*(i/scale-200-offset),chinBand);
+   const chinBand=sm(29-abs(i/scale-200-offset),0,8)*sm(j/scale,144+HDY,154+HDY)*(1-sm(j/scale,161+HDY,167+HDY)); const inv=1/sqrt(1+dx*dx+dy*dy),diff=mix(max(0,(.83+.34*dx+.42*dy)*inv),.65-.006*(i/scale-200-offset),chinBand);
    const shadow=(1-chinBand)*max(0,min(1,(max(depth[p-stride],depth[p-stride*W])-z-3)*.06));
    const material=mat[p],c=material===4?[145,188,196]:material===2?cloth:material===3?nail:skin;
    const weave=material===2?Math.sin(i*2.5/scale)*2+Math.cos(j*2.4/scale)*1.8:0;
@@ -689,7 +692,11 @@ function animateExam(s,step,t,tau,T,coma){
   ty=-4*sm(tau,.4,1)+9*sm(tau,1.2,1.3)-5*sm(tau,1.4,2);hold=sm(tau,.15,.4)-sm(tau,1.22,1.4);if(s.moro==1&&s.loc===1&&tau>1.7&&tau<4.3)cry=true}
  const sz=s.seiz?Math.pow(1-(t*2.6%1),3):0;if(s.seiz){eyeO=.04;cry=false}
  const out={};let popAng=50;
- [['L',-1,0],['R',1,1]].forEach(([k,sd,i])=>{const p={...base},n=(a,b)=>Math.sin(t*a+i*2.3+b)*.6+Math.sin(t*a*2.3+i*4.1+b*1.7)*.4,env=sm(.48+.32*Math.sin(t*.87+i*1.9)+.24*Math.sin(t*.49+i*.77)+.13*Math.cos(t*1.65+i),.16,.72),ff=(s.seiz?0:fe)*env;
+ [['L',-1,0],['R',1,1]].forEach(([k,sd,i])=>{const p={...base},wv=(a,b,q)=>Math.sin(t*a*.78+b+q)*.62+Math.sin(t*a*1.3+b*1.7+q*1.3)*.38,
+   // two thirds of each joint's movement is shared by both sides (symmetrical), one third is that side's own (variable)
+   n=(a,b)=>.68*wv(a,b,0)+.32*wv(a*.88,b,2.3+i*2.1),
+   // one whole-body bout envelope with a gradual onset and end, never fully still
+   env=.3+.7*sm(.5+.3*Math.sin(t*.31)+.25*Math.sin(t*.17+1),.2,.78),ff=(s.seiz?0:fe)*env;
   p.curl=ff*(.5+.5*n(2,1));p.ank+=9*ff*n(1.45,1);p.wr+=5*ff*n(1.13,2);p.sh+=10*ff*n(1.3,0);p.el+=16*ff*n(1.7,1);p.wr+=10*ff*n(2.1,2);p.hip+=9*ff*n(1.1,3)+(i==0&&!coma?14*br:0);p.kn+=14*ff*n(1.5,4);p.open+=.3*ff*(n(.9,5)*.5+.5);
   if(jit){const j=Math.sin(t*38+i)*1.6;p.el+=j;p.kn+=j}
   if(i==0&&sc){const g=SCARF[T];const release=p.roll>0?Math.sin(Math.PI*sc):0;
@@ -743,11 +750,11 @@ function animateExam(s,step,t,tau,T,coma){
  const inside=oral?sm(tau,.58,.94)-sm(tau,5.67,6.04):0;
  const opening=oral?sm(tau,.35,.60)-sm(tau,6.03,6.28):0;
  const mxLip=200+.82*roll+.43*(fe*2.2*Math.sin(t*.83)+1.15*br);
- const myLip=137.2+.18*rs+.8*pulse;
+ const myLip=159+HDY-24.23*HS+.18*rs+.8*pulse;
  const squeeze=bite?.74:1-.09*pulse,ang=-56,fingerScale=.76;
  show(E.oralSeal,opening>.01&&!useS);show(E.lipEdge,opening>.01&&!useS);
  for(const e of [E.oralSeal,E.lipEdge]){
-  e.setAttribute('transform',`translate(${mxLip} ${myLip}) scale(${.96-.16*inside-.045*pulse} ${squeeze*opening})`);
+  e.setAttribute('transform',`translate(${mxLip} ${myLip}) scale(${(.96-.16*inside-.045*pulse)*HS/.9} ${squeeze*opening*HS/.9})`);
   e.style.opacity=opening
  }
  show(E.sooth,useS&&approach>.01);
