@@ -1778,7 +1778,8 @@ function animateExam(s,step,t,tau,T,coma){
    turn=mix(hv(hk-1),hv(hk),mj((hx-hk-.5*hsh(hk,73))/(.25+.2*hsh(hk,74)))),quiet=step==='observe'?1:step==='pupils'?0:.14,
    gz=quiet*(fe*(5*turn+.91*Math.sin(t*.83))*(1-root)+root*sideSign*12.2+br*1.15);
  const aff=sm(E.cb||0,.055,.86),face=sm(E.af||0,.32,.72),shut=sm(E.af||0,.04,.3); // each cry; the held crying face; the eyes, which close first
- const roll=.48*out.rib+quiet*(aff*.87*Math.sin(t*5.3)+fe*(2.5*turn+.76*Math.sin(t*.74)+.4*Math.sin(t*1.48))*(1-root)+5*root*sideSign)+(sz?1.5*sz:0);
+ // (a crying newborn's head lies heavy on the mattress: it does not shake or nod with each cry)
+ const roll=.48*out.rib+quiet*(aff*.12*Math.sin(t*1.3)+fe*(2.5*turn+.76*Math.sin(t*.74)+.4*Math.sin(t*1.48))*(1-root)+5*root*sideSign)+(sz?1.5*sz:0);
  const suckOn=step==='suck'&&tau>.9&&tau<5.9,vent=s.resp===3;
  const bite=suckOn&&s.suck===2&&tau>2.57&&tau<3.24;
  // The rhythm starts after contact. Weak bursts have longer silent gaps,
@@ -1791,11 +1792,11 @@ function animateExam(s,step,t,tau,T,coma){
     s.suck===2?.41*suckWave(1.15,2.31,1.54)+.26*suckWave(4.43,5.39,1.22):0;
  const open=sm(eyeO,.04,.94)*(1-Math.max(face,shut)),crying=aff>.48;
  const latch=suckOn&&s.suck!==3&&!bite?(sm(tau,.90,1.15)-sm(tau,5.6,5.9))*(s.suck===2?.44:1):root*.74;
- const bob=-4.1*support+2.55*drop+aff*.65*Math.sin(11*t)+.18*rs;
+ const bob=-4.1*support+2.55*drop+.18*rs;
  if(isMain){vit.cry=vent?0:aff;vit.br=br;vit.m1=m1}
  E.drawBody(out,rs,{shift:roll*.82,bob,gaze:gz,open,cry:crying,affect:face,latch,
    track:coma||s.seiz?0:quiet*open*(1.45*root*sideSign+fe*.83*nz(.93,3.4)),
-   suck:latch>.001,pulse,jaw:face*(1.1+aff*(1+1.6*Math.sin(11*t)))+1.45*pulse+root*1.75,ab:B.ab,rc:B.rc});
+   suck:latch>.001,pulse,jaw:face*(1.1+.8*aff)+1.45*pulse+root*1.75,ab:B.ab,rc:B.rc});
  if(isMain&&infant.style.visibility!=="visible"){infant.style.visibility="visible";cot.classList.remove('loading')}
  if(isMain)landmarks(out,200+roll*.82+.71*gz,128+bob,contact,since);
  show(E.suckw,false);show(E.ett,vent&&step!=='suck');if(vent)E.ett.setAttribute('transform',`translate(${(roll*.82/HS).toFixed(2)} ${(.18*rs/HS).toFixed(2)})`);show(E.biteT,bite&&!(quiz&&!quiz.checked));
