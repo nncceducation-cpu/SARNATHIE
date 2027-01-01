@@ -1293,9 +1293,9 @@ function narrVoice(){let v=[];try{v=speechSynthesis.getVoices().filter(x=>/^en/i
  return v.find(x=>x.default)||v[0]||null}
 const narrBusy=()=>NARR.on&&NARR.unlocked&&canSpeak&&(NARR.busy||NARR.queue.length>0);
 function narrReset(){NARR.said.clear();NARR.queue.length=0;NARR.busy=false;NARR.tok++;try{if(NARR.audio){NARR.audio.onended=NARR.audio.onerror=null;NARR.audio.pause()}}catch(e){}try{if(hasSynth)speechSynthesis.cancel()}catch(e){}}
-function narrSpeak(txt){const tok=++NARR.tok,parts=narrSplit(txt);let i=0;NARR.busy=true;
+function narrSpeak(txt){const tok=++NARR.tok,parts=narrSplit(txt);let i=0;NARR.busy=true;NARR.current=txt;
  const next=()=>{if(tok!==NARR.tok)return;if(i>=parts.length){NARR.busy=false;NARR.at=performance.now();return}
-  const p=parts[i++],h=narrHash(p);let done=false;const go=()=>{if(!done){done=true;next()}};
+  const p=parts[i++],h=narrHash(p);NARR.lastPart=i>=parts.length;let done=false;const go=()=>{if(!done){done=true;next()}};
   if(NARR_CLIPS.has(h)&&!NARR.noAudio){const a=NARR.audio||(NARR.audio=new Audio()),
     // the recording could not be loaded (a copy of the page without its audio folder): use the device voice from here on
     back=()=>{if(tok===NARR.tok&&!done){done=true;NARR.noAudio=true;i--;next()}},
@@ -1314,6 +1314,18 @@ const NARR_SILENCE='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwL
 function narrPrime(){if(NARR.primed||typeof Audio!='function'||NARR.busy)return;
  try{const a=NARR.audio||(NARR.audio=new Audio());a.onended=a.onerror=null;a.src=NARR_SILENCE;const pr=a.play();NARR.primed=true;if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==='NotAllowedError')NARR.primed=false})}catch(e){}}
 for(const ev of ['touchend','pointerup','click','keydown'])addEventListener(ev,()=>{narrPrime();if(!NARR.unlocked){NARR.unlocked=true;NARR.exam=''}},true);
+const narrBox=document.createElement('div'),narrPlain=html=>{narrBox.innerHTML=html;return narrBox.textContent.replace(/\s+/g,' ').trim()};
+// Keeps the exam in step with the narrator. Each part of the exam (a step, or one of the three tone manoeuvres) waits
+// at its start until the narrator begins its explanation, and at its end until the narrator has finished it. Only the
+// manoeuvre waits: the infant goes on breathing and the monitor keeps running. Returns how long to hold back, in ms.
+function narrHold(s,el){if(!NARR.on||!NARR.unlocked||!canSpeak||frozen||(step==='observe'&&!auto))return 0;
+ const P=PER[step],cyc=el%P,b=step==='tone'?5:P,p0=Math.floor(cyc/b)*b,p1=p0+b,txt=narrPlain(caption(s,p0+.1));let at=-1;
+ if(!NARR.said.has(txt)||NARR.queue.includes(txt))at=p0+.02;
+ // a tone manoeuvre is held at its limit while the narrator explains it, and let go as the last sentence (what the
+ // limb does on release) begins, so that the recoil is seen at its true speed while it is being described
+ else if(NARR.busy&&NARR.current===txt&&step==='tone'&&!NARR.lastPart&&cyc>p0+3)at=p0+3;
+ else if(NARR.busy&&NARR.current===txt&&cyc>p1-.08)at=p1-.08;
+ return at>=0&&cyc>at?(cyc-at)*1000:0}
 function narrTick(){if(!NARR.on||!NARR.unlocked||!canSpeak)return;
  const ex=JSON.stringify(view())+(quiz?quiz.i+'/'+quiz.checked:'');
  if(ex!==NARR.exam){NARR.exam=ex;NARR.step=step;narrReset();const st=($('stg').textContent+'. '+$('sub').textContent).trim();if(st.length>2){NARR.said.add(st);NARR.queue.push(st)}}
@@ -1940,6 +1952,7 @@ function frame(now){
  if(frozen||document.hidden||now-prevPaint<29){if(frozen){prevPaint=now;rigAll()}requestAnimationFrame(frame);return}
  const elapsed=prevPaint<0?0:now-prevPaint;prevPaint=now;simMs+=elapsed*rate;
  const t=simMs/1000,dt=t-lastT;lastT=t;const s=view();let el=(simMs-stepT0)/1000;
+ {const back=narrHold(s,el);if(back>0){stepT0+=back;el-=back/1000}}
  if(auto&&el>=PER[step]&&!narrBusy()){const i=STEPS.findIndex(x=>x[0]==step);if(i==STEPS.length-1){auto=false;setStep('observe')}else setStep(STEPS[i+1][0],true);el=0}
  const tau=step==='observe'&&!auto?Math.min(el,6.98):el%PER[step],T=TONE(s),coma=s.loc==3;
  setSick(coma?2:s.loc==2?1:0);
