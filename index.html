@@ -1277,26 +1277,37 @@ stripButton.onclick=()=>{
 
 
 /* ---------- narration ---------- */
-// Reads the stage and the explanation of each manoeuvre aloud with the device's own speech voice, choosing the most
-// natural English voice the browser offers. Each text is read once; a change of exam or step starts afresh, and the
-// full exam waits for the reading to finish before it moves on.
-const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance=='function';
-const NARR={on:false,said:new Set(),queue:[],exam:'',step:'',at:0};
+// Reads the stage and the explanation of each manoeuvre aloud. Every sentence the page can show has been recorded in
+// advance with a natural-sounding voice (audio/<hash of the sentence>.mp3); a sentence with no recording, or a copy of
+// the page without its audio folder, falls back to the device's own speech voice. Each text is read once; a change of
+// exam or step starts afresh, and the full exam waits for the reading to finish before it moves on.
+const NARR_CLIPS=new Set('014ac399 5768cd30 20d28512 d72b52a2 0ce2e609 3fd88a7a f3f518b3 65c70b36 73d41ea7 0ab80f3e 1d14df83 f0dff538 d38693b9 6fecc3a4 393ca84a 4c6f83f1 cc6827f2 73951273 0c6e69c2 e351cb43 ba218561 a13957dc 3b5346c9 cfb9fda2 2a2ba54b 7f2041d6 0e0545fa e529fc6a 7db647cf a1f5331d af5b67b6 a55ae0e9 e5a82ae2 4fa4e369 13e04815 c78f5145 caf73289 41740f26 5089e786 c858c110 3b9ce654 9c74ce09 ee7ad93b 608f08e1 7cae7164 5fb9bbbc ace365cc 36a8c773 5c695e7b 8d0607e6 87e667db 31b4d55c fe4a1ab0 3ca3fd4b 05c5242c 0be1c92b 48e8648a c8fe6976 d6a59139 7dbdb70e 52e483d6 dc6d853e 4a5e9102 e2e0422e ba9183ee 641ef7df edfb7c76 30f1ce1d f910604c f9a6f924 2f4fbdfd 9251d3ef cc6234d7 98de7cc9 1951b758 fd5037de 6bec007f a4a51461 043ae1ea b82c7ee0 81b43171 df7b2b25 9d8a7e51 8e4a4ac5 2de8bbe9 6779868b 8adcca0d db98b1eb 0a191b39 f2d89055 5f7ac981 ddc03891 77b21445 a13a7bbd 38c45671 edc0e9ad 596653a3 872a282d c9c93f67 9847c03d 12b5f1db c53331dd c2d6f556 e0bcf693 8bca65f7 08cc4f78 e622313a 1670813e 7ce5ea63 aa591194 8aca9a99 26816d6a 72ad25ef f451bec0 f7fc5211 5c1f90eb d1f7202c 4aa9ad4a 014b2619 a7bab1b9 d13cc85e f7964da8 e3df35d3 eeddb717 d87212e8 02f14956 66e9cf55 51b1d065 ca28d54a f63b2884 a71fa58f fdbe3513 f0505804 8c8f87b2 5aa3f1b1 979354ad 4287e314 5e3a04fd cf884a12 267e9af8 8370c0df 3612bbc2 e60a1fc5 e5185e05 f649f75c 8d2c52b5 ebb075ea 30e57206 719f3b5d 32b21620 e1afd0ff'.split(' '));
+const hasSynth='speechSynthesis' in window&&typeof SpeechSynthesisUtterance=='function',canSpeak=typeof Audio=='function'||hasSynth;
+const NARR={on:false,said:new Set(),queue:[],exam:'',step:'',busy:false,noAudio:typeof Audio!='function',tok:0,audio:null,at:0};
+const narrHash=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+const narrSplit=t=>(t.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g)||[]).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
 function narrVoice(){let v=[];try{v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang))}catch(e){}
- for(const r of [/natural/i,/neural/i,/Google UK English Female/i,/Google US English/i,/Samantha|Serena|Daniel|Karen|Moira/i,/Microsoft (Sonia|Libby|Aria|Jenny|Ryan|Guy)/i,/en[-_]GB/i]){const f=v.find(x=>r.test(x.name)||r.test(x.lang)&&r.source.startsWith('en'));if(f)return f}
+ for(const r of [/natural/i,/neural/i,/Google UK English Female/i,/Google US English/i,/Samantha|Serena|Daniel|Karen|Moira/i,/Microsoft (Sonia|Libby|Aria|Jenny|Ryan|Guy)/i]){const f=v.find(x=>r.test(x.name));if(f)return f}
  return v.find(x=>x.default)||v[0]||null}
-const narrBusy=()=>{if(!NARR.on||!canSpeak)return false;let sp=false;try{sp=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}return sp||NARR.queue.length>0||performance.now()-NARR.at<500};
-function narrReset(){NARR.said.clear();NARR.queue.length=0;NARR.at=0;try{speechSynthesis.cancel()}catch(e){}}
+const narrBusy=()=>NARR.on&&canSpeak&&(NARR.busy||NARR.queue.length>0);
+function narrReset(){NARR.said.clear();NARR.queue.length=0;NARR.busy=false;NARR.tok++;try{if(NARR.audio){NARR.audio.onended=NARR.audio.onerror=null;NARR.audio.pause()}}catch(e){}try{if(hasSynth)speechSynthesis.cancel()}catch(e){}}
+function narrSpeak(txt){const tok=++NARR.tok,parts=narrSplit(txt);let i=0;NARR.busy=true;
+ const next=()=>{if(tok!==NARR.tok)return;if(i>=parts.length){NARR.busy=false;NARR.at=performance.now();return}
+  const p=parts[i++],h=narrHash(p);let done=false;const go=()=>{if(!done){done=true;next()}};
+  if(NARR_CLIPS.has(h)&&!NARR.noAudio){const a=NARR.audio||(NARR.audio=new Audio()),back=()=>{if(tok===NARR.tok&&!done){done=true;NARR.noAudio=true;i--;next()}};
+   a.onended=go;a.onerror=back;a.src='audio/'+h+'.mp3';try{const pr=a.play();if(pr&&pr.catch)pr.catch(back)}catch(e){back()}}
+  else if(hasSynth){try{const u=new SpeechSynthesisUtterance(p.replace(/≈/g,'about ').replace(/°/g,' degrees')),v=narrVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.96;u.onend=u.onerror=go;speechSynthesis.speak(u);setTimeout(go,1800+95*p.length)}catch(e){go()}}
+  else go()};
+ next()}
 function narrTick(){if(!NARR.on||!canSpeak)return;
  const ex=JSON.stringify(view())+(quiz?quiz.i+'/'+quiz.checked:'');
  if(ex!==NARR.exam){NARR.exam=ex;NARR.step=step;narrReset();const st=($('stg').textContent+'. '+$('sub').textContent).trim();if(st.length>2){NARR.said.add(st);NARR.queue.push(st)}}
  else if(step!==NARR.step){NARR.step=step;if(!auto)narrReset();else NARR.said.clear()}
- const txt=$('cap').textContent.replace(/≈/g,'about ').replace(/\s+/g,' ').trim();
+ const txt=$('cap').textContent.replace(/\s+/g,' ').trim();
  if(txt&&!NARR.said.has(txt)){NARR.said.add(txt);NARR.queue.push(txt)}
- let sp=false;try{sp=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}
- if(NARR.queue.length&&!sp&&performance.now()-NARR.at>350){try{const u=new SpeechSynthesisUtterance(NARR.queue.shift()),v=narrVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.96;u.pitch=1;NARR.at=performance.now();speechSynthesis.speak(u)}catch(e){NARR.queue.length=0}}}
-function narrToggle(){NARR.on=!NARR.on;NARR.exam='';narrReset();if(NARR.on)narrTick();renderSteps()}
-addEventListener('pagehide',()=>{try{speechSynthesis.cancel()}catch(e){}});
+ if(NARR.queue.length&&!NARR.busy&&performance.now()-NARR.at>280)narrSpeak(NARR.queue.shift())}
+function narrToggle(){NARR.on=!NARR.on;NARR.exam='';narrReset();NARR.at=0;if(NARR.on)narrTick();renderSteps()}
+addEventListener('pagehide',()=>{try{narrReset()}catch(e){}});
 
 /* ---------- captions ---------- */
 function caption(s,tau){const q=quiz&&!quiz.checked,c=(t,f,h)=>`<b>${t}</b> ${q?h:f}`,T=TONE(s);
