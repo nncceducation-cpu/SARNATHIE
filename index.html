@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .examClip text{font:700 11px system-ui;fill:#34465b}
 </style>
 </head>
-<body class="bedside">
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gloveModels"></defs></svg>
 <main>
 
@@ -36,7 +36,7 @@ header p{margin:6px 0 0;color:var(--mute);font-weight:600}
 </style>
 <header>
 <div class="heading"><div><div class="brand">NEONATAL NEUROLOGY &nbsp; / &nbsp; SIMULATION</div><h1>Sarnat Exam</h1></div>
-<button id="viewMode" aria-pressed="true">Score exam ↗</button></div>
+<button id="viewMode" aria-pressed="false">Bedside view ↗</button></div>
 <p>Observe the infant and score each finding. Illustrated simulation for clinician review.</p>
 </header>
 <nav id="nav" aria-label="Cases"></nav>
@@ -1841,7 +1841,7 @@ document.querySelectorAll('.examClip').forEach((svg,index)=>{
 });
 // Table thumbnails are drawn within a small time budget per frame, in rotation, so they can never stall the main baby.
 // Prioritize hyperalert motion and the hovered cell. Cap remaining thumbnails at about five frames per second.
-let lastClip=-1,clipCursor=0,hoverClip=null,mainScale=2,mainCost=0,mainFrames=0;const CLIP_BUDGET=7;
+let lastClip=-1,clipCursor=0,hoverClip=null,mainScale=1.5,mainCost=0,mainFrames=0;const CLIP_BUDGET=7;
 $('tbl').addEventListener('pointerover',e=>{const c=e.target.closest('.cell'),v=c&&c.querySelector('.examClip');hoverClip=v?v.clipState:null});
 $('tbl').addEventListener('pointerleave',()=>{hoverClip=null});
 function updateClips(t){
