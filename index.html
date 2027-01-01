@@ -296,7 +296,7 @@ $('cats').innerHTML=CSHORT.map((c,i)=>`<div id="cat${i}">${c}<b>1</b></div>`).jo
 let S=JSON.parse(JSON.stringify(PRESET[0].s)),pi=0,step='observe',stepT0=performance.now(),auto=false,quiz=null;
 const view=()=>quiz?QUIZ[quiz.order[quiz.i]]:S;
 let settledAt=-1e6;function setStep(s,keepAuto){settledAt=-1e6;$('feedback').textContent='Select the feet to stimulate or the torso to soothe.';step=s;stepT0=performance.now();if(!keepAuto)auto=false;renderSteps()}
-function renderSteps(){$('response').hidden=step!=='observe';$('steps').innerHTML=STEPS.map(s=>`<button data-s="${s[0]}" aria-pressed="${s[0]==step}">${s[1]}</button>`).join('')+`<button data-s="auto" aria-pressed="${auto}">▶ Full exam</button>`+(step=='suck'?`<button data-s="tool">Using ${suckTool=='finger'?'gloved finger':'soother'} ⇄</button>`:'')}
+function renderSteps(){$('response').hidden=step!=='observe';$('steps').innerHTML=STEPS.map(s=>`<button data-s="${s[0]}" aria-pressed="${s[0]==step}">${s[1]}</button>`).join('')+`<button data-s="auto" aria-pressed="${auto}">▶ Full exam</button>`+(canSpeak?`<button data-s="voice" aria-pressed="${NARR.on}" title="Read the stage and the explanation of each step aloud">🔊 Narration</button>`:'')+(step=='suck'?`<button data-s="tool">Using ${suckTool=='finger'?'gloved finger':'soother'} ⇄</button>`:'')}
 function render(){
  const hide=quiz&&!quiz.checked,s=view(),R=stage(s);
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',quiz?b.dataset.i==-2:b.dataset.i==pi));
@@ -330,7 +330,7 @@ function render(){
  renderSteps()}
 function startQuiz(){allow=new Set();pending=null;notes=[];quiz={order:QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5),i:0,pick:{},checked:false,right:0,done:0};setStep('observe');render()}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i==-2)return startQuiz();quiz=null;pi=i;notes=[];allow=new Set();pending=null;S=JSON.parse(JSON.stringify(PRESET[i].s));setStep('observe');render()};
-$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s=='tool'){suckTool=suckTool=='finger'?'soother':'finger';stepT0=performance.now();renderSteps()}else if(b.dataset.s=='auto'){auto=!auto;step='observe';stepT0=performance.now();renderSteps()}else setStep(b.dataset.s)};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s=='voice')narrToggle();else if(b.dataset.s=='tool'){suckTool=suckTool=='finger'?'soother':'finger';stepT0=performance.now();renderSteps()}else if(b.dataset.s=='auto'){auto=!auto;step='observe';stepT0=performance.now();renderSteps()}else setStep(b.dataset.s)};
 $('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.q=='check'){const s=view();quiz.checked=true;quiz.done++;if(stage({...quiz.pick,v:{loc:'alert'}}).g==stage(s).g||KEYS.every(k=>quiz.pick[k]==s[k]))quiz.right++}
  else if(b.dataset.q=='next'){if(quiz.i==QUIZ.length-1)return startQuiz();quiz.i++;quiz.pick={};quiz.checked=false;setStep('observe')}
@@ -634,8 +634,11 @@ function limb(k,s,p){
  // point outward and a little toward the foot of the cot, clear of the shins, where they can be seen. With plantar
  // flexion (pf) they come into line with the leg, as in decerebrate and decorticate posturing. p.af and p.ft are the
  // small ankle and foot movements of the baby's own activity.
- const pitch=mix(mix(-28+(p.af||0),-35-11*sm(-p.kn,0,95)+.12*p.ank,p.pf)*D,.22,raise);
- const turn=mix(mix(52+.12*p.hip+(p.ft||0),9+.34*p.hip,p.pf)*D,.44,raise);
+ // A leg held by the examiner: the foot carries on from the lower leg, a little dorsiflexed (so a little shorter
+ // than it is long), whichever way the leg has been turned. It must never keep a fixed direction on the page.
+ const fs=.95,turnR=Math.asin(limit(fs*Math.sin(b2*D),-.95,.95)),pitchR=Math.asin(limit(-fs*Math.cos(b2*D)/Math.cos(turnR),-.95,.95));
+ const pitch=mix(mix(-28+(p.af||0),-35-11*sm(-p.kn,0,95)+.12*p.ank,p.pf)*D,pitchR,raise);
+ const turn=mix(mix(52+.12*p.hip+(p.ft||0),9+.34*p.hip,p.pf)*D,turnR,raise);
  // A leg raised for the tone manoeuvres lies over the trunk. Lift the whole limb, hip included, just clear of the
  // abdomen and keep it close to level, so it is lit as a limb and not as a steep, shadowed stump.
  const hz=7+45*raise,kz=mix(10+Math.sqrt(Math.max(0,1-p.tl*p.tl))*44,56,raise);
@@ -657,10 +660,12 @@ const SCARF=[{sh:-72,sx:4,el:-26},{sh:-90,sx:15,el:-20},{sh:-96,sx:25,el:-8},{sh
  // heel to ear with the leg straightened: how long the leg looks from above at its limit (short = still tilted up
  // toward the viewer, 1 = lying flat beside the trunk, more = the pelvis has rolled up too), the knee bend that
  // remains, the hip angle drawn in the side view, and what the heel reaches
- HEELLEN=[.71,.94,1.22,.38],HEELKNEE=[-12,-8,-3,-44],
+ // (heel to ear, normal tone: the leg is straightened and the heel passes the umbilicus, with the
+ // leg drawn toward the ear; the hand takes the leg just above the ankle from the outer side, leaving the foot in view)
+ HEELLEN=[.8,1.0,1.22,.38],HEELKNEE=[-8,-6,-3,-44],
  // where the straightened leg points at its limit (0 = toward the feet, 90 = straight out to the side, 180 = toward
  // the head): out beside the flank with normal tone, closer to the trunk and head as resistance falls
- HEELHIP=[135,157,168,150],HEELSIDE=[117,157,178,70],HEELTO=['to the umbilicus','to the upper chest','to the ear','will not lift'];
+ HEELHIP=[150,154,168,150],HEELSIDE=[117,157,178,70],HEELTO=['past the umbilicus','to the upper chest','to the ear','will not lift'];
 
 /* ---------- physiology signals ---------- */
 // Heart rate, breathing and oxygen saturation follow the autonomic findings of the scoring tool and, within each
@@ -748,13 +753,36 @@ function size(){const d=devicePixelRatio||1;W=cv.width=cv.clientWidth*d;Hh=cv.he
 const gs=(t,c,s,a)=>a*Math.exp(-((t-c)**2)/(2*s*s)),ecg=t=>t>1?0:gs(t,.15,.04,.12)-gs(t,.3,.012,.16)+gs(t,.33,.014,1)-gs(t,.365,.012,.26)+gs(t,.62,.07,.22);
 addEventListener('resize',size);
 
+
+/* ---------- narration ---------- */
+// Reads the stage and the explanation of each manoeuvre aloud with the device's own speech voice, choosing the most
+// natural English voice the browser offers. Each text is read once; a change of exam or step starts afresh, and the
+// full exam waits for the reading to finish before it moves on.
+const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance=='function';
+const NARR={on:false,said:new Set(),queue:[],exam:'',step:'',at:0};
+function narrVoice(){let v=[];try{v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang))}catch(e){}
+ for(const r of [/natural/i,/neural/i,/Google UK English Female/i,/Google US English/i,/Samantha|Serena|Daniel|Karen|Moira/i,/Microsoft (Sonia|Libby|Aria|Jenny|Ryan|Guy)/i,/en[-_]GB/i]){const f=v.find(x=>r.test(x.name)||r.test(x.lang)&&r.source.startsWith('en'));if(f)return f}
+ return v.find(x=>x.default)||v[0]||null}
+const narrBusy=()=>{if(!NARR.on||!canSpeak)return false;let sp=false;try{sp=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}return sp||NARR.queue.length>0||performance.now()-NARR.at<500};
+function narrReset(){NARR.said.clear();NARR.queue.length=0;NARR.at=0;try{speechSynthesis.cancel()}catch(e){}}
+function narrTick(){if(!NARR.on||!canSpeak)return;
+ const ex=JSON.stringify(view())+(quiz?quiz.i+'/'+quiz.checked:'');
+ if(ex!==NARR.exam){NARR.exam=ex;NARR.step=step;narrReset();const st=($('stg').textContent+'. '+$('sub').textContent).trim();if(st.length>2){NARR.said.add(st);NARR.queue.push(st)}}
+ else if(step!==NARR.step){NARR.step=step;if(!auto)narrReset();else NARR.said.clear()}
+ const txt=$('cap').textContent.replace(/≈/g,'about ').replace(/\s+/g,' ').trim();
+ if(txt&&!NARR.said.has(txt)){NARR.said.add(txt);NARR.queue.push(txt)}
+ let sp=false;try{sp=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}
+ if(NARR.queue.length&&!sp&&performance.now()-NARR.at>350){try{const u=new SpeechSynthesisUtterance(NARR.queue.shift()),v=narrVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.96;u.pitch=1;NARR.at=performance.now();speechSynthesis.speak(u)}catch(e){NARR.queue.length=0}}}
+function narrToggle(){NARR.on=!NARR.on;NARR.exam='';narrReset();if(NARR.on)narrTick();renderSteps()}
+addEventListener('pagehide',()=>{try{speechSynthesis.cancel()}catch(e){}});
+
 /* ---------- captions ---------- */
 function caption(s,tau){const q=quiz&&!quiz.checked,c=(t,f,h)=>`<b>${t}</b> ${q?h:f}`,T=TONE(s);
- if(step=='observe')return c('Observation.','A stimulus to the sole tests arousal: '+['a prompt response (alert'+(s.v.loc=='hyper'?', hyperalert and jittery':s.v.loc=='irrit'?', irritable and crying':'')+').','a delayed but complete response (lethargic).','no arousal and no movement (stupor or coma).'][s.loc-1]+' Spontaneous activity is '+(s.loc==3?'absent':['normal','decreased','absent'][s.act-1])+'; posture is '+(s.post==1?'flexed':s.post==2?{distal:'strong distal flexion',ext:'complete extension',frog:'frog-legged'}[s.v.post]:s.v.post=='decort'?'decorticate':'decerebrate')+'.','Watch arousal to the sole flick, spontaneous movement, resting posture, colour and the monitor.');
+ if(step=='observe')return c('Observation.','A stimulus to the sole tests arousal: '+['a prompt response (alert'+(s.v.loc=='hyper'?', hyperalert and jittery':s.v.loc=='irrit'?', irritable, jittery and crying':'')+').','a delayed but complete response (lethargic).','no arousal and no movement (stupor or coma).'][s.loc-1]+' Spontaneous activity is '+(s.loc==3?'absent':['normal','decreased','absent'][s.act-1])+'; posture is '+(s.post==1?'flexed':s.post==2?{distal:'strong distal flexion',ext:'complete extension',frog:'frog-legged'}[s.v.post]:s.v.post=='decort'?'decorticate':'decerebrate')+'.','Watch arousal to the sole flick, spontaneous movement, resting posture, colour and the monitor.');
  if(step=='tone'){const nr=' No recoil, so the examiner returns the limb.';
   if(tau<5)return c('Tone, scarf sign: one hand nudges the elbow toward the midline and tries to carry it across.',['The elbow reaches the midline but does not cross it, then recoils (normal).','The elbow crosses the midline with little resistance (hypotonia).'+nr,'The arm wraps across like a scarf with no resistance (flaccid).'+nr,'The arm barely moves (rigid).'][T],'Where does the elbow stop relative to the dashed midline, and does the arm recoil?');
   if(tau<10)return c('Tone, popliteal angle: one hand holds the knee on the abdomen, the other extends the leg from behind the ankle.',['About 90°, with recoil (normal).','Wide, about 140° (hypotonia).'+nr,'The knee extends fully, about 180° (flaccid).'+nr,'The knee will not extend (rigid).'][T],'Read the angle in the side view; does the leg recoil?');
-  return c('Tone, heel to ear: one hand steadies the pelvis on the nappy; the other straightens the leg and draws the foot toward the same-side ear.',['The foot stops at about the level of the umbilicus, then the leg recoils (normal).','The foot travels well up the chest (hypotonia).'+nr,'The heel reaches the ear with no resistance (flaccid).'+nr,'The leg cannot be lifted (rigid).'][T],'How far does the foot travel, and does the leg recoil?')}
+  return c('Tone, heel to ear: one hand steadies the pelvis on the nappy; the other straightens the leg and draws the foot toward the same-side ear.',['The leg straightens and the heel passes the umbilicus before resistance stops it, then the leg recoils (normal).','The foot travels well up the chest (hypotonia).'+nr,'The heel reaches the ear with no resistance (flaccid).'+nr,'The leg cannot be lifted (rigid).'][T],'How far does the foot travel, and does the leg recoil?')}
  if(step=='suck')return c((s.resp===3?'Isolated reflex demonstration (airway equipment hidden). ':'')+(suckTool=='finger'?'Suck with a gloved finger.':'Suck with a soother.'),['Vigorous, rhythmic sucking.','Weak, poorly sustained suck with occasional biting.','No suck.'][s.suck-1],'Judge the strength and rhythm of sucking.');
  if(step=='moro')return c('Moro: head and shoulders supported, then released a short way.',['Complete: arms abduct and extend with hands opening, then adduct and flex; the infant may cry.','Incomplete: partial abduction only.','Absent: no response.'][s.moro-1],'Watch the arms and hands after the release.');
  return c('Pupils: penlight to each eye.',s.pup==1?'Normal size with brisk constriction.':s.pup==2?'Constricted, still reacting.':{fixed:'Dilated and non-reactive.',skew:'Skew deviation of the eyes.',var:'Unequal in size and non-reactive.'}[s.v.pup]||'Dilated and non-reactive.','Use the close-up below the baby.')}
@@ -819,7 +847,7 @@ function animateExam(s,step,t,tau,T,coma){
  let f=coma?0:[1,.3,0][s.act-1];if(s.post==3||T==3)f*=.12;
  let br=0,eyeO=[1,.16,0][s.loc-1],cry=false,jit=0,stim=step=='observe'?sm(tau,.6,.95)-sm(tau,1.3,1.6):0;
  if(step=='observe'){if(s.loc==1)br=sm(tau,1.05,1.2)-sm(tau,2.8,3.8);else if(s.loc==2){br=sm(tau,2.7,3.5)-sm(tau,5.2,6.4);eyeO=.16+.62*br}}
- if(s.loc==1){if(s.v.loc=='hyper'){eyeO=1.25;jit=1}else if(s.v.loc=='irrit')cry=Math.sin(t*.8)>-.75;if(s.v.loc!='hyper'){const blink=(t+.16*Math.sin(t*.83))%4.1;eyeO*=1-sm(blink,0,.075)+sm(blink,.108,.235)}}
+ if(s.loc==1){if(s.v.loc=='hyper'){eyeO=1.25;jit=1}else if(s.v.loc=='irrit'){cry=Math.sin(t*.8)>-.75;jit=1}if(s.v.loc!='hyper'){const blink=(t+.16*Math.sin(t*.83))%4.1;eyeO*=1-sm(blink,0,.075)+sm(blink,.108,.235)}}
  const isMain=E.surface.id==='surface',settle=isMain&&step==='observe'?t-settledAt:100;
  const irritable=s.v.loc==='irrit',hyper=s.v.loc==='hyper'; // hyperalert: wide-eyed and jittery, startles, but does not cry
  const soothedFor=irritable?1.2:3.6,soothed=settle<soothedFor;
@@ -935,7 +963,7 @@ function animateExam(s,step,t,tau,T,coma){
    if(base.el<-90){p.el+=70*EA+5*HA;p.sh+=24*EA+13*QA+9*aA*nz(.8,6+i);p.roll+=44*QA+7*HA;p.open=mix(p.open,.7,Math.min(1,1.2*EA))}
    else{p.el=mix(p.el,Math.max(-150,p.el-40),EA);p.sh+=9*QA;p.roll+=18*QA}
    p.wr+=11*aA*nz(1.3,2.2+7*i);p.open+=.12*aA*(.5+.5*nz(1.1,3.3+i))}
-  if(jit){const j=Math.sin(t*38+i)*1.6;p.el+=j;p.kn+=j}
+  if(jit){const jw=hyper?1:(s.seiz?0:.75+.45*Math.sin(.9*t+1.7*i))*(1-lull),j=Math.sin(t*38+i)*1.6*jw;p.el+=j;p.kn+=j;if(!hyper)p.wr+=1.5*j}
   if(i==0&&sc){const g=SCARF[T];const release=p.roll>0?Math.sin(Math.PI*sc):0;
    p.roll=mix(p.roll,-83,sc);p.sh=mix(p.sh,g.sh,sc);p.el=mix(mix(p.el,g.el,sc),-48,release);p.sx=g.sx*sc+1.8*nudge*sc;p.wr=mix(p.wr,0,sc);p.fa=mix(p.fa,1,sc);p.open=mix(p.open,.3,sc)}
   if(i===0 && ph>0){
@@ -962,7 +990,7 @@ function animateExam(s,step,t,tau,T,coma){
     // the ear when flaccid (the pelvis rolling up to let it), hardly at all when rigid.
     const len=HEELLEN[T],R=Math.min(1,HEEL[T]*3),sw=sm(heel,0,.75)*R,ex=sm(heel,.25,1)*R,
       arc=1-.22*Math.sin(Math.PI*sm(heel,0,.75)); // the leg looks shorter in mid-swing, while it is lifted
-    p.hip=mix(p.hip,HEELHIP[T],sw);p.kn=mix(p.kn,HEELKNEE[T],ex);p.tl=mix(p.tl,len,sw)*arc;p.sl=mix(p.sl,len*1.04,ex)*arc;p.rise=10*(1-sm(len,.4,1))}
+    p.hip=mix(p.hip,HEELHIP[T],sw);p.kn=mix(p.kn,HEELKNEE[T],ex);p.tl=mix(p.tl,len,sw)*arc;p.sl=mix(p.sl,len*[1.0,1.0,1.04,1.04][T],ex)*arc;p.rise=10*(1-sm(len,.4,1))}
    p.raise=raise;p.lift=34*hh*hh;p.ank=mix(p.ank,-18,raise)
   }
   if(m1||m2){const reach=sm(m1,0,1);p.roll=mix(p.roll,p.roll>0?52:-45,m1);p.sh=mix(p.sh,106,m1);p.el=mix(p.el,-8,m1*(.8+.2*reach));p.wr=mix(p.wr,-9,m1);p.fa=mix(p.fa,1,m1);p.open=mix(p.open,s.moro==1?1:.3,Math.min(1,m1*1.4));p.hip=mix(p.hip,30,m1*.8);p.kn=mix(p.kn,-52,m1*.8);p.ank=mix(p.ank,26,m1);p.tl=mix(p.tl,1,m1);p.sl=mix(p.sl,1,m1);
@@ -1039,7 +1067,7 @@ function animateExam(s,step,t,tau,T,coma){
   // Scarf sign: one hand only. It takes the elbow from the outer side and nudges it toward the midline and, if the
   // arm lets it, across. Popliteal angle and heel to ear: this hand takes the leg at the ankle.
   // (for the popliteal angle its fingertips sit behind the ankle, clear of the knee that the other hand is holding)
-  if(ph==0)place(E.hG,out.L.El[0]-9-off,out.L.El[1]+3,82,-1,.8);else place(E.hG,out.L.A[0]-off-(ph==1?13:0),out.L.A[1]+6,96,-1,.8);
+  if(ph==0)place(E.hG,out.L.El[0]-9-off,out.L.El[1]+3,82,-1,.8);else if(ph==1)place(E.hG,out.L.A[0]-off-13,out.L.A[1]+6,96,-1,.8);else{const q=0.12*sm(heel,.1,.6);place(E.hG,mix(out.L.A[0],out.L.K[0],q)-off-24,mix(out.L.A[1],out.L.K[1],q)+2,96,-1,.8)}
   E.hG.style.opacity=Math.min(1,gOn*2);
   // Popliteal angle: the other hand reaches across the abdomen and holds the knee, fingers over it and thumb
   // beside it, keeping the thigh on the abdomen while the leg is extended. It leaves the outer side free.
@@ -1050,7 +1078,7 @@ function animateExam(s,step,t,tau,T,coma){
  show(E.midl,ph==0);show(E.elb,ph==0&&hold>.05);if(ph==0){E.elb.setAttribute('cx',out.L.El[0]);E.elb.setAttribute('cy',out.L.El[1])}
  show(E.inset,ph==1||ph==2);E.inX.style.fontSize=ph==2?'10.5px':'13px';
  if(ph==2){ // side view of heel to ear: a straightened leg lifted from the hip, and what the heel reaches
-  const r=Math.min(1,HEEL[T]*3)*heel,a=mix(64,HEELSIDE[T],r)*D,b=a+mix(46,-HEELKNEE[T],r)*.8*D*-1,kx=66+25*Math.cos(a),ky=66-25*Math.sin(a),ax=kx+21*Math.cos(b),ay=ky-21*Math.sin(b);
+  const r=Math.min(1,HEEL[T]*3)*heel,a=mix(64,HEELSIDE[T],r)*D,b=a+mix(46,Math.abs(HEELKNEE[T]),r)*.8*D*-1,kx=66+25*Math.cos(a),ky=66-25*Math.sin(a),ax=kx+21*Math.cos(b),ay=ky-21*Math.sin(b);
   E.inT.setAttribute('d',`M66 66L${kx} ${ky}`);E.inS.setAttribute('d',`M${kx} ${ky}L${ax} ${ay}`);E.inA.setAttribute('d',`M${ax-2.4} ${ay}a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0`);E.inX.textContent=heel>.7?HEELTO[T]:''}
  if(ph==1){const hx=66,hy=66,kx=62,ky=38,a=(81-popAng)*D,ax=kx+24*Math.cos(a),ay=ky+24*Math.sin(a);E.inT.setAttribute('d',`M${hx} ${hy}L${kx} ${ky}`);E.inS.setAttribute('d',`M${kx} ${ky}L${ax} ${ay}`);
   E.inA.setAttribute('d',`M${kx+9*Math.cos(81*D)} ${ky+9*Math.sin(81*D)}A9 9 0 0 0 ${kx+9*Math.cos(a)} ${ky+9*Math.sin(a)}`);E.inX.textContent=(quiz&&!quiz.checked?'':'≈ ')+Math.round(popAng)+'°'}
@@ -1098,7 +1126,7 @@ function updateClips(t){
 }
 let prevPaint=-100;function frame(now){if(now-prevPaint<32){requestAnimationFrame(frame);return}prevPaint=now;
  const t=now/1000,dt=Math.min(.05,t-lastT||0);lastT=t;const s=view();let el=(now-stepT0)/1000;
- if(auto&&el>=PER[step]){const i=STEPS.findIndex(x=>x[0]==step);if(i==STEPS.length-1){auto=false;setStep('observe')}else setStep(STEPS[i+1][0],true);el=0}
+ if(auto&&el>=PER[step]&&!narrBusy()){const i=STEPS.findIndex(x=>x[0]==step);if(i==STEPS.length-1){auto=false;setStep('observe')}else setStep(STEPS[i+1][0],true);el=0}
  const tau=step==='observe'&&!auto?Math.min(el,6.98):el%PER[step],T=TONE(s),coma=s.loc==3;
  setSick(coma?2:s.loc==2?1:0);
  const c0=performance.now(),rs=animateExam(s,step,t,tau,T,coma);
@@ -1120,7 +1148,7 @@ let prevPaint=-100;function frame(now){if(now-prevPaint<32){requestAnimationFram
   cx.strokeStyle='#ffd166';cx.beginPath();cx.moveTo(mx,py2);cx.lineTo(nx,y2);cx.stroke();mx=nx;py1=y1;py2=y2;if(mx>W){mx=0;cx.clearRect(0,0,W*.05,Hh)}}
  if((now/250|0)!=((now-dt*1000)/250|0)){$('vHR').textContent=Math.round(hr);$('vSP').textContent=Math.round(spo2);$('vSP').style.color=spo2<80?'#ff6b6b':'#5cc8ff';
   $('vRR').textContent=V.rr;$('vRL').textContent='resp /min · '+V.pat;
-  $('vHL').textContent=quiz&&!quiz.checked?'heart rate /min':s.hr==3?'heart rate · variable':s.hr==2?'heart rate · bradycardia':hr>160?'heart rate · tachycardia':'heart rate /min';$('cap').innerHTML=caption(s,tau)}
+  $('vHL').textContent=quiz&&!quiz.checked?'heart rate /min':s.hr==3?'heart rate · variable':s.hr==2?'heart rate · bradycardia':hr>160?'heart rate · tachycardia':'heart rate /min';$('cap').innerHTML=caption(s,tau);narrTick()}
  requestAnimationFrame(frame)}
 
 $('touch').onclick=()=>{setStep('observe');stepT0-=640;$('feedback').textContent='Foot stimulus applied. Watch the face and limbs.'};
