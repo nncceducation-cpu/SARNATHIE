@@ -119,7 +119,7 @@ for(const [tone,state,scarf,limit,range] of [
  for(let i=0;i<15*fps;i++){
   const t=i/fps,L=m.run(state,'tone',t,t,tone,state.loc===3).out.L;
   if(i===156)assert(Math.abs(L.El[0]-scarf)<2,'Scarf sign '+tone);
-  if(t<5){assert(!L.heelLayer);continue}
+  if(t<5){assert(!L.heelLayer||L.layerArm,'Scarf sign: the glove mask must follow the arm, not the leg');continue}
   const at=' (tone '+tone+', time '+t+')';
   const shin=minus(L.a3,L.k3),thigh=minus(L.h3,L.k3);
   const joint=angle(thigh,shin);

@@ -100,7 +100,8 @@ button:focus-visible{outline:3px solid #eda647;outline-offset:2px}
 #cot{position:relative;background:#e5ece5;overflow:hidden;isolation:isolate;border-radius:14px}
 .bedside #cot{border-radius:0}
 #cot::after{content:'';position:absolute;inset:10px;border:1px dashed #7c958c40;pointer-events:none;border-radius:15px}
-#baby{max-width:100%;height:auto;touch-action:manipulation;aspect-ratio:352/387}
+#baby{max-width:100%;height:auto;touch-action:manipulation;aspect-ratio:352/387;position:relative}
+#tbl .cell{position:relative;isolation:isolate}#tbl .cell svg.examClip{position:relative}
 .bedside #baby{width:100%;height:calc(100% - 110px);position:absolute;inset:55px 0;aspect-ratio:auto;overflow:visible}
 .bedside #cot{min-height:clamp(565px,calc(100dvh - 196px),860px)}
 #cameraBar,#transport{display:flex;gap:3px;background:#ffffffdd;border:1px solid #d9e2dc;color:#234c48;border-radius:14px;padding:3px;z-index:1;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 3px 9px #19372a0a}
@@ -616,9 +617,9 @@ function gloveImage(form){
 // Reuse the same set of projected hand shapes in all scoring clips.
 let gripStage=0;
 function prepareGrip(){
- if(gripStage>=6)return;
+ if(gripStage>=7)return;
  gloveImage('wrap'+gripStage++);
- if(gripStage<6)scheduleGrip()
+ if(gripStage<7)scheduleGrip()
 }
 function scheduleGrip(){
  if(window.requestIdleCallback)requestIdleCallback(prepareGrip,{timeout:420});
@@ -634,7 +635,7 @@ $('baby').innerHTML=`<defs><linearGradient id="GL" x1="0" x2="1" y1="0" y2=".11"
 <ellipse cx="202" cy="220" rx="105" ry="211" fill="url(#cushion)"/><ellipse cx="203" cy="134" rx="67" ry="64" fill="url(#cushion)"/><ellipse cx="200" cy="282" rx="77" ry="69" fill="url(#cushion)"/>
 <g id="under"><g id="hM0">${hSupport}</g><g id="hM1">${hSupport}</g></g>
 <g id="body">
-<foreignObject width="400" height="436"><canvas xmlns="http://www.w3.org/1999/xhtml" id="surface" style="display:block;width:400px;height:436px"></canvas></foreignObject>
+<g id="surfaceSlot"></g>
 <path id="midl" d="M200 173V269" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 4"/>
 <g id="headg" transform="translate(${(200*(1-.82)).toFixed(2)} ${(159+4-164.23*.82).toFixed(2)}) scale(.82)">
 <g id="ett"><ellipse cx="200.5" cy="140.4" rx="7.4" ry="3.7" fill="#7a3a40" stroke="#c0746c" stroke-width="1.1"/><g id="neoTabL" transform="translate(156.5 127) rotate(-9)"><rect x="-7.4" y="-12" width="14.8" height="24" rx="5" fill="#fbf8f1" stroke="#c9bfad" stroke-width=".9"/><path d="M-3.8 -7h7.6M-3.8 -2.4h7.6M-3.8 2.2h7.6M-3.8 6.8h7.6" stroke="#e6dece" stroke-width=".8" stroke-linecap="round"/></g><g id="neoTabR" transform="translate(243.5 127) rotate(9)"><rect x="-7.4" y="-12" width="14.8" height="24" rx="5" fill="#fbf8f1" stroke="#c9bfad" stroke-width=".9"/><path d="M-3.8 -7h7.6M-3.8 -2.4h7.6M-3.8 2.2h7.6M-3.8 6.8h7.6" stroke="#e6dece" stroke-width=".8" stroke-linecap="round"/></g><g id="neoBar" fill="none" stroke-linecap="round"><path d="M156.5 129.5Q200 148.6 243.5 129.5" stroke="#3a1f14" stroke-opacity=".16" stroke-width="6.4" transform="translate(.6 1.9)"/><path d="M156.5 129.5Q200 148.6 243.5 129.5" stroke="#c48a66" stroke-width="5.8"/><path d="M156.5 129.5Q200 148.6 243.5 129.5" stroke="#f4c0a0" stroke-width="4.2"/><path d="M161 130.6Q200 147 239 130.6" stroke="#fde6d6" stroke-width="1.1" stroke-opacity=".9"/></g><rect id="neoPlat" x="193.5" y="134.6" width="24" height="11.8" rx="2.8" fill="#f4c0a0" stroke="#c48a66" stroke-width=".9"/>
@@ -652,8 +653,7 @@ $('baby').innerHTML=`<defs><linearGradient id="GL" x1="0" x2="1" y1="0" y2=".11"
 <defs><clipPath id="lipClip" clipPathUnits="userSpaceOnUse"><path id="lipCut" d="M-60 -20H65V450H-60Z"/></clipPath></defs>
 <g id="oralSeal"><ellipse rx="8.5" ry="5.1" fill="#bf655d"/><ellipse rx="6.35" ry="3.85" fill="#642d33"/></g>
 <g id="hP"><g clip-path="url(#lipClip)">${hPoint}</g></g>
-<g id="lipEdge"><path d="M-8 -.8Q-4 -4.6 0 -3.3Q4 -4.6 7 -.6" stroke="#ba655c" stroke-width="1.65" stroke-linecap="round" fill="none"/><path d="M-7.9 0Q-6.2 4.4 .2 4.1" fill="none" stroke="#e28a7c" stroke-linecap="round" stroke-width="1.6"/></g><g id="hG">${hGrasp}</g>
-<foreignObject id="heelTop" width="136" height="136" style="display:none;pointer-events:none"><canvas xmlns="http://www.w3.org/1999/xhtml" id="heelCanvas" style="display:block;width:136px;height:136px"></canvas></foreignObject>
+<g id="lipEdge"><path d="M-8 -.8Q-4 -4.6 0 -3.3Q4 -4.6 7 -.6" stroke="#ba655c" stroke-width="1.65" stroke-linecap="round" fill="none"/><path d="M-7.9 0Q-6.2 4.4 .2 4.1" fill="none" stroke="#e28a7c" stroke-linecap="round" stroke-width="1.6"/></g><defs><mask id="gripMask" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1300"><path id="gripNear" fill="#fff" d="M-400 -400H800V900H-400Z"/><image id="heelTop" width="136" height="136" style="display:none"/></mask></defs><g id="hGwrap" mask="url(#gripMask)"><g id="hG">${hGrasp}</g></g>
 <defs><clipPath id="graspThumb"><path d="M-53 -19H-26Q-17 -18 -18 -5L-24 18L-19 48H-53Z"/></clipPath></defs>
 <g id="hK">${hHold}</g><g id="heelThumb"><g clip-path="url(#graspThumb)">${hGrasp}</g></g><g id="hG2">${hSteady}</g>
 <circle id="rip" fill="none" stroke="var(--acc)" stroke-width="3"/>
@@ -718,8 +718,9 @@ function makeSurface(canvas,scale){
  const W=canvas.width=Math.round(400*scale),H=canvas.height=Math.round(436*scale),ctx=canvas.getContext('2d'),frame=ctx.createImageData(W,H),pix=frame.data;
  const depth=new Float32Array(W*H),mat=new Uint8Array(W*H),tone=new Float32Array(W*H);
  const min=Math.min,max=Math.max,sqrt=Math.sqrt,abs=Math.abs;
- // Bit 7 tracks the visible surface of the examined shin and foot.
- // This lets the same lit pixels appear in front of the supporting glove.
+ // Bit 7 tracks the visible surface of the limb the examiner is holding (the arm for the scarf sign, the leg for the
+ // popliteal angle and heel to ear). Its outline becomes a mask for the glove, so the fingers that pass over the
+ // limb end at its far edge, as fingers closed round it do, instead of lying flat across the infant.
  let mark=0,heelCtx,heelFrame,heelRGBA;
  const rgba=new Uint32Array(pix.buffer),N=Math.round(136*scale);
  function paintHeel(p){
@@ -729,13 +730,14 @@ function makeSurface(canvas,scale){
    heelCtx=c.getContext('2d');heelFrame=heelCtx.createImageData(N,N);
    heelRGBA=new Uint32Array(heelFrame.data.buffer)
   }
-  const x=max(0,min(W-N,Math.round(p.A[0]*scale)-Math.floor(N/2)));
-  const y=max(0,min(H-N,Math.round(p.A[1]*scale)-Math.floor(N/2)));
+  const at=p.layerArm?p.El:p.A; // the part of the limb the hand closes round: above the elbow for the scarf sign, the ankle otherwise
+  const x=max(0,min(W-N,Math.round(at[0]*scale)-Math.floor(N/2)));
+  const y=max(0,min(H-N,Math.round(at[1]*scale)-Math.floor(N/2)));
   for(let j=0;j<N;j++){
    let q=(y+j)*W+x;
-   for(let i=0;i<N;i++,q++)heelRGBA[j*N+i]=(mat[q]&128)?rgba[q]:0
+   for(let i=0;i<N;i++,q++)heelRGBA[j*N+i]=(mat[q]&128)?0xffffffff:0 // white where the held limb is: the mask of the glove
   }
-  heelCtx.putImageData(heelFrame,0,0);
+  heelCtx.putImageData(heelFrame,0,0);E.heelTop.setAttribute('href',E.heelCanvas.toDataURL());
   E.heelTop.setAttribute('x',x/scale);E.heelTop.setAttribute('y',y/scale);
   show(E.heelTop,true)
  }
@@ -941,14 +943,14 @@ function makeSurface(canvas,scale){
   }
   for(const side of [-1,1]){
    const p=out[side<0?'L':'R'],hip=p.h3||[200+24*side,286,7],k=p.k3,a=p.a3;
-   mark=p.heelLayer?128:0;
+   mark=p.heelLayer&&!p.layerArm?128:0;
    sweep(hip,k,[17.6,19.25,18.8,17.8,16.5,15.7,15,14,13.85],1,3.35);
    sweep(k,a,[13.4,13.1,13,12.6,11.8,10.6,9.3,8,7.62,7.94],1,2.3);
    ball(k[0],k[1],k[2]+3,12.6,12.7,11.1,1,5,3.9);
-   foot(p,side);mark=0;
+   foot(p,side);mark=p.heelLayer&&p.layerArm?128:0;
    const shoulder=[200+out.rib+side*38.5,p.s3[1]+1.5,13+24*p.reach-side*25*out.tilt],e=p.e3;
    sweep(shoulder,e,[13,13.5,13.4,12.8,12,11.3]);
-   sweep(e,p.w3,[11.35,11.65,11.9,11.8,11.3,10.2,8.6,7.26,6.88,7.04]);hand(p,side);
+   sweep(e,p.w3,[11.35,11.65,11.9,11.8,11.3,10.2,8.6,7.26,6.88,7.04]);hand(p,side);mark=0;
   }
   sculptHead(f);
   const skin=[236,163,136],cloth=[241,245,245],nail=[250,192,171],glove=[118,174,212],stride=Math.max(1,Math.round(3*scale));
@@ -1668,12 +1670,12 @@ function animateExam(s,step,t,tau,T,coma){
   }
   if(sz&&i==1){if(p.arm){p.arm[1]+=10*sz;p.arm[2]-=16*sz;p.arm[3]+=10*sz}else{p.sh+=10*sz;p.el+=24*sz}p.hip+=8*sz;p.kn-=14*sz;p.open=0}
   out[k]=limb(k,sd,p);
-  if(!i)out[k].heelLayer=ph>0&&hold>.02
+  if(!i){out[k].heelLayer=ph>=0&&hold>.02;out[k].layerArm=ph===0}
  });
  // body, chest, head
  // a cry reshapes the breath; it is eased in and out over a tenth of a second so the trunk never jumps
  const cg=s.resp===3||step==='suck'||s.seiz?0:step==='observe'?cryMove:cry?1:0,cdt=t-(E.cbT===undefined?-9:E.cbT);E.cbT=t;E.cb=cdt>0&&cdt<.3?(E.cb||0)+(cg-(E.cb||0))*(1-Math.exp(-cdt/.1)):cg;
- const B=breathAt(s,t,E.cb),rs=B.rs;E.body.setAttribute('transform',`translate(0 ${ty})`);
+ const B=breathAt(s,t,E.cb),rs=B.rs;E.body.setAttribute('transform',`translate(0 ${ty})`);rigSync(E,ty);
  const primary=E.surface.id==='surface';
  if(!E.drawBody){
   E.drawBody=makeSurface(E.surface,primary?mainScale:(E.portraitDetail?.9:.5));
@@ -1758,7 +1760,7 @@ function animateExam(s,step,t,tau,T,coma){
   E.hP.style.opacity=Math.min(1,pOn*3)
  }
  const rp=step=='observe'?sm(tau,1,1.05)*(1-sm(tau,1.05,1.6)):0;show(E.rip,rp>.01);if(rp>.01){E.rip.setAttribute('cx',out[sideKey].F[0]);E.rip.setAttribute('cy',out[sideKey].F[1]);E.rip.setAttribute('r',6+22*sm(tau,1,1.6));E.rip.style.opacity=rp}
- const gOn=step=='tone'?hold:0;show(E.hG,gOn>.02);show(E.heelThumb,gOn>.02&&ph>0);
+ const gOn=step=='tone'?hold:0;show(E.hG,gOn>.02);show(E.heelThumb,false);let gripC=null;
  const comfort=contact?.kind==='chest'?sm(since,0,.42)-sm(since,1.86,2.53):0;
  if(E.hG2)show(E.hG2,(gOn>.02&&ph==2)||comfort>.01);
  if(comfort>.01){
@@ -1770,12 +1772,17 @@ function animateExam(s,step,t,tau,T,coma){
  if(gOn>.02){const off=(1-gOn)*56;
   const sec=tau-5*ph,letGo=ph===0?(T===1||T===2?4.45:3.43):T===1||T===2?4.55:3.25;
   const gripIndex=Math.round(6*(sm(sec,ph===0?.52:.23,ph===0?.96:.68)-sm(sec,letGo,letGo+.29)));
-  const ref=gripIndex<gripStage?'#glove-wrap'+gripIndex:'#glove-grasp';
+  // (seven hand shapes, wrap0 open to wrap6 fully closed round the limb; until all are built, use the most closed one there is)
+  const ref=gripStage?'#glove-wrap'+Math.min(gripIndex,gripStage-1):'#glove-grasp';
   if(E.hG.firstElementChild.getAttribute('href')!==ref)E.hG.firstElementChild.setAttribute('href',ref);
   // Scarf sign: one hand only. It takes the elbow from the outer side and nudges it toward the midline and, if the
   // arm lets it, across. Popliteal angle and heel to ear: this hand takes the leg at the ankle.
   // (for the popliteal angle its fingertips sit behind the ankle, clear of the knee that the other hand is holding)
-  if(ph==0)place(E.hG,out.L.El[0]-10-off,out.L.El[1]+3,77+8*sc+1.4*nudge,-1,.79);
+  if(ph==0){
+   // Scarf sign: the hand takes the upper arm just above the elbow from the outer side, fingers across the arm. As the
+   // arm is carried over the chest the wrist turns with it, so the fingers stay across the arm and not along it.
+   const S3=out.L.s3,El=out.L.El,fi=(13+47*sc)*D,dx=Math.cos(fi),dy=-Math.sin(fi),px=mix(S3[0],El[0],.8),py=mix(S3[1],El[1],.8),r=7*.79;
+   place(E.hG,px+r*dx-off,py+r*dy+.4*off,90-fi/D+1.4*nudge,-1,.79);gripC=[px,py,dx,dy]}
   else{
    // The palm supports the heel from behind. Only the opposing thumb
    // crosses the inside of the ankle as the grip closes.
@@ -1785,11 +1792,14 @@ function animateExam(s,step,t,tau,T,coma){
    const angle=fromRight?57+12*align:91-25*align;
    const x=mix(A[0],K[0],.3),y=mix(A[1],K[1],.3)+(fromRight?6*(1-align):0);
    // The thumb follows the distal shin, leaving the calcaneus and toes clear.
-   place(E.hG,x+sign*(19.5*Math.cos(angle*D)-4.7*Math.sin(angle*D)-off),y+19.5*Math.sin(angle*D)+4.7*Math.cos(angle*D),sign*angle,sign,.78);
+   place(E.hG,x+sign*(-7*Math.cos(angle*D)-4.7*Math.sin(angle*D)-off),y+-7*Math.sin(angle*D)+4.7*Math.cos(angle*D),sign*angle,sign,.78);gripC=[x,y,Math.sin(sign*angle*D),-Math.cos(sign*angle*D)];
    E.heelThumb.setAttribute('transform',E.hG.getAttribute('transform'));
    E.heelThumb.firstElementChild.firstElementChild.setAttribute('href',ref);
    E.heelThumb.style.opacity=Math.min(1,gOn*2)
   }
+  // the glove is drawn up to the middle of the limb and, beyond that, only where it lies on the limb
+  if(gripC){const [cx,cy,dx,dy]=gripC,m=0,ax=cx+m*dx,ay=cy+m*dy,R=900;
+   E.gripNear.setAttribute('d',`M${ax-R*dy} ${ay+R*dx}L${ax+R*dy} ${ay-R*dx}L${ax+R*dy-R*dx} ${ay-R*dx-R*dy}L${ax-R*dy-R*dx} ${ay+R*dx-R*dy}Z`)}
   E.hG.style.opacity=Math.min(1,gOn*2);
   // Popliteal angle: the other hand reaches across the abdomen and holds the knee, fingers over it and thumb
   // beside it, keeping the thigh on the abdomen while the leg is extended. It leaves the outer side free.
@@ -1838,6 +1848,34 @@ function animateExam(s,step,t,tau,T,coma){
  }
  return rs
 }
+
+/* ---------- layers ---------- */
+// The baby is painted on a canvas. Safari misplaces a canvas embedded in an SVG (foreignObject), so nothing HTML sits
+// inside the drawing: each picture is three layers stacked in its container. At the bottom an SVG with the bedding
+// and the hands that go under the infant, then the canvas, then the SVG with everything drawn over the infant. The
+// lower two are kept exactly under the top SVG, following its box, its viewBox and the small lift of the Moro.
+function mountRig(svg,map,id){
+ const ns=svg.namespaceURI,parent=svg.parentNode,layer=document.createElement('div'),under=document.createElementNS(ns,'svg'),canvas=document.createElement('canvas');
+ const slot=map.surfaceSlot,body=map.body;
+ while(svg.firstChild&&svg.firstChild!==body)under.appendChild(svg.firstChild);
+ if(slot)slot.remove();
+ canvas.id=id;canvas.style.cssText='position:absolute;display:block;left:0;top:0';
+ under.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';under.setAttribute('aria-hidden','true');
+ const cs=getComputedStyle(svg);
+ layer.className='riglayer';layer.style.cssText='position:absolute;overflow:hidden;pointer-events:none;z-index:0;left:0;top:0;width:0;height:0';
+ if(svg.classList.contains('examClip')){layer.style.background=cs.backgroundImage&&cs.backgroundImage!=='none'?cs.backgroundImage:cs.backgroundColor;layer.style.borderRadius=cs.borderRadius;svg.style.background='none'}
+ layer.append(under,canvas);parent.insertBefore(layer,svg);
+ map.surface=canvas;map.heelCanvas=document.createElement('canvas');map.rig={svg,layer,under,canvas,key:''};
+}
+function rigSync(map,ty){const r=map.rig;if(!r)return;if(ty===undefined)ty=r.ty||0;r.ty=ty;
+ const a=r.svg.getBoundingClientRect(),p=r.svg.parentNode.getBoundingClientRect(),vb=r.svg.getAttribute('viewBox')||'0 0 400 436';
+ const key=[(a.left-p.left).toFixed(1),(a.top-p.top).toFixed(1),a.width.toFixed(1),a.height.toFixed(1),vb,(ty||0).toFixed(2),r.svg.style.visibility].join('|');
+ if(key===r.key)return;r.key=key;
+ if(!a.width||!a.height){r.layer.style.display='none';return}
+ const [x,y,w,h]=vb.split(/[\s,]+/).map(Number),k=Math.min(a.width/w,a.height/h),ox=(a.width-w*k)/2,oy=(a.height-h*k)/2,par=r.svg.parentNode;
+ const L=r.layer.style,ov=getComputedStyle(r.svg).overflow==='visible'?'visible':'hidden';L.overflow=ov;r.under.style.overflow=ov;L.display='';L.visibility=r.svg.style.visibility||'';L.left=(a.left-p.left-par.clientLeft+par.scrollLeft)+'px';L.top=(a.top-p.top-par.clientTop+par.scrollTop)+'px';L.width=a.width+'px';L.height=a.height+'px';
+ if(r.under.getAttribute('viewBox')!==vb)r.under.setAttribute('viewBox',vb);
+ const C=r.canvas.style;C.left=(ox-x*k)+'px';C.top=(oy+((ty||0)-y)*k)+'px';C.width=400*k+'px';C.height=436*k+'px'}
 const clips=[];
 const watchClips=new IntersectionObserver(entries=>{for(const entry of entries)entry.target.clipState.visible=entry.isIntersecting});
 document.querySelectorAll('.examClip').forEach((svg,index)=>{
@@ -1851,8 +1889,9 @@ document.querySelectorAll('.examClip').forEach((svg,index)=>{
  svg.innerHTML=$('baby').innerHTML.replace(/id="/g,'id="'+prefix).replace(/url\(#([^)]+)\)/g,(ref,id)=>Object.hasOwn(E,id)?'url(#'+prefix+id+')':ref);
  svg.querySelectorAll('[id]').forEach(el=>map[el.id.slice(prefix.length)]=el);
  svg.querySelectorAll('.sk').forEach(el=>el.style.fill='url(#'+prefix+'dermis)');
- svg.querySelectorAll(".gv").forEach(el=>el.style.fill="url(#"+prefix+"GL)");map.portraitDetail=k==="loc"||k==="suck";const clip={svg,map,state,mode,k,visible:false,front:false};clips.push(clip);svg.clipState=clip;watchClips.observe(svg)
+ svg.querySelectorAll(".gv").forEach(el=>el.style.fill="url(#"+prefix+"GL)");map.portraitDetail=k==="loc"||k==="suck";mountRig(svg,map,prefix+'surface');const clip={svg,map,state,mode,k,visible:false,front:false};clips.push(clip);svg.clipState=clip;watchClips.observe(svg)
 });
+mountRig($('baby'),E,'surface');const MAINRIG=E,rigAll=()=>{rigSync(MAINRIG);for(const c of clips)rigSync(c.map)};addEventListener('resize',rigAll);
 // Table thumbnails are drawn within a small time budget per frame, in rotation, so they can never stall the main baby.
 // Prioritize hyperalert motion and the hovered cell. Cap remaining thumbnails at about five frames per second.
 let lastClip=-1,clipCursor=0,hoverClip=null,mainScale=1.5,mainCost=0,mainFrames=0;const CLIP_BUDGET=7;
@@ -1888,7 +1927,7 @@ function updateClips(t){
 let prevPaint=-100;
 document.addEventListener('visibilitychange',()=>{prevPaint=-100});
 function frame(now){
- if(frozen||document.hidden||now-prevPaint<29){if(frozen)prevPaint=now;requestAnimationFrame(frame);return}
+ if(frozen||document.hidden||now-prevPaint<29){if(frozen){prevPaint=now;rigAll()}requestAnimationFrame(frame);return}
  const elapsed=prevPaint<0?0:now-prevPaint;prevPaint=now;simMs+=elapsed*rate;
  const t=simMs/1000,dt=t-lastT;lastT=t;const s=view();let el=(simMs-stepT0)/1000;
  if(auto&&el>=PER[step]&&!narrBusy()){const i=STEPS.findIndex(x=>x[0]==step);if(i==STEPS.length-1){auto=false;setStep('observe')}else setStep(STEPS[i+1][0],true);el=0}
