@@ -103,7 +103,7 @@ details{font-size:13px;color:var(--mute)}details summary{cursor:pointer;font-wei
 <div id="note" aria-live="polite"></div>
 <div class="row" id="ctl"></div>
 <details><summary>How this page stages the exam</summary>
-<p>Six categories. Primitive reflexes takes the more abnormal of suck and Moro; autonomic system takes the most abnormal of heart rate, respiration and pupils. Moderate or severe encephalopathy needs abnormal findings (code 2 or 3) in at least three of the six categories; the majority decides between moderate and severe, and a tie is settled by level of consciousness. Abnormal findings in one or two categories, or a hyperalert or irritable infant, are shown as mild. A clinical seizure is flagged separately.</p><p>The monitor follows the heart rate and respiration findings and, within each finding, the infant's state. A hyperalert or irritable infant is shown with the sympathetic picture of mild encephalopathy, consistent tachycardia above 160 and rapid breathing, which the tool still codes 1 (“above 100 per minute or consistent tachycardia”). Code 2 is bradycardia under 100 with only occasional rises above 120, and periodic breathing with the saturation falling below 80% after each pause; code 3 is a rate that swings widely, and apnoea or a ventilator. Beat-to-beat variation shrinks as encephalopathy deepens. Heart rate is judged before cooling starts, because cooling itself slows it.</p><p>Findings that cannot coexist are prevented: when a choice contradicts another row (for example decerebrate posturing with normal tone or normal activity), the other row is moved to the nearest consistent finding and the reason is shown. Combinations that are possible but unusual are treated the same way by default; a pop-up asks you either to override and keep the combination or to go back and revise, and an override can be removed again.</p></details>
+<p>Six categories. Primitive reflexes takes the more abnormal of suck and Moro; autonomic system takes the most abnormal of heart rate, respiration and pupils. Moderate or severe encephalopathy needs abnormal findings (code 2 or 3) in at least three of the six categories; the majority decides between moderate and severe, and a tie is settled by level of consciousness. Abnormal findings in one or two categories, or a hyperalert or irritable infant, are shown as mild. A clinical seizure is flagged separately.</p><p>The monitor follows the heart rate and respiration findings and, within each finding, the infant's state. A hyperalert or irritable infant is shown with the sympathetic picture of mild encephalopathy, consistent tachycardia above 160 and rapid breathing, which the tool still codes 1 (“above 100 per minute or consistent tachycardia”). Code 2 is bradycardia under 100 with only occasional rises above 120, and periodic breathing with the saturation falling below 80% after each pause; code 3 is a rate that swings widely, and apnoea or a ventilator. Beat-to-beat variation shrinks as encephalopathy deepens. Heart rate is judged before cooling starts, because cooling itself slows it.</p><p>Breathing is drawn as it looks in a newborn. The abdomen rises and widens with each breath; the rib cage moves much less and a moment later; no two breaths are quite the same size. A cry is a short breath in and a long breath out. In periodic breathing nothing moves during the pauses. A ventilator breath does the opposite of the infant’s own and lifts the chest most, at the machine’s fixed rhythm. The tube of the intubated infant is held by a bar-type holder (NeoBar): adhesive tabs in front of the ears, the bar across the centre of the mouth clear of the lips, and the tube taped to its platform.</p><p>With normal activity the infant’s own movement is not a repeating pattern. Each limb passes through postures that newborns take up (arms folded by the shoulders, partly unfolded, up beside the head, stretched out, a hand to the mouth, the cheek or the chest; legs drawn up, stretched out, a knee out or in), with kicks that come in bouts, an occasional stretch, fanning of the fingers and turns of the head, each at its own irregular time. The two sides do the same kinds of thing, equally often, without moving in step. Decreased activity is the same made small, slow and poor in variety; with no activity nothing moves.</p><p>Findings that cannot coexist are prevented: when a choice contradicts another row (for example decerebrate posturing with normal tone or normal activity), the other row is moved to the nearest consistent finding and the reason is shown. Combinations that are possible but unusual are treated the same way by default; a pop-up asks you either to override and keep the combination or to go back and revise, and an override can be removed again.</p></details>
 </section>
 
 <style>
@@ -363,9 +363,10 @@ $('baby').innerHTML=`<defs><linearGradient id="GL" x1="0" x2="1"><stop offset="0
 <foreignObject width="400" height="436"><canvas xmlns="http://www.w3.org/1999/xhtml" id="surface" style="display:block;width:400px;height:436px;filter:drop-shadow(2px 5px 5px #39231c38)"></canvas></foreignObject>
 <path id="midl" d="M200 173V269" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 4"/>
 <g id="headg" transform="translate(${(200*(1-.82)).toFixed(2)} ${(159+4-164.23*.82).toFixed(2)}) scale(.82)">
-<g id="ett"><path d="M160 127q40 8 80 0l3 12q-43 9-86 0z" fill="#f8f3ea" stroke="#d6ccbc"/><path d="M196 128l2 12M204 128l-2 12" stroke="#d6ccbc"/>
+<g id="ett"><ellipse cx="200.5" cy="140.4" rx="7.4" ry="3.7" fill="#7a3a40" stroke="#c0746c" stroke-width="1.1"/><g id="neoTabL" transform="translate(156.5 127) rotate(-9)"><rect x="-7.4" y="-12" width="14.8" height="24" rx="5" fill="#fbf8f1" stroke="#c9bfad" stroke-width=".9"/><path d="M-3.8 -7h7.6M-3.8 -2.4h7.6M-3.8 2.2h7.6M-3.8 6.8h7.6" stroke="#e6dece" stroke-width=".8" stroke-linecap="round"/></g><g id="neoTabR" transform="translate(243.5 127) rotate(9)"><rect x="-7.4" y="-12" width="14.8" height="24" rx="5" fill="#fbf8f1" stroke="#c9bfad" stroke-width=".9"/><path d="M-3.8 -7h7.6M-3.8 -2.4h7.6M-3.8 2.2h7.6M-3.8 6.8h7.6" stroke="#e6dece" stroke-width=".8" stroke-linecap="round"/></g><g id="neoBar" fill="none" stroke-linecap="round"><path d="M156.5 129.5Q200 148.6 243.5 129.5" stroke="#3a1f14" stroke-opacity=".16" stroke-width="6.4" transform="translate(.6 1.9)"/><path d="M156.5 129.5Q200 148.6 243.5 129.5" stroke="#c48a66" stroke-width="5.8"/><path d="M156.5 129.5Q200 148.6 243.5 129.5" stroke="#f4c0a0" stroke-width="4.2"/><path d="M161 130.6Q200 147 239 130.6" stroke="#fde6d6" stroke-width="1.1" stroke-opacity=".9"/></g><rect id="neoPlat" x="193.5" y="134.6" width="24" height="11.8" rx="2.8" fill="#f4c0a0" stroke="#c48a66" stroke-width=".9"/>
 <g fill="none" stroke-linecap="round"><path d="M332 86L392 40M336 98L396 74" stroke="#cfe0f2" stroke-width="11"/><path d="M332 86L392 40M336 98L396 74" stroke="#93b4d8" stroke-width="11" stroke-dasharray="1.6 4.4" stroke-linecap="butt"/>
-<path d="M201 141C222 142 252 128 312 98" stroke="#a9b8cb" stroke-width="8.6"/><path d="M201 141C222 142 252 128 312 98" stroke="#f3f7fb" stroke-width="6.2"/><path d="M201 141C222 142 252 128 312 98" stroke="#3a7bd5" stroke-width="1.1" transform="translate(0 -2)"/><path d="M214 140C232 138 256 126 300 104" stroke="#4a5670" stroke-width="5" stroke-dasharray="1 8.5" stroke-linecap="butt" opacity=".55"/></g>
+<path d="M200.5 140.8C219 143.4 242 157 266 144S300 104.5 312 98" stroke="#a9b8cb" stroke-width="8.6"/><path d="M200.5 140.8C219 143.4 242 157 266 144S300 104.5 312 98" stroke="#f3f7fb" stroke-width="6.2"/><path d="M200.5 140.8C219 143.4 242 157 266 144S300 104.5 312 98" stroke="#3a7bd5" stroke-width="1.1" transform="translate(0 -2)"/><path d="M222 144.4C238 150.5 252 151.6 266 144S298 105.6 304 102" stroke="#4a5670" stroke-width="5" stroke-dasharray="1 8.5" stroke-linecap="butt" opacity=".55"/></g>
+<g id="neoTape" transform="translate(207.5 141.4) rotate(7)"><rect x="-8.2" y="-6.9" width="16.4" height="13.8" rx="2.8" fill="#fbf8f1" stroke="#c9bfad" stroke-width=".9"/><path d="M-3.6 -6.7q1.6 6.7 0 13.4M1.4 -6.7q1.6 6.7 0 13.4" fill="none" stroke="#ded5c4" stroke-width=".8"/></g>
 <g transform="translate(312 98) rotate(-27)"><rect x="-2" y="-6.5" width="16" height="13" rx="2" fill="#3f7fd0" stroke="#2f5fa6"/><rect x="12" y="-8" width="5" height="16" rx="1.5" fill="#e9f1fa" stroke="#93b4d8"/><path d="M17-7l10-4v22l-10-4z" fill="#e9f1fa" stroke="#93b4d8"/></g></g>
 </g>
 <g id="front"></g>
@@ -527,6 +528,8 @@ function makeSurface(canvas,scale){
  }
  return (out,rs,f)=>{
   depth.fill(-120);pix.fill(0);
+  // how far the abdomen and the rib cage are from their middle position (the trunk as drawn at rest)
+  const AB=(f.ab===undefined?.5+.5*rs:f.ab)-.5,RC=(f.rc===undefined?.5+.5*rs:f.rc)-.5;
   // The jaw projects in front of the soft tissues of the neck.
   const jaw=159+HDY+f.bob+HS*f.jaw,offset=f.shift*.28+f.gaze*.18;
   for(let j=Math.floor(135*scale);j<193*scale;j++){
@@ -547,7 +550,8 @@ function makeSurface(canvas,scale){
   for(const side of [-1,1])sweep([200+side*21,175.5,9],[200+side*37,182.5,12],[11,11.2,11.5],1,4);
   // Continuous knitted romper with chest expansion, ribbing and leg openings.
   for(let j=Math.round(151*scale);j<307*scale;j++){
-   const y=j/scale,v=(y-151)/156,waist=42+2*Math.cos(v*7)+4*Math.exp(-((v-.57)**2)/.032)+1.8*rs*Math.sin(v*3.4);
+   const y=j/scale,v=(y-151)/156,cwv=Math.exp(-((v-.27)**2)/.024),awv=Math.exp(-((v-.56)**2)/.026), // rib cage about the nipple line, abdomen about the umbilicus
+    waist=42+2*Math.cos(v*7)+4*Math.exp(-((v-.57)**2)/.032)+TRUNK.ribW*RC*cwv+TRUNK.abdW*AB*awv;
    const w=(waist+4*Math.exp(-((v-.15)**2)/.01))*sqrt(max(0,1-Math.pow(abs(2*v-1),5)));
    for(let i=Math.ceil((200-w)*scale);i<(200+w)*scale;i++){
     const x=i/scale-200,a=abs(x),p=j*W+i;
@@ -563,11 +567,11 @@ function makeSurface(canvas,scale){
      const rib=Math.exp(-((y-210+.27*a)**2)/14)*sm(a,3,26);
      const pec=Math.exp(-((a-21)**2)/221-((y-196)**2)/140);
      const foldLine=Math.exp(-((y-248+.16*a)**2)/6)*sm(a,15,37);
-     const chest=12+pec*.45-rib*.25-foldLine*.35+sqrt(max(0,1-x*x/(w*w)))*(23+2*rs)+belly*(5+2*rs)-sternum*.3-pit*3.6+collar;
+     const chest=12+pec*.45-rib*.25-foldLine*.35+sqrt(max(0,1-x*x/(w*w)))*(23+TRUNK.ribH*RC*cwv+TRUNK.abdH*AB*awv)+belly*(5+TRUNK.bellyH*AB)-sternum*.3-pit*3.6+collar;
      depth[p]=mix(depth[p]<-100?12:depth[p],chest,sm(y-neck,0,20));
      mat[p]=1;tone[p]=pit*42+pec*1.5+foldLine*3;continue
     }
-    depth[p]=15+sqrt(max(0,1-x*x/(w*w)))*(25+4*Math.sin(v*3.6)+2.7*rs)+fold+seam;
+    depth[p]=15+sqrt(max(0,1-x*x/(w*w)))*(25+4*Math.sin(v*3.6)+TRUNK.nappyH*AB*awv)+fold+seam;
     mat[p]=(y>262&&y<271&&a>27)?4:2;tone[p]=dist<4?12:0
    }
   }
@@ -676,10 +680,42 @@ const vit={cry:0,br:0,m1:0,key:''}, // what the infant in the main picture is do
  BRF=[.78,1.08,.9,.68,.58]; // breaths per second when breathing unaided: about 47, 65, 54, 41 and 35 a minute
 // periodic breathing: runs of breaths that swell and fade, separated by pauses of 7 and 8 seconds
 function pbAt(t){const c=t%37.5;return c<11?[c,11,0]:c<18?[c-11,7,1]:c<29.5?[c-18,11.5,0]:[c-29.5,8,1]} // [seconds into the run or pause, its length, paused]
-function respAt(s,t){const k=LOCK(s);
- if(s.resp==1)return [1,1,1,.85,.7][k]*(1+.1*Math.sin(.29*t))*Math.sin(6.283*BRF[k]*t+.35*Math.sin(.37*t)+.2*Math.sin(.83*t+1));
- if(s.resp==2){const [c,L,p]=pbAt(t);return p?0:Math.sin(6.283*.9*c)*sm(c,0,1.6)*(1-sm(c,L-1.9,L))}
- const v=Math.pow(Math.max(0,Math.sin(6.283*.6667*t)),.5);return s.v.resp=='a'?Math.max(v,.45*Math.max(0,Math.sin(6.283*.27*t+1+.6*Math.sin(.21*t)))):v}
+// Breathing moves the abdomen and the rib cage as two compartments, not the trunk as one block.
+//  A newborn breathes with the diaphragm: the abdomen rises and widens with each breath, while the rib cage, which is
+//   soft and nearly horizontal, moves much less and follows a moment later (in healthy term infants the two are
+//   almost in step, about a thirtieth of a cycle apart). Breathing in takes a little under half of the cycle; the air
+//   leaves quickly at first and then slowly. No two breaths are quite the same size, least so in an alert infant and
+//   hardly at all in coma, and every few minutes there is a sigh: a second breath on top of the first.
+//  A cry is a short, deep breath in and a long breath out against a tightened abdomen, the chest held up until late.
+//  Periodic breathing is runs of such breaths that swell and fade, with nothing moving in the pauses.
+//  The ventilator does the opposite of a breath of the infant's own: it pushes air in, so the chest rises most and
+//   the abdomen follows passively, at the machine's fixed rhythm (0.42 s in, then passive emptying). An infant who
+//   breathes above the ventilator (3a) adds weak abdominal breaths of its own in between.
+// ab and rc are how far the abdomen and the rib cage are from the end of expiration, 1 being an ordinary breath of
+// the infant's own for that compartment; rs is the single trace the monitor draws.
+const frac=x=>x-Math.floor(x),rnd=n=>frac(Math.sin(n*127.1+31.7)*43758.5453),
+ // one breath: 0 at its start, 1 at the end of inspiration (a part d of the cycle), back to 0 at its end; q below 1
+ // empties quickly at first and slowly at the end, q above 1 holds the breath and lets it go late
+ puff=(p,d,q)=>p<d?.5-.5*Math.cos(Math.PI*p/d):.5+.5*Math.cos(Math.PI*Math.pow((p-d)/(1-d),q));
+function breathAt(s,t,cw){const k=LOCK(s);let ab,rc,vol;
+ if(s.resp==3){const c=frac(.6667*t)*1.5,m=c<.42?(1-Math.exp(-c/.1))/.985:Math.exp(-(c-.42)/.17);
+  ab=.45*m;rc=2.2*m;vol=m;
+  if(s.v.resp=='a'){const P=.27*t+(1+.6*Math.sin(.21*t))/6.283,own=o=>{const p=frac(P-o);return p<.36?.6*puff(p/.36,.4,.8):0};ab+=own(0);rc+=.25*own(.012);vol=Math.max(vol,own(0))}}
+ else{let P,dep,vary,run=0;
+  if(s.resp==2){const [c,L,pz]=pbAt(t);P=.9*c;run=53*Math.round(t-c);dep=pz?0:sm(c,0,1.6)*(1-sm(c,L-1.9,L));vary=.2}
+  else{P=BRF[k]*t+(.35*Math.sin(.37*t)+.2*Math.sin(.83*t+1))/6.283;dep=[1,.9,1,.85,.7][k];vary=[.7,.5,.7,.3,.12][k]}
+  // one compartment, a part o of a cycle behind the diaphragm; lagC and qC shape its part in a cry
+  const one=(o,lagC,qC)=>{const x=P-o,n=Math.floor(x),p=x-n,sigh=s.resp==1&&k<3&&rnd(n+.37)<.0045,
+    quiet=sigh?(p<.22?.5-.5*Math.cos(Math.PI*p/.22):p<.5?1+1.15*(.5-.5*Math.cos(Math.PI*(p-.22)/.28)):2.15*(.5+.5*Math.cos(Math.PI*Math.pow((p-.5)/.5,.8))))
+     :(1-vary/2+vary*rnd(n+run+11*k))*puff(p,.42,.75);
+    if(!cw)return quiet;const xc=P-lagC,nc=Math.floor(xc);return mix(quiet,(1.25+.5*rnd(nc+3.1+run))*puff(xc-nc,.27,qC),cw)};
+  ab=dep*(one(0,0,1)+(cw?.07*cw*Math.sin(11*t):0));rc=dep*one(.033,.07,1.6)*(1+.35*cw);vol=.67*ab+.33*rc}
+ const x=2*vol-1;return{ab,rc,rs:x>1?1+.45*Math.tanh((x-1)/.45):x}}
+function respAt(s,t){return breathAt(s,t,0).rs}
+// How far one ordinary breath moves the trunk as drawn: each side of the rib cage and of the abdomen sideways, and
+// the chest, the abdomen, the belly and the top of the nappy toward the viewer. The abdomen moves about three times
+// as far as the rib cage.
+const TRUNK={ribW:1.1,abdW:3.4,ribH:3,abdH:4.4,bellyH:3.4,nappyH:5};
 // One step of the monitor. Returns the heart rate, the breathing rate and a word for the breathing pattern.
 function vitals(s,t,dt){const k=LOCK(s),pb=s.resp==2?pbAt(t):null,ex=x=>1-Math.exp(-dt/x),key=s.hr+'/'+k+'/'+s.resp+s.v.resp,fresh=key!==vit.key;vit.key=key;
  // a different exam is a different infant: start from its own values, not from where the last one left off
@@ -699,7 +735,7 @@ function vitals(s,t,dt){const k=LOCK(s),pb=s.resp==2?pbAt(t):null,ex=x=>1-Math.e
  if(spo2<93)tg-=(s.hr==1&&(k==1||k==2)?.3:s.hr==1&&k==4?.6:.9)*(93-spo2); // the heart slows as the saturation falls
  if(s.hr==3&&fresh)hrNow=tg;else hrNow+=(tg-hrNow)*ex(s.hr==3?1:tg>hrNow?1.2:s.hr==2?1.8:3);
  const hr=Math.max(s.hr==1?(k==1||k==2?161:104):64,hrNow+hv*(.55*Math.sin(.9*t+1)+.3*Math.sin(.37*t+2)+.25*Math.sin(2.3*t))),
-  rr=s.resp==3?40:pb?(pb[2]?0:Math.round(53+2*Math.sin(.5*t))):Math.round(60*BRF[k]*(1+.03*Math.sin(.31*t))+7*vit.cry);
+  rr=s.resp==3?40:pb?(pb[2]?0:Math.round(53+2*Math.sin(.5*t))):Math.round(60*BRF[k]*(1+.03*Math.sin(.31*t)));
  return{hr,rr,pat:s.resp==3?(s.v.resp=='a'?'vent + own':'vent only'):pb?(pb[2]?'pause':'periodic'):vit.cry?'crying':rr>60?'rapid':'regular'}}
 
 /* ---------- pupil close-up ---------- */
@@ -724,7 +760,59 @@ function caption(s,tau){const q=quiz&&!quiz.checked,c=(t,f,h)=>`<b>${t}</b> ${q?
  return c('Pupils: penlight to each eye.',s.pup==1?'Normal size with brisk constriction.':s.pup==2?'Constricted, still reacting.':{fixed:'Dilated and non-reactive.',skew:'Skew deviation of the eyes.',var:'Unequal in size and non-reactive.'}[s.v.pup]||'Dilated and non-reactive.','Use the close-up below the baby.')}
 
 /* ---------- animation loop ---------- */
-let ampNow=0,cryNow=0,easedAt=-1e9; // eased movement levels of the main picture (see 'amp' below)
+let ampNow=0,cryNow=0,poseNow=0,easedAt=-1e9; // eased movement levels of the main picture (see 'amp' below)
+/* ---------- the repertoire of spontaneous movement ---------- */
+const hsh=(i,c)=>frac(Math.sin(i*12.9898+c*78.233+4.1)*43758.5453), // a fixed pseudo-random number from 0 to 1 for slot i of channel c
+ mj=u=>u<=0?0:u>=1?1:u*u*u*(u*(6*u-15)+10), // one unhurried movement from 0 to 1: it starts and ends without a jolt
+ // Postures an arm passes through. For each: how often in odd and in even slots; then shoulder, elbow, turn of the
+ // forearm round the upper arm, length of the upper arm and of the forearm as seen from above, opening of the hand,
+ // wrist; then how much each of those varies from one visit to the next. The hand goes to the face or the chest,
+ // and the arm stretches up, only in even slots, so it always sets out from, and returns to, a posture beside the
+ // shoulder. (Both arms are often given the same kind of posture, so about half of the stretches are with both arms.)
+ ARMP=[[.6,.05,[46,-133,46,1,.9,.1,8],[10,10,18,0,0,.1,8]],      // folded beside the shoulder, the resting posture
+       [.4,0,[54,-94,44,1,.95,.55,0],[10,18,22,0,0,.15,10]],     // partly unfolded
+       [0,.25,[104,-114,66,1,.92,.5,4],[9,10,12,0,0,.2,8]],      // up beside the head
+       [0,.19,[40,-38,-14,1,1,.85,-4],[16,12,22,0,0,.12,8]],     // stretched down and out
+       [0,.16,[-60,-100,-80,.6,1,.4,6],[6,7,8,.04,0,.1,6]],      // hand to the mouth
+       [0,.13,[128,-110,80,.52,1,.5,4],[7,8,10,.04,0,.15,6]],    // hand to the cheek
+       [0,.14,[-66,-90,20,.8,.8,.3,0],[8,8,12,.05,0,.1,6]],      // hand on the chest
+       [0,.08,[150,-32,60,1,1,1,-8],[6,8,10,0,0,0,6]]],      // a stretch: the arm up beside the head, fingers spread
+ // Postures a leg passes through: length of the thigh and of the lower leg as seen from above, hip, knee.
+ LEGP=[[.32,.32,[.38,.70,30,-46],[.05,.07,7,9]],    // drawn up, the resting posture
+       [.18,.18,[.66,.86,18,-30],[.07,.05,5,7]],    // half stretched out
+       [.11,.11,[.88,.96,8,-14],[.03,.02,3,4]],     // stretched out
+       [.15,.15,[.30,.60,36,-60],[.03,.05,5,6]],    // drawn up tight
+       [.13,.13,[.43,.72,54,-84],[.04,.05,7,7]],    // knee out to the side
+       [.11,.11,[.46,.74,13,-31],[.04,.05,3,4]]],   // knee in toward the other
+ // the fastest a posture may be changed: degrees (or lengths) a second for each of the numbers above, on average
+ ARMV=[75,120,140,.7,9,9,999],LEGV=[.7,.7,55,90],
+ // posture number k of channel c: r (0 to 1) picks which of the table's postures; it is a little different on every
+ // visit. The last number returned is which posture it is.
+ poseOf=(T,k,c,r)=>{const col=k&1?0:1;let j=0;while(j<T.length-1&&r>=T[j][col]){r-=T[j][col];j++}const v=T[j][2],sp=T[j][3],o=[];for(let n=0;n<v.length;n++)o.push(v[n]+sp[n]*(2*hsh(k,c+.11*(n+1))-1));o.push(j);return o},
+ // a value that glides from one random level to the next, one per slot of L seconds, setting off a variable time into
+ // each slot and taking a variable time; pw above 1 keeps it low most of the time, with an occasional large excursion
+ chain=(x,L,c,pw)=>{const k=Math.floor(x/L),u=x/L-k,on=.4*hsh(k,c+.3),du=Math.min(.97-on,.28+.3*hsh(k,c+.5));return mix(Math.pow(hsh(k-1,c),pw),Math.pow(hsh(k,c),pw),mj((u-on)/du))},
+ // one kick: in a slot of 1.4 s the leg may shoot out and fold again; 0 folded, up to 1 straight. Kicking comes in
+ // bouts of about seven seconds, shared by the two legs: in a lively bout most slots hold a kick, in a quiet one none
+ kickAt=(x,c)=>{const k=Math.floor(x/1.4),u=x-1.4*k;if(hsh(k,c)>=.9*sm(hsh(Math.floor(k/5),66.6),.15,.7))return 0;const o=.1*hsh(k,c+.2),up=.38+.14*hsh(k,c+.3),hold=.06*hsh(k,c+.4),dn=.5+.14*hsh(k,c+.5);
+   return (.45+.55*hsh(k,c+.6))*mj((u-o)/up)*(1-mj((u-o-up-hold)/dn))};
+// Where a limb is in its chain of postures at time x. The chain is cut into slots of about L seconds, of unequal
+// length so that the moves come at irregular times. During slot k the limb moves from posture k-1 to posture k and
+// then lingers. The bigger the change, the longer the move takes, so no joint is ever whipped round; an arm that
+// would not have time to go out to the face, the chest or above the head and come back unhurried stays where it is
+// for that slot, as it also does now and then by chance. w(g) is how far part g of the limb has got: the parts of a
+// limb set off and arrive at slightly different times, as they do in a real movement. In some of the slots both arms
+// (or both legs) are given the same kind of posture, which each reaches in its own time and its own way.
+function chainOf(T,x,L,c,rich,V,arm){const bnd=j=>(j+(arm?.45:.35)*hsh(j,c+.21))*L; // when slot j begins
+  let k=Math.floor(x/L);if(x<bnd(k))k--;
+  const b0=bnd(k),len=bnd(k+1)-b0,u=(x-b0)/len,
+   r0=arm?(j=>hsh(j,18.3)<.5?hsh(j,17.7):hsh(j,c)):(j=>hsh(j,16.3)<.3?hsh(j,15.7):hsh(j,c)),P=j=>poseOf(T,j,c,rich*r0(j)),
+   need=(a,b)=>{let n=0;for(let i=0;i<V.length;i++)n=Math.max(n,Math.abs(b[i]-a[i])/V[i]);return n}, // seconds the change should take
+   eff=arm?(j=>{if(j&1)return j;if(hsh(j,c+.9)<.2)return j-1;const p=P(j);return need(P(j-1),p)>.88*(bnd(j+1)-bnd(j))||need(p,P(j+1))>.88*(bnd(j+2)-bnd(j+1))?j-1:j})
+          :(j=>hsh(j,c+.9)<.12?j-1:j),
+   a=P(eff(k-1)),b=P(eff(k)),d=Math.min(.88,Math.max(need(a,b),.62+.44*hsh(k,c+.5))/len),o=(.92-d)*hsh(k,c+.3);
+  return{a,b,w:g=>{const on=o+.05*hsh(k,c+.4+.1*g);return mj((u-on)/Math.min(.97-on,d*(.9+.2*hsh(k,c+.6+.1*g))))}}}
+
 function animateExam(s,step,t,tau,T,coma){
  
  const base=POSE[s.post==1?'normal':s.post==3?(s.v.post=='decort'?'decort':'decer'):(POSE[s.v.post]?s.v.post:'distal')];
@@ -761,60 +849,92 @@ function animateExam(s,step,t,tau,T,coma){
  const sz=s.seiz?Math.pow(1-(t*2.6%1),3):0;if(s.seiz){eyeO=.04;cry=false}
  const out={};let popAng=50;
  // ---- spontaneous movement ----
- // The normal general movements of a term newborn are "writhing" movements (Prechtl): the whole body takes part in
- // a variable sequence of arm, leg, neck and trunk movements of small to moderate amplitude and slow to moderate
- // speed. They wax and wane and begin and end gradually, and rotations superimposed on flexion and extension, with
- // slight changes of direction, make the limbs trace ellipses; that is what looks fluent and elegant. Limbs that all
- // contract and relax together, and brief abrupt movements, are abnormal patterns. So nothing here starts or stops
- // suddenly. Every joint follows slow sine waves. There is no beat: the pace of the arms and of the legs keeps
- // changing, so a limb hurries, slows, lingers and moves on, and no two cycles last the same time. The activity
- // drifts between the arms and the legs, both taking part most of the time. Flexion-extension and rotation run
- // about a quarter of a cycle apart, which gives the ellipses, and that relation wanders too, so the paths keep
- // changing shape. The two sides do the same things, to the same extent, without moving in step; the legs drift
- // between kicking in turn and kicking together. Decreased activity is the same movement made small and slow.
- const R=s.act==1?1:.6,tt=t*R,
+ // An awake, healthy term newborn moves most of the time and never the same way twice. The normal "writhing" general
+ // movements (Prechtl) involve the whole body in a variable sequence of arm, leg, neck and trunk movements; they wax
+ // and wane, begin and end gradually, and rotations superimposed on flexion and extension keep changing their
+ // direction. What marks them as normal is complexity (the directions and joints taking part keep changing) and
+ // variation (the sequence never repeats); movement that is monotonous, in step on the two sides, or always the
+ // same is the abnormal pattern. So the movement here is not an oscillation. Each limb passes through a chain of
+ // postures that newborns really take up: arms folded by the shoulders, partly unfolded, up beside the head,
+ // stretched out, a hand to the mouth, to the cheek or on the chest; legs drawn up, half or fully stretched out,
+ // drawn up tight, a knee out or in. Each move starts and ends without a jolt and takes its own time, the parts of
+ // the limb setting off and arriving a little apart; then the limb lingers, or moves on. On top of that come smaller
+ // flexion-extension and rotation excursions at their own irregular times, single kicks that come in bouts (the legs
+ // kicking in turn or together), a fanning of the fingers, a curling of the toes, turns of the head, and now and
+ // then a stretch with one or both arms up beside the head and the legs straightening. Every limb follows its own chain, so the two sides do
+ // the same kinds of thing, as often, without ever moving in step. Hip and knee move together within a leg, as they
+ // do in the newborn. Decreased activity is the same made small, slow and poorer in variety.
+ const R=s.act==1?1:.6,tt=t*R,rich=s.act==1?1:.49,floor=s.act==1&&s.post==1?.45:.18,
    // a smooth wave between -1 and 1 that never repeats (three sine waves with no common period)
    nz=(f,p)=>.5*Math.sin(f*tt+p)+.3*Math.sin(f*1.618*tt+2.1*p+1)+.2*Math.sin(f*2.414*tt+3.3*p+2),
-   // pace: how far a limb is ahead of or behind a steady beat. Its rate of change is what hurries the limb and slows
-   // it: from about a quarter of the average pace to nearly twice it, never backwards.
-   pace=p=>1.65*Math.sin(.53*tt+p)+.74*Math.sin(.89*tt+2.3*p+1)+.32*Math.sin(1.37*tt+3.1*p+2),
    // focus: the activity drifts between the arms (toward 1) and the legs (toward 0)
-   focus=.5+.62*nz(.41,6.2),part=x=>.18+(1-.18)*sm(x,.15,.95);
+   focus=.5+.62*nz(.41,6.2),part=x=>floor+(1-floor)*sm(x,.15,.95);
  const bout=s.act==1?.55+(1-.55)*sm(.5+.5*nz(.23,7.1),.2,.8):.9; // the whole baby waxes and wanes
  // Quieter while being handled for tone and suck, and quieter still while the head is held for the Moro, so that
  // the reflex (or its absence) is not confused with the baby's own movement.
  const calm=step==='observe'||step==='pupils'?1:step==='moro'?.15:.3;
  // quieter still for the moment the examiner holds the foot to flick the sole
  let amp=s.seiz||coma?0:calm*(1-.85*stim)*Math.max(f*bout,(s.loc==1?.95:.6)*br*(s.post==3?.2:1));
+ // How fully the postures of the repertoire are taken up. Unlike the smaller movements this is not damped while the
+ // examiner holds the foot (the infant does not fold up to be examined; only the leg that is held comes to rest).
+ let ampP=s.seiz||coma?0:calm*Math.max(f*bout,(s.loc==1?.95:.6)*br*(s.post==3?.2:1));
  // On the main picture the level of movement is eased over a few tenths of a second, so the limbs glide instead of
- // jumping when the step changes, Stimulate or Soothe is pressed, or a finding is changed. A thumbnail always shows
- // one unchanging state, so it needs none.
- if(isMain){const dt=t-easedAt,k=dt>0&&dt<.25?1-Math.exp(-dt/.15):1;ampNow+=(amp-ampNow)*k;cryNow+=(cryMove-cryNow)*k;easedAt=t;amp=ampNow;cryMove=cryNow}
+ // jumping when the step changes, Stimulate or Soothe is pressed, or a finding is changed; the postures, which carry
+ // a limb much further, are taken up or let go over about a second. A thumbnail always shows one unchanging state,
+ // so it needs none.
+ if(isMain){const dt=t-easedAt,on=dt>0&&dt<.25,k=on?1-Math.exp(-dt/.15):1;ampNow+=(amp-ampNow)*k;cryNow+=(cryMove-cryNow)*k;poseNow+=(ampP-poseNow)*(on?1-Math.exp(-dt/.5):1);easedAt=t;amp=ampNow;cryMove=cryNow;ampP=poseNow}
+ // within a bout of kicking the two legs kick in turn (alt near 1) or together (alt near 0)
+ const alt=.5+.5*nz(.07,2.2);
+ const up=a=>a+(Math.min(1,1.6*a)-a)*sm(a,.3,.5);
  [['L',-1,0],['R',1,1]].forEach(([k,sd,i])=>{const p={...base},side=i?1:-1,
-   // how much the arms and the legs are taking part just now (the same on both sides, so the movement stays
-   // symmetrical), a little more or less on each side, and a different size for every excursion
-   size=q=>.78+(1-.78)*nz(.53,3.7*q+1),
+   // how much the arms and the legs are taking part just now, a little more or less on each side;
    // the leg whose sole was flicked stays drawn up (withdrawal) while that response lasts
-   aA=amp*part(1.5*focus+.2*nz(.83,1.3))*(1-.18+.18*nz(.67,2.9*i+.7)),
-   aL=amp*part(1.5*(1-focus)+.2*nz(.71,4.4))*(1-.18+.18*nz(.59,2.9*i+5.2))*(i==0?1-.75*br:1),
-   // phase of this arm and of this leg: the changing pace, with the two sides a varying part of a cycle apart
-   // (the arms a little, the legs anything from together to alternating)
-   thA=2.65*tt+pace(2.2)+side*(.35+.45*nz(.13,5.1)),
-   thL=3.2*tt+1.21*pace(8.3)+side*(.8+.7*nz(.11,3.3)),
-   // E: flexion to extension and back; Q: the rotation that runs a quarter of a cycle behind it (so the hand and
-   // foot go round ellipses, not back and forth along a line); H: a small faster wobble that keeps changing the path
-   EA=aA*Math.pow(.5-.5*Math.cos(thA),1.2)*size(i),QA=aA*Math.sin(thA+.25+.45*nz(.29,9.1+i)),HA=aA*Math.sin(2*thA+.9),
-   EL=aL*Math.pow(.5-.5*Math.cos(thL),1.35)*size(2+i),QL=aL*Math.sin(thL+.25+.45*nz(.31,11.3+i)),HL=aL*Math.sin(2*thL+.6);
-  // legs: from a flexed posture the hip and knee unfold together and fold again, never fully straight, while the
-  // knee circles and the foot turns and flexes at the ankle; from an extended posture the leg flexes a little
-  if(base.tl<.9){p.tl=mix(p.tl,.9,EL);p.sl=mix(p.sl,.97,EL);p.hip=mix(p.hip,7,EL)+(9*QL+3*aL*nz(.9,4+i))*(1-.55*EL);p.kn=mix(p.kn,-14,EL)+7*QL+3*HL;p.ank=mix(p.ank,12,EL)}
-  else{p.tl=mix(p.tl,.8,EL);p.sl=mix(p.sl,.9,EL);p.hip=mix(p.hip,Math.min(84,p.hip+14),EL)+3*QL;p.kn=mix(p.kn,Math.max(-128,p.kn-36),EL)-5*aL*(.5+.5*Math.sin(thL+.25))}
-  p.af=9*QL;p.ft=11*HL;p.hip+=(i==0&&!coma?14*br:0);p.curl=aL*(.5-.5*Math.cos(thL-.6));
-  // arms: from a flexed posture the elbow unfolds part of the way as the arm lifts, the forearm swings round the
-  // upper arm, the wrist follows and the hand opens; from an extended posture the arm flexes a little
-  if(base.el<-90){p.el+=70*EA+5*HA;p.sh+=24*EA+13*QA+9*aA*nz(.8,6+i);p.roll+=44*QA+7*HA;p.open=mix(p.open,.7,Math.min(1,1.2*EA))}
-  else{p.el=mix(p.el,Math.max(-150,p.el-40),EA);p.sh+=9*QA;p.roll+=18*QA}
-  p.wr+=11*aA*Math.sin(thA-.9);p.open+=.12*aA*(.5-.5*Math.cos(thA-.4));
+   gA=part(1.5*focus+.2*nz(.83,1.3))*(.86+.1*nz(.67,2.9*i+.7)),gL=part(1.5*(1-focus)+.2*nz(.71,4.4))*(.86+.1*nz(.59,2.9*i+5.2)),
+   aA=amp*gA,aL=amp*gL*(i==0?1-.9*br:1),
+   // each limb keeps its own time and its own chain; the two sides drift up to a second apart, now one ahead, now the other
+   xa=tt+1.05*i*nz(.043,5.1),xl=tt+1.37*i*nz(.037,3.3),ca=20+40*i,cl=30+40*i,
+   // how fully the postures are reached: completely when the infant is lively, in proportion when it is quiet or being
+   // handled (it follows only the slow waxing and waning of the whole infant, so that a posture is never hurried);
+   // the leg whose foot the examiner holds comes back to rest and stays drawn up while the response lasts
+   pA=up(.8*ampP),pL=pA*(i==0?(1-.9*br)*(1-.85*stim):1),
+   // E: flexion to extension (0 to 1, small most of the time); Q: rotation (-1 to 1); H: a small quicker wobble
+   EA=aA*chain(xa+3.1,1.27,ca+1,s.post==1?1.7:1.2),QA=aA*(2*chain(xa+1.7,1.61,ca+2,1)-1),HA=aA*nz(2.3,9.1+2*i),
+   EL=aL*chain(xl+2.2,1.05,cl+1,s.post==1?2.2:1.35),QL=aL*(2*chain(xl+.9,1.43,cl+2,1)-1),HL=aL*nz(2.1,7+2*i),
+   // the arm's chain of postures, and how far this arm is into a stretch above the head (the leg on that side stretches with it)
+   CA=s.post==1?chainOf(ARMP,xa,2.2,ca,rich,ARMV,1):null,str=CA?mix(CA.a[7]==7?1:0,CA.b[7]==7?1:0,CA.w(0)):0;
+  if(s.post==1){
+   // legs: the chain of postures, hip and knee moving together; kicks and small extensions straighten the leg from
+   // wherever it is; the knee circles, the foot turns and flexes at the ankle and the toes curl, each in its own time
+   const C=chainOf(LEGP,xl,2.3,cl,rich,LEGV,0),w=C.w(0),w1=C.w(1),
+     ext=Math.min(1,aL*kickAt(tt+.65*i*alt+.2*side*nz(.1,6.6),cl+3)+.8*EL+.7*str*pL);
+   p.tl=mix(p.tl,mix(C.a[0],C.b[0],w),pL);p.sl=mix(p.sl,mix(C.a[1],C.b[1],w1),pL);p.hip=mix(p.hip,mix(C.a[2],C.b[2],w),pL);p.kn=mix(p.kn,mix(C.a[3],C.b[3],w),pL);
+   p.tl=mix(p.tl,.9,ext);p.sl=mix(p.sl,.97,ext);p.hip=mix(p.hip,7,ext);p.kn=mix(p.kn,-14,ext);p.ank=mix(p.ank,12,ext);
+   p.hip+=(8*QL+3*aL*nz(.9,4+i))*(1-.55*ext)*sm(p.hip,0,24);p.kn+=(6*QL+4*aL*nz(1.1,8.4+3*i))*(1-.6*ext);
+   p.af=9*aL*nz(1.4,11.3+i);p.ft=11*aL*nz(1.7,5.5+3*i)}
+  else{
+   // an abnormal resting posture: small movements about it. From a flexed posture the hip and knee unfold a little
+   // and fold again; from an extended posture the leg flexes a little
+   if(base.tl<.9){p.tl=mix(p.tl,.9,EL);p.sl=mix(p.sl,.97,EL);p.hip=mix(p.hip,7,EL)+(9*QL+3*aL*nz(.9,4+i))*(1-.55*EL);p.kn=mix(p.kn,-14,EL)+7*QL+3*HL;p.ank=mix(p.ank,12,EL)}
+   else{p.tl=mix(p.tl,.8,EL);p.sl=mix(p.sl,.9,EL);p.hip=mix(p.hip,Math.min(84,p.hip+14),EL)+3*QL;p.kn=mix(p.kn,Math.max(-128,p.kn-36),EL)-2.5*(aL+QL)}
+   p.af=9*QL;p.ft=11*HL}
+  p.hip+=(i==0&&!coma?14*br:0);p.curl=aL*chain(xl+.3,1.7,cl+4,1.5);
+  if(s.post==1)p.ank=Math.max(-18-p.hip-p.kn,Math.min(20-p.hip-p.kn,p.ank));
+  if(s.post==1){
+   // arms: the chain of postures, shoulder, elbow, forearm and hand each a little apart; then the smaller excursions:
+   // the elbow unfolds part of the way from wherever it is as the arm lifts, the forearm swings round the upper arm,
+   // the hand opens as the elbow extends and now and then the fingers fan out
+   const C=CA,w0=C.w(0),w1=C.w(1),w2=C.w(2),w3=C.w(3),A=C.a,B=C.b,
+     free=mix(A[7]<4?1:.35,B[7]<4?1:.35,w0),e=free*EA,q=free*QA; // the arm writhes less while the hand is at the face or on the chest, or during a stretch
+   p.sh=mix(p.sh,mix(A[0],B[0],w0),pA);p.el=mix(p.el,mix(A[1],B[1],w1),pA);p.roll=mix(p.roll,mix(A[2],B[2],w2),pA);
+   p.ua=mix(p.ua,mix(A[3],B[3],w0),pA);p.fa=mix(p.fa,mix(A[4],B[4],w1),pA);p.open=mix(p.open,mix(A[5],B[5],w3),pA);p.wr=mix(p.wr,mix(A[6],B[6],w3),pA);
+   p.el+=(-12-p.el)*.5*e+free*(5*HA+7*aA*nz(1.3,14.3+2*i));p.sh+=18*e*sm(p.sh,-10,40)*(1-sm(p.sh,95,135))+11*q+5*free*aA*nz(1,12.1+i);p.roll+=38*q+free*(6*HA+12*aA*nz(.9,16.7+i));
+   p.open=Math.min(1,p.open+.3*e+.75*aA*chain(xa+.6,2.3,ca+3,5));p.wr+=10*aA*nz(1.3,2.2+7*i)}
+  else{
+   // an abnormal resting posture: from a flexed posture the elbow unfolds part of the way as the arm lifts and the
+   // forearm swings round the upper arm; from an extended posture the arm flexes a little
+   if(base.el<-90){p.el+=70*EA+5*HA;p.sh+=24*EA+13*QA+9*aA*nz(.8,6+i);p.roll+=44*QA+7*HA;p.open=mix(p.open,.7,Math.min(1,1.2*EA))}
+   else{p.el=mix(p.el,Math.max(-150,p.el-40),EA);p.sh+=9*QA;p.roll+=18*QA}
+   p.wr+=11*aA*nz(1.3,2.2+7*i);p.open+=.12*aA*(.5+.5*nz(1.1,3.3+i))}
   if(jit){const j=Math.sin(t*38+i)*1.6;p.el+=j;p.kn+=j}
   if(i==0&&sc){const g=SCARF[T];const release=p.roll>0?Math.sin(Math.PI*sc):0;
    p.roll=mix(p.roll,-83,sc);p.sh=mix(p.sh,g.sh,sc);p.el=mix(mix(p.el,g.el,sc),-48,release);p.sx=g.sx*sc+1.8*nudge*sc;p.wr=mix(p.wr,0,sc);p.fa=mix(p.fa,1,sc);p.open=mix(p.open,.3,sc)}
@@ -852,7 +972,9 @@ function animateExam(s,step,t,tau,T,coma){
   if(sz&&i==1){p.sh+=10*sz;p.el+=24*sz;p.hip+=8*sz;p.kn-=14*sz;p.open=0}
   out[k]=limb(k,sd,p)});
  // body, chest, head
- const rs=respAt(s,t)+(cry?.46*Math.sin(11*t):0);E.body.setAttribute('transform',`translate(0 ${ty})`);
+ // a cry reshapes the breath; it is eased in and out over a tenth of a second so the trunk never jumps
+ const cg=cry&&s.resp!=3&&step!=='suck'?1:0,cdt=t-(E.cbT===undefined?-9:E.cbT);E.cbT=t;E.cb=cdt>0&&cdt<.3?(E.cb||0)+(cg-(E.cb||0))*(1-Math.exp(-cdt/.1)):cg;
+ const B=breathAt(s,t,E.cb),rs=B.rs;E.body.setAttribute('transform',`translate(0 ${ty})`);
  const primary=E.surface.id==='surface';
  if(!E.drawBody){
   E.drawBody=makeSurface(E.surface,primary?mainScale:(E.portraitDetail?.9:.5));
@@ -865,20 +987,23 @@ function animateExam(s,step,t,tau,T,coma){
   E.surface.style.filter=filter+(primary?'drop-shadow(2px 5px 5px #39231c38)':''); // thumbnails skip the soft shadow: 21 filtered canvases are costly to composite
  }
  
- const roll=(cry?1.5*Math.sin(t*6):0)+fe*(1.7*Math.sin(t*.74)+.85*Math.sin(t*1.48))+(sz?1.5*sz:0);
+ // the head lies turned a little to one side or the other for a few seconds at a time, seldom straight, and turns over unhurriedly
+ const hx=(t+1.3)/4.6,hk=Math.floor(hx),hv=j=>{const r=hsh(j,71);return (r<.42?-1:r<.84?1:0)*(.55+.45*hsh(j,72))},
+   turn=mix(hv(hk-1),hv(hk),mj((hx-hk-.5*hsh(hk,73))/(.25+.2*hsh(hk,74)))),gz=fe*(1.7*turn+.8*Math.sin(t*.83));
+ const roll=(cry?1.5*Math.sin(t*6):0)+fe*(2*turn+.7*Math.sin(t*.74)+.4*Math.sin(t*1.48))+(sz?1.5*sz:0);
  const suckOn=step=='suck'&&tau>.9&&tau<5.9,vent=s.resp==3,bite=suckOn&&s.suck==2&&tau%4.4>2.3&&tau%4.4<3;
  const pulse=!suckOn?0:s.suck==1?(tau%2<1.55?.5+.5*Math.sin(6.283*2.2*tau):0):s.suck==2?(tau%4.4<1.6?.35*(.5+.5*Math.sin(6.283*.9*tau)):0):0;
  const open=cry?0:sm(eyeO,.02,.8);
  const crying=cry&&!vent&&step!=='suck';
  if(isMain){vit.cry=cry&&step!=='suck'?1:0;vit.br=br;vit.m1=m1} // for the monitor: the heart answers crying, arousal and the Moro
- E.drawBody(out,rs,{shift:roll*.82,bob:crying?.65*Math.sin(11*t):.18*rs,gaze:fe*2.2*Math.sin(t*.83)+1.15*br,open,cry:crying,suck:suckOn&&s.suck<3&&!bite,pulse,jaw:crying?2+1.6*Math.sin(11*t):pulse});
- show(E.suckw,false);show(E.ett,vent&&step!=='suck');show(E.biteT,bite);
+ E.drawBody(out,rs,{shift:roll*.82,bob:crying?.65*Math.sin(11*t):.18*rs,gaze:gz+1.15*br,open,cry:crying,suck:suckOn&&s.suck<3&&!bite,pulse,jaw:crying?2+1.6*Math.sin(11*t):pulse,ab:B.ab,rc:B.rc});
+ show(E.suckw,false);show(E.ett,vent&&step!=='suck');if(vent)E.ett.setAttribute('transform',`translate(${(roll*.82/HS).toFixed(2)} ${(.18*rs/HS).toFixed(2)})`);show(E.biteT,bite);
  // examiner
  const oral=step==='suck',useS=oral&&suckTool==='soother';
  const approach=oral?sm(tau,.10,.60)-sm(tau,6,6.56):0;
  const inside=oral?sm(tau,.58,.94)-sm(tau,5.67,6.04):0;
  const opening=oral?sm(tau,.35,.60)-sm(tau,6.03,6.28):0;
- const mxLip=200+.82*roll+.43*(fe*2.2*Math.sin(t*.83)+1.15*br);
+ const mxLip=200+.82*roll+.43*(gz+1.15*br);
  const myLip=159+HDY-24.23*HS+.18*rs+.8*pulse;
  const squeeze=bite?.74:1-.09*pulse,ang=-56,fingerScale=.76;
  show(E.oralSeal,opening>.01&&!useS);show(E.lipEdge,opening>.01&&!useS);
