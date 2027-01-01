@@ -726,7 +726,7 @@ function prepareFaces(){
 }
 function makeSurface(canvas,scale){
  const W=canvas.width=Math.round(400*scale),H=canvas.height=Math.round(436*scale),ctx=canvas.getContext('2d'),frame=ctx.createImageData(W,H),pix=frame.data;
- const depth=new Float32Array(W*H),mat=new Uint8Array(W*H),tone=new Float32Array(W*H);
+ const depth=new Float32Array(W*H),mat=new Uint8Array(W*H),tone=new Float32Array(W*H),seam=new Float32Array(W*H);
  const min=Math.min,max=Math.max,sqrt=Math.sqrt,abs=Math.abs;
  // Bit 7 tracks the visible surface of the limb the examiner is holding (the arm for the scarf sign, the leg for the
  // popliteal angle and heel to ear). Its outline becomes a mask for the glove, so the fingers that pass over the
@@ -830,25 +830,27 @@ function makeSurface(canvas,scale){
  function foot(p,s){
   // Negative u is medial. The hallux, arch and heel share the same frame.
   const {sole:at,curl,held}=p;
-  const heel=at(0,-1,0),instep=at(.2,11,2.5);
-  ball(...heel,8.7,8.8,8.4,1,8);
-  sweep(p.a3,instep,[8.1,8.8,8.6,7.95],1,2.6);
-  sweep(heel,at(1.4,18.0,0),[8.1,7.9,7.3-.9*held,8.1-.7*held,8.8-held],1,2.0);
-  sweep(at(-5.9,19.4,.3),at(5.9,17.7,0),[5.1,6.1,5.6,4.9],1,1.3);
+  // A newborn's foot is a little over twice as long as it is wide, with a small rounded heel, no waist behind the
+  // forefoot, and short toes stepping down from the big toe.
+  const heel=at(0,-1,0),instep=at(.2,12.5,2.4);
+  ball(...heel,7.5,7.6,7.3,1,8);
+  sweep(p.a3,instep,[7.9,8.1,7.6,7.0],1,2.6);
+  sweep(heel,at(1.2,21.0,0),[7.2,7.1,7.2-.9*held,7.9-.7*held,8.5-held],1,2.0);
+  sweep(at(-6.2,22.4,.3),at(6.4,20.4,0),[5.2,6.2,5.8,4.9],1,1.3);
   if(held>.02){
    // Model the heel pad and forefoot separately so the plantar surface
    // reads correctly when the ankle turns away from the camera.
    const pad=(u,v,h,r,t)=>ball(...at(u,v,h),r*held,r*held,r*held,1,t,.8);
-   pad(.3,1,-1.95,6.1,8);pad(3.2,10.5,-1.6,4.7,5);
+   pad(.3,1,-1.95,5.6,8);pad(3.0,12,-1.6,4.4,5);
    const lateral=held*4.65;
-   sweep(at(-5.3,20.1,-1.75),at(6,18.9,-1.4),[lateral,lateral*1.12,lateral,.89*lateral],1,1.25)
+   sweep(at(-5.0,22.8,-1.75),at(5.8,21.5,-1.4),[lateral,lateral*1.12,lateral,.89*lateral],1,1.25)
   }
   for(let j=0;j<5;j++){
-   const u=[-6.85,-2.05,1.95,5.45,8.45][j],v=[26.9,27.1,25.9,24.1,21.9][j],r=[3.32,2.62,2.34,2.12,1.92][j];
+   const u=[-7.0,-2.15,1.95,5.55,8.55][j],v=[30.4,30.5,29.2,27.2,24.8][j],r=[3.45,2.75,2.45,2.22,2.02][j];
    const flex=curl*(j===0?.75:1),dist=v+held*(2.1-.16*j),h=1.55-2.56*held;
    const toe=at(u,dist-1.35*flex,h-2.85*flex);
    const knuckle=at(u*.94,dist-2.9,1.42+.56*flex-2.3*held);
-   sweep(at(u*.78,17.8,0),knuckle,[r,r*.98,r],1,.82);
+   sweep(at(u*.78,20.6,0),knuckle,[r,r*.98,r],1,.82);
    sweep(knuckle,toe,[r,r*.94,r*.99],1,.62);
    ball(...toe,r,r,r,1,11,.45);
    if(held>.04)ball(...at(u,dist-.7,h-1.13),r*.87*held,r*.87*held,r*.87*held,1,13,.45);
@@ -893,6 +895,9 @@ function makeSurface(canvas,scale){
     const z=23+10*sm(v,.82,.99)+.66*cap+cheek*(4-1.9*f.pulse+1.25*affect)-eye*2.2+3.5*nose+1.6*gauss(u,y-7,20,130)+2.3*gauss(u,y-31,126,52);
     if(z<depth[p])continue;
     depth[p]=z;mat[p]=5;tone[p]=cheek*(13+14*affect)+eye*6+nose*5+4*affect;
+    // Where the face meets the neck (under the chin and along the jaw below the ears) the photographed skin hands over
+    // to the skin the body is drawn with, so the head grows out of the neck instead of sitting on it like a cut-out.
+    seam[p]=max(.92*sm(v,.9,1),.9*sm(v,.56,.7)*(1-sm(radius-abs(x),0,7)));
     const dest=p*4;
     const region=1.22*gauss(a-18,y-1,171,62)+.87*gauss(u,y-15,135,67)+(f.cry?1.56:1.18)*gauss(u,y-31,185,f.cry?141:67)+.58*gauss(a-43,y-9,53,230)+.34*gauss(a-17,y+10,141,30);
     const hair=(1-sm(v,.09,.34))*.62;
@@ -972,7 +977,7 @@ function makeSurface(canvas,scale){
    sweep(e,p.w3,[11.6,12.1,12.35,12.1,11.4,10.3,8.8,7.6,7.2,7.32],1,2.0,[[.88,.9,.048]]);hand(p,side);mark=0;
   }
   sculptHead(f);
-  const skin=[234,159,125],cloth=[247,248,246],nail=[246,192,168],glove=[118,174,212],stride=Math.max(1,Math.round(3*scale));
+  const skin=[237,165,132],cloth=[247,248,246],nail=[246,192,168],glove=[118,174,212],stride=Math.max(1,Math.round(3*scale));
   for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){
    const p=j*W+i,z=depth[p];if(z<-100||mat[p]===7)continue;
    const sx=i/scale,sy=j/scale;
@@ -984,7 +989,7 @@ function makeSurface(canvas,scale){
    const shadow=(1-chinBand)*max(0,min(1,(occluder-z-3)*.052));
    const material=mat[p]&127,c=material===6?glove:material===4?[162,197,203]:material===2?cloth:material===3?nail:skin;
    const weave=material===2?(Math.sin(sx*2.6)*1.6+Math.cos(sy*2.5)*1.4+Math.sin((sx+sy)*1.1)*.9):0;
-   const noise=((i*37+j*47+i*j)%13-6)*.36;
+   const noise=((i*37+j*47+i*j)%13-6)*.36,grain=.35*(((i*53+j*29+((i*j)>>1))%11)-5);
    const underChin=material===1&&sy>149&&sy<182&&abs(sx-200)<33?
    28*Math.exp(-((sy-jaw-1.2+.013*(sx-200-offset)**2)**2)/20-((sx-200-offset)**2)/660):0;
    const flush=tone[p],q=p*4;
@@ -996,6 +1001,13 @@ function makeSurface(canvas,scale){
     pix[q]=pix[q]*(1+(lumF-1)*strength*.78)+shineF+noise*.65+flush*.18;
     pix[q+1]=pix[q+1]*(1+(lumF-1)*strength*1.04)+shineF*.82+noise*.65-flush*.28;
     pix[q+2]=pix[q+2]*(1+(lumF-1)*strength*1.08)+shineF*.74+noise*.65-flush*.24;
+    {const fr=.985,fg=.972,fb=.96;pix[q]*=fr;pix[q+1]*=fg;pix[q+2]*=fb}
+    const sw=seam[p];
+    if(sw>0){ // the same skin as the neck and chest, lit the same way
+     const wrapB=(diff+.32)/1.32,shdB=min(1,(1-wrapB)*.58+shadow*.72),termB=shdB*(1-shdB);
+     pix[q]=mix(pix[q],skin[0]*(.73+.28*wrapB-.12*shadow)+noise+flush*.1,sw);
+     pix[q+1]=mix(pix[q+1],skin[1]*(.61+.40*wrapB-.19*shadow-.05*termB)+noise-flush*.2,sw);
+     pix[q+2]=mix(pix[q+2],skin[2]*(.57+.43*wrapB-.20*shadow-.04*termB)+noise-flush*.15,sw)}
     pix[q+3]=255;continue
    }
    if(material===1){
@@ -1005,9 +1017,9 @@ function makeSurface(canvas,scale){
     const shine=(1-chinBand)*3.8*Math.pow(max(0,(.95+.15*dx+.21*dy)*inv),6);
     const rim=max(0,1-inv)*(1-shadow)*4.5;
     const mottle=(Math.sin(sx*.15+Math.sin(sy*.11))*Math.cos(sy*.13-sx*.07)+.45*Math.sin(sx*.37+sy*.29))*2.3;
-    pix[q]=c[0]*lumR+shine+rim+noise+mottle*.5-underChin*.62+flush*.25;
-    pix[q+1]=c[1]*lumG+shine*.84+rim*.88+noise-mottle*.75-underChin*.92-flush*.55;
-    pix[q+2]=c[2]*lumB+shine*.76+rim*.80+noise-mottle*.6-underChin*.98-flush*.42;
+    pix[q]=c[0]*lumR+shine+rim+noise+grain+mottle*.5-underChin*.62+flush*.25;
+    pix[q+1]=c[1]*lumG+shine*.84+rim*.88+noise+grain-mottle*.75-underChin*.92-flush*.55;
+    pix[q+2]=c[2]*lumB+shine*.76+rim*.80+noise+grain-mottle*.6-underChin*.98-flush*.42;
     pix[q+3]=255;continue
    }
    const lum=.68+.36*diff-.15*shadow,shine=(1-chinBand)*4.5*Math.pow(max(0,(.96+.14*dx+.21*dy)*inv),9);
@@ -1038,8 +1050,8 @@ function lowerLimb(p,s){
  const restH=[0,base,7],q=p.hip*D,b=(p.hip+p.kn)*D;
  const restK=[50*p.tl*Math.sin(q),base+4+50*p.tl*Math.cos(q),10+44*Math.sqrt(Math.max(0,1-p.tl*p.tl))];
  const restA=[restK[0]+45*p.sl*Math.sin(b),restK[1]+45*p.sl*Math.cos(b),12+14*sm(-p.kn,5,90)];
- const pitch=mix(8+(p.af||0),-35-11*sm(-p.kn,0,95)+.12*p.ank,p.pf)*D;
- const turn=mix(38+.19*p.hip+(p.ft||0),9+.34*p.hip,p.pf)*D;
+ const pitch=mix(-30+(p.af||0),-35-11*sm(-p.kn,0,95)+.12*p.ank,p.pf)*D;
+ const turn=mix(26+.19*p.hip+(p.ft||0),9+.34*p.hip,p.pf)*D;
  const phi=.76+.84*pitch,cf=Math.cos(phi),sf=Math.sin(phi),ct=Math.cos(turn),st=Math.sin(turn);
  const restToes=[st*cf,ct*cf,sf],restDorsum=[-st*sf,-ct*sf,cf];
  let H=restH,K=restK,A=restA,toes=restToes,dorsum=restDorsum,origin=legAdd(A,[0,1,0],5);
