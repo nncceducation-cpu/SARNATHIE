@@ -174,6 +174,7 @@ body:not(.bedside) #transport{bottom:5px}
 @media (max-width:560px){#cats{grid-template-columns:repeat(3,1fr)}}
 #cats div{border-radius:12px;padding:6px 4px;text-align:center;border:1.5px solid var(--line);background:var(--bg);font-size:11px;font-weight:700;color:var(--mute);line-height:1.2}
 #cats b{display:block;font:800 20px/1.1 Fraunces,serif;color:var(--ink)}
+#cats .c1{border-color:var(--mild);background:rgba(184,144,15,.13)}#cats .c1 b{color:var(--mild)}
 #cats .c2{border-color:var(--mid);background:rgba(221,122,30,.13)}#cats .c2 b{color:var(--mid)}
 #cats .c3{border-color:var(--low);background:rgba(210,69,69,.13)}#cats .c3 b{color:var(--low)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -194,11 +195,12 @@ details{font-size:13px;color:var(--mute)}details summary{cursor:pointer;font-wei
 <div id="note" aria-live="polite"></div>
 <div class="row" id="ctl"></div>
 <details><summary>How this page stages the exam</summary>
-<p>Six categories. Primitive reflexes takes the more abnormal of suck and Moro; autonomic system takes the most abnormal of heart rate, respiration and pupils. Moderate or severe encephalopathy needs abnormal findings (code 2 or 3) in at least three of the six categories; the majority decides between moderate and severe, and a tie is settled by level of consciousness. Abnormal findings in one or two categories, or a hyperalert or irritable infant, are shown as mild. A clinical seizure is flagged separately.</p><p>The monitor follows the heart rate and respiration findings and, within each finding, the infant's state. A hyperalert or irritable infant is shown with the sympathetic picture of mild encephalopathy, consistent tachycardia above 160, with rapid breathing in the hyperalert infant and breathing paced by the cry in the irritable one, which the tool still codes 1 (“above 100 per minute or consistent tachycardia”). Code 2 is bradycardia under 100 with only occasional rises above 120, and periodic breathing with the saturation falling below 80% after each pause; code 3 is a rate that swings widely, and apnoea or a ventilator. Beat-to-beat variation shrinks as encephalopathy deepens. Heart rate is judged before cooling starts, because cooling itself slows it.</p><p>Breathing is drawn as it looks in a newborn. The abdomen rises and widens with each breath; the rib cage moves much less and a moment later; no two breaths are quite the same size. A cry is a short breath in and a long breath out. In periodic breathing nothing moves during the pauses. A ventilator breath does the opposite of the infant’s own and lifts the chest most, at the machine’s fixed rhythm. The tube of the intubated infant is held by a bar-type holder (NeoBar): adhesive tabs in front of the ears, the bar across the centre of the mouth clear of the lips, and the tube taped to its platform.</p><p>With normal activity the infant’s own movement is not a repeating pattern. Each limb passes through postures that newborns take up (arms folded by the shoulders, partly unfolded, up beside the head, stretched out; legs drawn up, stretched out, a knee out or in), with kicks that come in bouts, an occasional stretch, fanning of the fingers and turns of the head, each at its own irregular time. The two sides do the same kinds of thing, equally often, without moving in step. Decreased activity is the same made small, slow and poor in variety; with no activity nothing moves.</p><p>Findings that cannot coexist are prevented: when a choice contradicts another row (for example decerebrate posturing with normal tone or normal activity), the other row is moved to the nearest consistent finding and the reason is shown. Combinations that are possible but unusual are treated the same way by default; a pop-up asks you either to override and keep the combination or to go back and revise, and an override can be removed again.</p></details>
+<p>Each row is scored Normal (0), Mild (1), Moderate (2) or Severe (3), as in the expanded modified Sarnat examination used in the PRIME and COMET studies. Six categories. Primitive reflexes takes the more abnormal of suck and Moro; autonomic system takes the most abnormal of heart rate, respiration and pupils. Moderate or severe encephalopathy needs findings at code 2 or 3 in at least three of the six categories; the majority decides between moderate and severe, and a tie is settled by level of consciousness. Findings at code 2 or 3 in only one or two categories, or a mild finding in any category, are shown as mild. A clinical seizure is flagged separately.</p><p>The mild findings are those of sympathetic overactivity: a hyperalert or irritable infant, mild flexion of the fingers and wrists, slightly increased tone in the limbs (the scarf-sign elbow stops at about the nipple line, short of the midline; the popliteal angle is clearly under 90°), a weak suck, a Moro that is complete but fires at a low threshold, dilated reactive pupils, tachycardia above 160 and rapid breathing above 60.</p><p>The monitor follows the heart rate and respiration findings and, within each finding, the infant's state. Code 2 is bradycardia under 100 with only occasional rises above 120, and periodic breathing with the saturation falling below 80% after each pause; code 3 is a rate that swings widely, and apnoea or a ventilator. Beat-to-beat variation shrinks as encephalopathy deepens. Heart rate is judged before cooling starts, because cooling itself slows it.</p><p>Breathing is drawn as it looks in a newborn. The abdomen rises and widens with each breath; the rib cage moves much less and a moment later; no two breaths are quite the same size. A cry is a short breath in and a long breath out. In periodic breathing nothing moves during the pauses. A ventilator breath does the opposite of the infant’s own and lifts the chest most, at the machine’s fixed rhythm. The tube of the intubated infant is held by a bar-type holder (NeoBar): adhesive tabs in front of the ears, the bar across the centre of the mouth clear of the lips, and the tube taped to its platform.</p><p>With normal activity the infant’s own movement is not a repeating pattern. Each limb passes through postures that newborns take up (arms folded by the shoulders, partly unfolded, up beside the head, stretched out; legs drawn up, stretched out, a knee out or in), with kicks that come in bouts, an occasional stretch, fanning of the fingers and turns of the head, each at its own irregular time. The two sides do the same kinds of thing, equally often, without moving in step. Decreased activity is the same made small, slow and poor in variety; with no activity nothing moves.</p><p>Findings that cannot coexist are prevented: when a choice contradicts another row (for example decerebrate posturing with normal tone or normal activity), the other row is moved to the nearest consistent finding and the reason is shown. Combinations that are possible but unusual are treated the same way by default; a pop-up asks you either to override and keep the combination or to go back and revise, and an override can be removed again.</p></details>
 </section>
 
 <style>
-#tbl{margin-top:16px;padding:10px;display:grid;grid-template-columns:minmax(96px,.95fr) repeat(3,1fr);gap:6px}
+#tbl{margin-top:16px;padding:10px;display:grid;grid-template-columns:minmax(104px,.9fr) repeat(4,1fr);gap:6px}
+@media(max-width:740px){#tbl{grid-template-columns:repeat(4,1fr);gap:4px;padding:6px}#tbl .h:first-child{display:none}#tbl .lab{grid-column:1/-1;display:flex;gap:10px;align-items:baseline;padding-top:4px}#tbl .cell{font-size:11px;padding:4px 3px 6px}#tbl .cell svg.examClip{height:96px}}
 #tbl .h{font-size:12px;font-weight:800;text-align:center;border-radius:10px;padding:5px 2px;color:#fff}
 #tbl .h:first-child{background:none}
 #tbl .cat{grid-column:1/-1;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);padding:8px 6px 0}
@@ -257,37 +259,43 @@ details{font-size:13px;color:var(--mute)}details summary{cursor:pointer;font-wei
 <script>
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
 const ITEMS=[
- {k:'loc',cat:0,n:'Level of consciousness',step:'observe',o:['Alert: arouses and responds to stimuli','Lethargic: delayed but complete response','Stupor or coma: not arousable, no or incomplete response']},
- {k:'act',cat:1,n:'Spontaneous activity',step:'observe',o:['Active','Decreased','None']},
- {k:'post',cat:2,n:'Posture',step:'observe',o:['Moving; hips and knees flexed','Distal flexion, complete extension or frog-leg','Decerebrate or decorticate posturing']},
- {k:'tone',cat:3,n:'Tone',step:'tone',o:['Normal resistance','Hypotonia (focal or general)','3a flaccid or 3b rigid']},
- {k:'suck',cat:4,n:'Suck',step:'suck',o:['Vigorous','Weak, or bite','Absent']},
- {k:'moro',cat:4,n:'Moro',step:'moro',o:['Complete','Incomplete','Absent']},
- {k:'hr',cat:5,n:'Heart rate',step:'observe',o:['Above 100 /min, or consistent tachycardia','Bradycardia under 100, occasional rises above 120','Variable: swings between under 100 and above 120']},
- {k:'resp',cat:5,n:'Respiration',step:'observe',o:['Spontaneous; periodic breathing without desaturation','Periodic breathing with desaturation (SpO₂ under 80%)','Apnea or ventilator support']},
- {k:'pup',cat:5,n:'Pupils',step:'pupils',o:['Normal size, reactive to light','Constricted, reacting to light','Dilated or variable in size and non-reactive; skew deviation']}];
+ {k:'loc',cat:0,n:'Level of consciousness',step:'observe',o:['Alert: arouses and responds to stimuli','Hyperalert or irritable: exaggerated response to minimal stimuli','Lethargic: delayed but complete response','Stupor or coma: not arousable, no or incomplete response']},
+ {k:'act',cat:1,n:'Spontaneous activity',step:'observe',o:['Active','Normal or slightly decreased','Decreased','None']},
+ {k:'post',cat:2,n:'Posture',step:'observe',o:['Moving; hips and knees flexed','Mild flexion of the fingers and wrists','Strong distal flexion, complete extension or frog-leg','Decerebrate or decorticate posturing']},
+ {k:'tone',cat:3,n:'Tone',step:'tone',o:['Normal resistance, strong flexor tone','Slightly increased in the limbs','Hypotonia (focal or general)','3a flaccid or 3b rigid']},
+ {k:'suck',cat:4,n:'Suck',step:'suck',o:['Vigorous','Weak','Weak or incomplete, with bite','Absent']},
+ {k:'moro',cat:4,n:'Moro',step:'moro',o:['Complete','Complete, at a low threshold or exaggerated','Incomplete','Absent']},
+ {k:'hr',cat:5,n:'Heart rate',step:'observe',o:['100 to 160 /min','Tachycardia, above 160 /min','Bradycardia under 100, occasional rises above 120','Variable: swings between under 100 and above 120']},
+ {k:'resp',cat:5,n:'Respiration',step:'observe',o:['Regular, spontaneous','Rapid, above 60 /min','Periodic breathing with desaturation (SpO₂ under 80%)','Apnea or ventilator support']},
+ {k:'pup',cat:5,n:'Pupils',step:'pupils',o:['Normal size, reactive to light','Dilated (mydriasis), reactive to light','Constricted, reacting to light','Dilated or variable in size and non-reactive; skew deviation']}];
 const CATS=['Level of consciousness','Spontaneous activity','Posture','Tone','Primitive reflexes','Autonomic system'],CSHORT=['Consciousness','Activity','Posture','Tone','Reflexes','Autonomic'];
 const VAR={loc:{1:[['alert','Alert'],['hyper','Hyperalert'],['irrit','Irritable']]},post:{2:[['distal','Distal flexion'],['ext','Complete extension'],['frog','Frog-leg']],3:[['decer','Decerebrate'],['decort','Decorticate']]},tone:{3:[['a','3a Flaccid'],['b','3b Rigid']]},resp:{3:[['a','3a Breaths above vent'],['b','3b No breaths above vent']]},pup:{3:[['fixed','Dilated, non-reactive'],['var','Variable size, non-reactive'],['skew','Skew deviation']]}};
 const KEYS=ITEMS.map(i=>i.k);
-const mk=(codes,v={},seiz=false)=>{const s={v:{loc:'alert',post:'distal',tone:'a',resp:'a',pup:'fixed',...v},seiz};KEYS.forEach((k,i)=>s[k]=codes[i]);return s};
+// Internally a row is 1 (normal or mild), 2 (moderate) or 3 (severe), as on the NICHD form. Mild is a finding within 1:
+// hyperalert or irritable for level of consciousness, and a flag in s.m for every other row. The table shows it as its
+// own column (Normal 0, Mild 1, Moderate 2, Severe 3), as in the PRIME and COMET expanded modified Sarnat.
+const mk=(codes,v={},seiz=false,m=[])=>{const s={v:{loc:'alert',post:'distal',tone:'a',resp:'a',pup:'fixed',...v},seiz,m:{}};KEYS.forEach((k,i)=>s[k]=codes[i]);m.forEach(k=>s.m[k]=1);return s};
+const OL=(it,c,m)=>it.o[c==1?(m?1:0):c];
 //            loc act post tone suck moro hr resp pup
 const PRESET=[
  {t:'Normal',d:'All findings normal',s:mk([1,1,1,1,1,1,1,1,1])},
- {t:'Mild',d:'Irritable, weak suck',s:mk([1,1,1,1,2,1,1,1,1],{loc:'irrit'})},
+ {t:'Mild',d:'Irritable, brisk Moro',s:mk([1,1,1,1,1,1,1,1,1],{loc:'irrit'},false,['post','tone','suck','moro','hr','pup'])},
  {t:'Moderate',d:'Lethargic, hypotonic',s:mk([2,2,2,2,2,2,2,2,2])},
  {t:'Severe',d:'Comatose, flaccid',s:mk([3,3,2,3,3,3,3,3,3],{resp:'b',post:'frog',tone:'a'})}];
 const QUIZ=[
  mk([1,1,1,1,1,1,1,1,1]),
  mk([2,2,2,2,2,2,1,1,2]),
- mk([1,1,1,1,2,1,1,1,1],{loc:'irrit'}),
+ mk([1,1,1,1,1,1,1,1,1],{loc:'irrit'},false,['post','tone','suck','moro','hr','pup']),
  mk([3,3,3,3,3,3,3,3,3],{resp:'b',post:'decort',pup:'var',tone:'b'}),
  mk([2,2,1,2,2,1,1,1,1]),
  mk([3,3,2,3,3,2,2,3,2],{post:'frog',resp:'a'}),
- mk([1,2,1,2,1,1,1,1,1])];
+ mk([1,2,1,2,1,1,1,1,1]),
+ mk([1,1,1,1,1,1,1,1,1],{loc:'hyper'},false,['tone','moro','hr','resp','pup'])];
 const STG=[['Normal examination','--ok'],['Mild encephalopathy','--mild'],['Moderate encephalopathy','--mid'],['Severe encephalopathy','--low']];
 function catCodes(s){return [s.loc,s.act,s.post,s.tone,Math.max(s.suck,s.moro),Math.max(s.hr,s.resp,s.pup)]}
 function stage(s){const c=catCodes(s),nM=c.filter(x=>x==2).length,nS=c.filter(x=>x==3).length,n=nM+nS;
- const g=n>=3?(nS>nM||(nS==nM&&s.loc==3)?3:2):(n>=1||(s.loc==1&&s.v.loc!='alert')?1:0);return{g,n,nM,nS,c}}
+ const ml=[M(s,'loc'),M(s,'act'),M(s,'post'),M(s,'tone'),M(s,'suck')||M(s,'moro'),M(s,'hr')||M(s,'resp')||M(s,'pup')],d=c.map((x,i)=>x>1?x:ml[i]?1:0),nL=d.filter(x=>x==1).length;
+ const g=n>=3?(nS>nM||(nS==nM&&s.loc==3)?3:2):(n>=1||nL?1:0);return{g,n,nM,nS,c,d,nL}}
 
 
 /* ---------- consistency rules: findings that cannot coexist ---------- */
@@ -356,8 +364,8 @@ function override(){if(!pending)return;pending.hits.forEach(i=>allow.add(i));S=c
 function clearOverride(){allow=new Set();pending=null;notes=repair(S,'hr',false)}
 
 /* ---------- table icons ---------- */
-function mini(k,c){
- if(['loc','act','post','tone','suck','moro','resp'].includes(k))return '<svg class="examClip" aria-hidden="true"></svg>';const P='#f6b5a4',I='#4a2b36',col=['#2a9d68','#dd7a1e','#d24545'][c-1],mir=p=>p.split(' ').map(q=>{const[x,y]=q.split(',');return 64-x+','+y}).join(' ');
+function mini(k,c,m){
+ if(['loc','act','post','tone','suck','moro','resp'].includes(k))return '<svg class="examClip" aria-hidden="true"></svg>';const P='#f6b5a4',I='#4a2b36',col=m?'#b8900f':['#2a9d68','#dd7a1e','#d24545'][c-1],mir=p=>p.split(' ').map(q=>{const[x,y]=q.split(',');return 64-x+','+y}).join(' ');
  const fig=(A,G,cls='')=>`<g class="${cls}" fill="none" stroke="${P}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><polyline points="${A}"/><polyline points="${mir(A)}"/><polyline points="${G}"/><polyline points="${mir(G)}"/><ellipse cx="32" cy="19" rx="7" ry="9" fill="${P}" stroke="none"/><circle cx="32" cy="6" r="5" fill="${P}" stroke="none"/></g>`;
  let b='';
  if(k=='loc')b=`<g clip-path="url(#mec)"><ellipse cx="32" cy="20" rx="16" ry="10" fill="#fff"/><circle cx="32" cy="20" r="6.5" fill="#55627a"/><circle cx="32" cy="20" r="2.8" fill="#111"/><rect class="mlid ${['blink','drowse',''][c-1]}" x="14" y="9" width="36" height="22" fill="${P}"/></g><ellipse cx="32" cy="20" rx="16" ry="10" fill="none" stroke="${I}" stroke-width="1.8"/>${c==3?`<path d="M18 21q14 8 28 0" fill="none" stroke="${I}" stroke-width="2"/>`:''}`;
@@ -367,21 +375,21 @@ function mini(k,c){
  if(k=='suck')b=`<circle cx="46" cy="20" r="11" fill="#6b9cf2"/><circle cx="46" cy="20" r="5" fill="none" stroke="#fff" stroke-width="2"/><g class="pu ${['puA','puB',''][c-1]}"><circle cx="24" cy="20" r="11" fill="${P}"/><circle cx="29" cy="20" r="5" fill="${c==3?'#b9a3a8':'#c9566b'}"/></g>${c==3?'':`<path class="lt" style="animation-duration:${c==1?.42:1.6}s" d="M8 14q-4 6 0 12" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`}`;
  if(k=='moro'){const arm=cls=>`<g class="mo ${cls}" style="transform-origin:26px 15px"><line x1="26" y1="15" x2="19" y2="27" stroke="${P}" stroke-width="5" stroke-linecap="round"/></g>`,cl=['moA','moB',''][c-1];
   b=`${arm(cl)}<g transform="translate(64 0) scale(-1 1)">${arm(cl)}</g><ellipse cx="32" cy="22" rx="7" ry="10" fill="${P}"/><circle cx="32" cy="8" r="5.5" fill="${P}"/><path d="M28 31l-3 8M36 31l3 8" stroke="${P}" stroke-width="5" stroke-linecap="round"/>`}
- if(k=='hr')b=`<path class="mt" pathLength="100" style="--d:${[.9,1.9,1.5][c-1]}s" stroke="${col}" d="${['M2 22h5l2-3 2 3h2l3-14 3 22 3-8h7l2-3 2 3h2l3-14 3 22 3-8h8','M4 22h18l3-4 3 4h3l3-14 4 22 3-8h19','M2 22h3l2-12 2 18 2-6h3l2-12 2 18 2-6h14l2-12 2 18 2-6h12l2-12 2 18 2-6h2'][c-1]}"/>`;
+ if(k=='hr')b=`<path class="mt" pathLength="100" style="--d:${m?.5:[.9,1.9,1.5][c-1]}s" stroke="${col}" d="${['M2 22h5l2-3 2 3h2l3-14 3 22 3-8h7l2-3 2 3h2l3-14 3 22 3-8h8','M4 22h18l3-4 3 4h3l3-14 4 22 3-8h19','M2 22h3l2-12 2 18 2-6h3l2-12 2 18 2-6h14l2-12 2 18 2-6h12l2-12 2 18 2-6h2'][c-1]}"/>`;
  if(k=='resp')b=c==3?`<path class="mt" pathLength="100" style="--d:1.8s" stroke="#8b93a7" d="M4 28h6v-14h8v14h8v-14h8v14h8v-14h8v14h6"/><text x="32" y="10" text-anchor="middle" font-size="8" font-weight="700" fill="${col}">VENT / APNEA</text>`
   :`<path class="mt" pathLength="100" style="--d:${c==1?1.4:2.6}s" stroke="${col}" d="${c==1?'M4 22q3.5-16 7 0t7 0 7 0 7 0 7 0 7 0 7 0 7 0':'M4 24q3-14 6 0t6 0 6 0h18q3-14 6 0t6 0 6 0'}"/>${c==2?`<text x="32" y="9" text-anchor="middle" font-size="8" font-weight="700" fill="${col}">SpO₂ ↓</text>`:''}`;
  if(k=='pup'){const eye=(x,r,cls)=>`<ellipse cx="${x}" cy="21" rx="12" ry="9" fill="#fff" stroke="${I}" stroke-width="1.5"/><circle cx="${x}" cy="21" r="7.5" fill="#55627a"/><circle class="pu ${cls}" cx="${x}" cy="21" r="${r}" fill="#0b0d12"/>`;
-  b=eye(18,[4.6,2.2,6.3][c-1],['ppA','ppB',''][c-1])+eye(46,[4.6,2.2,6.3][c-1],['ppA','ppB',''][c-1])+`<circle class="lt" cx="32" cy="6" r="4" fill="#ffd84d"/>`}
+  b=eye(18,m?6.1:[4.6,2.2,6.3][c-1],['ppA','ppB',''][c-1])+eye(46,m?6.1:[4.6,2.2,6.3][c-1],['ppA','ppB',''][c-1])+`<circle class="lt" cx="32" cy="6" r="4" fill="#ffd84d"/>`}
  return `<svg class="m" viewBox="0 0 64 40" aria-hidden="true">${b}</svg>`}
 
 /* ---------- static UI ---------- */
-$('tbl').innerHTML='<div class="h"></div>'+[['Normal / mild','--ok'],['Moderate','--mid'],['Severe','--low']].map((h,i)=>`<div class="h" style="background:var(${h[1]})">${h[0]} · code ${i+1}</div>`).join('')+
+$('tbl').innerHTML='<div class="h"></div>'+[['Normal','--ok'],['Mild','--mild'],['Moderate','--mid'],['Severe','--low']].map((h,i)=>`<div class="h" style="background:var(${h[1]})">${h[0]} · ${i}</div>`).join('')+
  ITEMS.map((it,ix)=>(ix==0||ITEMS[ix-1].cat!=it.cat?`<div class="cat">${it.cat+1}. ${CATS[it.cat]}</div>`:'')+
   `<div class="lab"><button data-demo="${it.k}">${it.n}</button><small>▶ show on baby</small></div>`+
-  it.o.map((o,i)=>`<div class="cell" role="button" tabindex="0" data-k="${it.k}" data-c="${i+1}">${mini(it.k,i+1)}<span>${o}</span><div class="vars"></div></div>`).join('')).join('');
+  it.o.map((o,j)=>{const c=j<2?1:j,m=j==1?1:0;return `<div class="cell" role="button" tabindex="0" data-k="${it.k}" data-c="${c}" data-m="${m}">${mini(it.k,c,m)}<span>${o}</span><div class="vars"></div></div>`}).join('')).join('');
 $('nav').innerHTML=PRESET.map((p,i)=>`<button data-i="${i}"><b>${p.t}</b><small>${p.d}</small></button>`).join('')+`<button data-i="-2"><b>Test yourself</b><small>${QUIZ.length} unscored cases</small></button>`;
 const STEPS=[['observe','Observe'],['tone','Tone'],['suck','Suck'],['moro','Moro'],['pupils','Pupils']];
-$('cats').innerHTML=CSHORT.map((c,i)=>`<div id="cat${i}">${c}<b>1</b></div>`).join('');
+$('cats').innerHTML=CSHORT.map((c,i)=>`<div id="cat${i}">${c}<b>0</b></div>`).join('');
 
 /* ---------- state ---------- */
 let S=JSON.parse(JSON.stringify(PRESET[0].s)),pi=0,step='observe',stepT0=0,auto=false,quiz=null;
@@ -403,15 +411,15 @@ function render(){
  const band=hide?'--mute':STG[R.g][1];$('res').style.setProperty('--band',`var(${band})`);
  $('stg').textContent=hide?`Test case ${quiz.i+1} of ${QUIZ.length}`:STG[R.g][0]+(s.seiz?' + seizure':'');
  if(hide){const done=KEYS.filter(k=>quiz.pick[k]).length;$('sub').textContent=`Run each exam step on the baby, then score all nine rows. ${done} of 9 scored.`}
- else{let t=R.n>=3?`${R.n} of 6 categories abnormal (${R.nM} moderate, ${R.nS} severe), so the threshold of three is met.`:R.n?`${R.n} of 6 categories abnormal: below the three needed for moderate or severe encephalopathy.`:R.g?'No category reaches code 2, but the infant is hyperalert or irritable.':'No abnormal category.';
+ else{let t=R.n>=3?`${R.n} of 6 categories abnormal (${R.nM} moderate, ${R.nS} severe), so the threshold of three is met.`:R.n?`${R.n} of 6 categories abnormal: below the three needed for moderate or severe encephalopathy.`:R.g?`Mild findings in ${R.nL} of 6 categories, and none at code 2 or 3.`:'No abnormal category.';
   if(s.seiz)t+=' Clinical seizure present.';
-  if(quiz){const n=KEYS.filter(k=>quiz.pick[k]==s[k]).length,mine=stage({...quiz.pick,v:{loc:'alert'}}).g;t=`${n} of 9 rows correct. Your scoring gives "${STG[mine][0]}"; the case is "${STG[R.g][0]}". `+t}
+  if(quiz){const n=KEYS.filter(k=>qOK(s,k)).length,mine=stage(qState()).g;t=`${n} of 9 rows correct. Your scoring gives "${STG[mine][0]}"; the case is "${STG[R.g][0]}". `+t}
   $('sub').textContent=t}
- R.c.forEach((c,i)=>{const e=$('cat'+i);e.className=hide?'':'c'+c;e.lastChild.textContent=hide?'?':c});
- document.querySelectorAll('#tbl .cell').forEach(b=>{const k=b.dataset.k,c=+b.dataset.c,sel=quiz?quiz.pick[k]==c:S[k]==c;
-  b.setAttribute('aria-pressed',sel);b.className='cell'+(quiz&&quiz.checked?(s[k]==c?(sel?' ok':' miss'):sel?' bad':''):'');
-  const vs=!quiz&&sel&&VAR[k]&&VAR[k][c];b.lastChild.innerHTML=vs?vs.map(v=>`<button data-v="${v[0]}" aria-pressed="${S.v[k]==v[0]}">${v[1]}</button>`).join(''):''});
- const nm=k=>ITEMS.find(i=>i.k==k).n,cur=k=>{const it=ITEMS.find(i=>i.k==k),vv=VAR[k]&&VAR[k][S[k]];return vv?vv.find(v=>v[0]==S.v[k])[1]:it.o[S[k]-1]};
+ R.d.forEach((c,i)=>{const e=$('cat'+i);e.className=hide?'':'c'+c;e.lastChild.textContent=hide?'?':c});
+ document.querySelectorAll('#tbl .cell').forEach(b=>{const k=b.dataset.k,c=+b.dataset.c,m=+b.dataset.m,sel=quiz?quiz.pick[k]==c&&(c!=1||+!!quiz.pm[k]==m):S[k]==c&&(c!=1||+M(S,k)==m),ans=s[k]==c&&(c!=1||+M(s,k)==m);
+  b.setAttribute('aria-pressed',sel);b.className='cell'+(quiz&&quiz.checked?(ans?(sel?' ok':' miss'):sel?' bad':''):'');
+  let vs=!quiz&&sel&&VAR[k]&&VAR[k][c];if(vs&&k=='loc'&&c==1)vs=m?vs.slice(1):null;b.lastChild.innerHTML=vs?vs.map(v=>`<button data-v="${v[0]}" aria-pressed="${S.v[k]==v[0]}">${v[1]}</button>`).join(''):''});
+ const nm=k=>ITEMS.find(i=>i.k==k).n,cur=k=>{const it=ITEMS.find(i=>i.k==k),vv=VAR[k]&&VAR[k][S[k]];return vv?vv.find(v=>v[0]==S.v[k])[1]:OL(it,S[k],M(S,k))};
  let nh='';
  if(!quiz){if(notes.length)nh+=`<div class="nt adj"><b>Adjusted to keep the exam consistent</b>${notes.map(n=>`<span>${nm(n.k)} → ${cur(n.k)}. ${n.why}</span>`).join('')}</div>`;
   const so=softHits(S);if(so.length)nh+=`<div class="nt soft"><b>Unusual together, allowed by your override</b>${so.map(i=>`<span>${SOFT[i][1]}</span>`).join('')}<button data-unov>Remove override</button></div>`}
@@ -419,29 +427,37 @@ function render(){
   if(hv.length)nh+=`<div class="nt hard"><b>Your scoring combined findings that cannot coexist</b>${hv.map(r=>`<span>${r[2]}</span>`).join('')}</div>`}
  $('note').innerHTML=nh;
  const md=$('modal'),was=md.hidden;md.hidden=!pending||!!quiz;
- if(pending&&!quiz){const k=pending.k,it=ITEMS.find(i=>i.k==k),c=pending.intent[k],vv=VAR[k]&&VAR[k][c],lab=vv?vv.find(v=>v[0]==pending.intent.v[k])[1]:it.o[c-1];
+ if(pending&&!quiz){const k=pending.k,it=ITEMS.find(i=>i.k==k),c=pending.intent[k],vv=VAR[k]&&VAR[k][c],lab=vv?vv.find(v=>v[0]==pending.intent.v[k])[1]:OL(it,c,pendM&&pendM.m);
   $('mtxt').innerHTML=`<p>You chose <b>${it.n}: ${lab}</b>. With the rest of this exam that is unusual:</p><ul>${pending.hits.map(i=>`<li>${SOFT[i][1]}</li>`).join('')}</ul><p>Nothing has been changed yet. Override to keep it, or go back and revise your choice.</p>`;
   if(was)$('mback').focus()}
- if(!quiz)document.querySelectorAll('#tbl .cell').forEach(b=>{const k=b.dataset.k,c=+b.dataset.c;if(S[k]==c)return;const t=JSON.parse(JSON.stringify(S));t[k]=c;
-  const ok=(VAR[k]&&VAR[k][c]?VAR[k][c].map(v=>v[0]):[t.v[k]]).some(v=>{t.v[k]=v;return isValid(t)});if(!ok)b.classList.add('adj')});
+ if(!quiz)document.querySelectorAll('#tbl .cell').forEach(b=>{const k=b.dataset.k,c=+b.dataset.c,m=+b.dataset.m;if(S[k]==c&&(k!='loc'||c!=1||+M(S,k)==m))return;const t=JSON.parse(JSON.stringify(S));t[k]=c;
+  const ok=(k=='loc'&&c==1?(m?['hyper','irrit']:['alert']):VAR[k]&&VAR[k][c]?VAR[k][c].map(v=>v[0]):[t.v[k]]).some(v=>{t.v[k]=v;return isValid(t)});if(!ok)b.classList.add('adj')});
  $('ctl').innerHTML=quiz?(quiz.checked?`<button class="go" data-q="next">${quiz.i==QUIZ.length-1?'↻ Restart test':'Next case ▶'}</button><span>Cases staged correctly: ${quiz.right} of ${quiz.done}</span>`
    :`<button class="go" data-q="check" ${KEYS.every(k=>quiz.pick[k])?'':'disabled'}>Check answer</button><span>Score all nine rows first</span>`)
   :`<button data-seiz aria-pressed="${S.seiz}">${S.seiz?'Clonic seizure: on':'Add clonic seizure'}</button><span>Rhythmic jerking that does not stop when the limb is held</span>`;
  renderSteps()}
-function startQuiz(){allow=new Set();pending=null;notes=[];quiz={order:QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5),i:0,pick:{},checked:false,right:0,done:0};setStep('observe');render()}
+function startQuiz(){allow=new Set();pending=null;notes=[];quiz={order:QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5),i:0,pick:{},pm:{},checked:false,right:0,done:0};setStep('observe');render()}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i==-2)return startQuiz();quiz=null;pi=i;notes=[];allow=new Set();pending=null;S=JSON.parse(JSON.stringify(PRESET[i].s));setStep('observe');render()};
 $('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s=='voice')narrToggle();else if(b.dataset.s=='tool'){suckTool=suckTool=='finger'?'soother':'finger';setStep('suck')}else if(b.dataset.s=='auto'){auto=!auto;setStep('observe',auto)}else setStep(b.dataset.s)};
 $('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.q=='check'){const s=view();quiz.checked=true;quiz.done++;if(stage({...quiz.pick,v:{loc:'alert'}}).g==stage(s).g||KEYS.every(k=>quiz.pick[k]==s[k]))quiz.right++}
- else if(b.dataset.q=='next'){if(quiz.i==QUIZ.length-1)return startQuiz();quiz.i++;quiz.pick={};quiz.checked=false;setStep('observe')}
+ if(b.dataset.q=='check'){const s=view();quiz.checked=true;quiz.done++;if(stage(qState()).g==stage(s).g||KEYS.every(k=>qOK(s,k)))quiz.right++}
+ else if(b.dataset.q=='next'){if(quiz.i==QUIZ.length-1)return startQuiz();quiz.i++;quiz.pick={};quiz.pm={};quiz.checked=false;setStep('observe')}
  else if(b.hasAttribute('data-seiz'))S.seiz=!S.seiz;
  render()};
-function pickCell(el,vbtn){const k=el.dataset.k,c=+el.dataset.c,it=ITEMS.find(i=>i.k==k);
- if(quiz){if(!quiz.checked){quiz.pick[k]=c;render()}return}
- pi=-1;pick(k,c,vbtn&&vbtn.dataset.v);setStep(it.step);render()}
+// what the learner has scored so far, as an exam, and whether one row of it matches the case
+const qState=()=>({...quiz.pick,v:{loc:quiz.pm.loc?'hyper':'alert'},m:quiz.pm}),qOK=(s,k)=>quiz.pick[k]==s[k]&&(s[k]!=1||!!quiz.pm[k]==M(s,k));
+let pendM=null;
+const tidyM=()=>{if(!S.m)S.m={};KEYS.forEach(k=>{if(S[k]!=1||k=='loc')delete S.m[k]})};
+function pickCell(el,vbtn){const k=el.dataset.k,c=+el.dataset.c,m=+el.dataset.m,it=ITEMS.find(i=>i.k==k);
+ if(quiz){if(!quiz.checked){quiz.pick[k]=c;quiz.pm[k]=c==1?m:0;render()}return}
+ pi=-1;pendM=null;
+ if(k=='loc'&&c==1)pick(k,c,vbtn?vbtn.dataset.v:m?(S.loc==1&&S.v.loc!='alert'?S.v.loc:'hyper'):'alert');
+ else pick(k,c,vbtn&&vbtn.dataset.v);
+ if(k!='loc'&&c==1){if(pending)pendM={k,m};else if(S[k]==1){if(!S.m)S.m={};S.m[k]=m}}
+ tidyM();setStep(it.step);render()}
 $('tbl').onclick=e=>{const d=e.target.closest('[data-demo]');if(d)return setStep(ITEMS.find(i=>i.k==d.dataset.demo).step);const c=e.target.closest('.cell');if(c)pickCell(c,e.target.closest('.vars button'))};
-$('note').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearOverride();render()};
-$('mov').onclick=()=>{override();render()};$('mback').onclick=()=>{goBack();render()};
+$('note').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearOverride();tidyM();render()};
+$('mov').onclick=()=>{override();if(pendM&&S[pendM.k]==1){if(!S.m)S.m={};S.m[pendM.k]=pendM.m}pendM=null;tidyM();render()};$('mback').onclick=()=>{goBack();pendM=null;render()};
 addEventListener('keydown',e=>{if(pending&&e.key=='Escape'){goBack();render()}});
 $('tbl').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.classList.contains('cell')){e.preventDefault();pickCell(e.target)}};
 
@@ -1075,7 +1091,7 @@ function lowerLimb(p,s){
   const cfem=Math.cos(flex),sfem=Math.sin(flex),ca=Math.cos(abduction),sa=Math.sin(abduction);
   const thigh=[sa,ca*cfem,ca*sfem];
   const front=legRotate([0,-sfem,cfem],[ca,-sa*cfem,-sa*sfem],roll);
-  const bend=(pop?180-mix(45,POPL[T],extension):mix(51,0,extension))*D;
+  const bend=(pop?180-mix(45,POPL[T],extension):mix(51,0,extension*(T===4?.55:1)))*D;
   const shin=legRotate(thigh,front,-bend),anterior=legRotate(front,thigh,bend);
   const w=pop?lift:rigid?0:sm(lift,0,.41);
   let femur=legArc(restThigh,thigh,w),tibia=legArc(restShin,shin,w);
@@ -1172,10 +1188,12 @@ const PER={observe:7,tone:15,suck:6.6,moro:7,pupils:5};
 const SICK=[['#fbd0bf','#f2b29f','#d8917e','#c98572','#c9566b',0,0],['#f6d7cb','#ebc1b2','#cfa394','#b98f80','#bd7887',.12,.08],['#ece2e0','#d9c9c8','#b5a5ae','#9a8b98','#9887a8',.4,.2]];
 let sickNow=-1,legFront=false,suckTool='finger';
 function setSick(l){sickNow=l}
-const TONE=s=>s.tone==1?0:s.tone==2?1:s.v.tone=='b'?3:2; // 0 normal, 1 hypotonia, 2 flaccid, 3 rigid
-const SCARF=[{sh:-72,sx:5.8,el:-26},{sh:-90,sx:19,el:-20},{sh:-96,sx:30,el:-8},{sh:6,sx:0,el:-60}],POPL=[95,140,178,45];
-const HEELFLEX=[149,159,170,0],HEELABDUCT=[28,23,16,0],HEELROLL=[55,61,66,0],HEELROLLUP=[0,10,35,0];
-const HEELTO=['past umbilicus','upper chest','toward the ear','resists lift'];
+const TONE=s=>s.tone==1?(M(s,'tone')?4:0):s.tone==2?1:s.v.tone=='b'?3:2; // 0 normal, 1 hypotonia, 2 flaccid, 3 rigid, 4 slightly increased (mild)
+const SCARF=[{sh:-72,sx:5.8,el:-26},{sh:-90,sx:19,el:-20},{sh:-96,sx:30,el:-8},{sh:6,sx:0,el:-60},{sh:-44,sx:2.2,el:-40}],POPL=[95,140,178,45,66];
+const HEELFLEX=[149,159,170,0,131],HEELABDUCT=[28,23,16,0,31],HEELROLL=[55,61,66,0,44],HEELROLLUP=[0,10,35,0,0];
+const HEELTO=['past umbilicus','upper chest','toward the ear','resists lift','short of umbilicus'];
+// a mild finding within a row scored 1 (see mk); wrist flexion of the mild posture, in degrees
+const WRM=-32;function M(s,k){return s[k]==1&&(k=='loc'?s.v.loc!='alert':!!(s.m&&s.m[k]))}
 
 /* ---------- physiology signals ---------- */
 // Heart rate, breathing and oxygen saturation follow the autonomic findings of the scoring tool and, within each
@@ -1192,7 +1210,10 @@ const HEELTO=['past umbilicus','upper chest','toward the ear','resists lift'];
 let spo2=97,spT=97,hrNow=138,pupL=9,pupR=9,lastT=0;
 const vit={cry:0,br:0,m1:0,key:''}, // what the infant in the main picture is doing just now (set by animateExam)
  LOCK=s=>s.loc==3?4:s.loc==2?3:s.v.loc=='hyper'?1:s.v.loc=='irrit'?2:0, // 0 alert, 1 hyperalert, 2 irritable, 3 lethargic, 4 coma
- BRF=[.78,1.08,.9,.68,.58]; // breaths per second when breathing unaided: about 47, 65, 54, 41 and 35 a minute
+ BRF=[.78,1.08,.9,.68,.58],
+ // which heart-rate and breathing picture to draw. Tachycardia above 160 and breathing above 60 are mild findings of
+ // their own rows; an infant scored normal for the row stays inside the normal range even when hyperalert or crying.
+ HK=s=>{const k=LOCK(s);return s.hr!=1?k:M(s,'hr')?(k==2?2:1):k==1||k==2?0:k},RK=s=>{const k=LOCK(s);return s.resp!=1?k:M(s,'resp')?1:k==1?0:k}; // breaths per second when breathing unaided: about 47, 65, 54, 41 and 35 a minute
 // periodic breathing: runs of breaths that swell and fade, separated by pauses of 7 and 8 seconds
 function pbAt(t){const c=t%37.5;return c<11?[c,11,0]:c<18?[c-11,7,1]:c<29.5?[c-18,11.5,0]:[c-29.5,8,1]} // [seconds into the run or pause, its length, paused]
 // Breathing moves the abdomen and the rib cage as two compartments, not the trunk as one block.
@@ -1218,7 +1239,7 @@ function breathAt(s,t,cw){const k=LOCK(s);let ab,rc,vol;
   if(s.v.resp=='a'){const P=.27*t+(1+.6*Math.sin(.21*t))/6.283,own=o=>{const p=frac(P-o);return p<.36?.6*puff(p/.36,.4,.8):0};ab+=own(0);rc+=.25*own(.012);vol=Math.max(vol,own(0))}}
  else{let P,dep,vary,run=0;
   if(s.resp==2){const [c,L,pz]=pbAt(t);P=.9*c;run=53*Math.round(t-c);dep=pz?0:sm(c,0,1.6)*(1-sm(c,L-1.9,L));vary=.2}
-  else{P=BRF[k]*t+(.35*Math.sin(.37*t)+.2*Math.sin(.83*t+1))/6.283;dep=[1,.9,1,.85,.7][k];vary=[.7,.5,.7,.3,.12][k]}
+  else{P=BRF[RK(s)]*t+(.35*Math.sin(.37*t)+.2*Math.sin(.83*t+1))/6.283;dep=[1,.9,1,.85,.7][k];vary=[.7,.5,.7,.3,.12][k]}
   // one compartment, a part o of a cycle behind the diaphragm; lagC and qC shape its part in a cry
   const one=(o,lagC,qC)=>{const x=P-o,n=Math.floor(x),p=x-n,sigh=s.resp==1&&k<3&&rnd(n+.37)<.0045,
     quiet=sigh?(p<.22?.5-.5*Math.cos(Math.PI*p/.22):p<.5?1+1.15*(.5-.5*Math.cos(Math.PI*(p-.22)/.28)):2.15*(.5+.5*Math.cos(Math.PI*Math.pow((p-.5)/.5,.8))))
@@ -1232,7 +1253,7 @@ function respAt(s,t){return breathAt(s,t,0).rs}
 // as far as the rib cage.
 const TRUNK={ribW:1.1,abdW:3.4,ribH:3,abdH:4.4,bellyH:3.4,nappyH:5};
 // One step of the monitor. Returns the heart rate, the breathing rate and a word for the breathing pattern.
-function vitals(s,t,dt){const k=LOCK(s),pb=s.resp==2?pbAt(t):null,ex=x=>1-Math.exp(-dt/x),key=s.hr+'/'+k+'/'+s.resp+s.v.resp,fresh=key!==vit.key;vit.key=key;
+function vitals(s,t,dt){const k=LOCK(s),pb=s.resp==2?pbAt(t):null,ex=x=>1-Math.exp(-dt/x),kh=HK(s),key=s.hr+'/'+k+'/'+s.resp+s.v.resp+M(s,'hr')+M(s,'resp'),fresh=key!==vit.key;vit.key=key;
  // a different exam is a different infant: start from its own values, not from where the last one left off
  if(fresh)spo2=spT=s.resp==2?96.5:s.resp==3?96:[97.5,98,97.5,96.5,95.5][k];
  // saturation: during a pause it starts to fall after a second and a half and goes on falling until a little after
@@ -1246,11 +1267,11 @@ function vitals(s,t,dt){const k=LOCK(s),pb=s.resp==2?pbAt(t):null,ex=x=>1-Math.e
  else if(s.hr==2){ // bradycardia; the occasional rise above 120 comes by itself every half minute or so, and with arousal in a lethargic infant
   const b=[90,90,90,88,85][k];if(fresh)hrNow=b;
   tg=mix(b,128,Math.max(sm(Math.sin(6.283*t/41+.6*Math.sin(6.283*t/67)),.95,.985),k==3?vit.br:0))+(k<3?4*vit.cry:0);hv=[3,2.5,3,2.2,1][k]}
- else{const b=[140,170,166,124,116][k];if(fresh)hrNow=b;tg=b+[30,0,18,0,0][k]*vit.cry+[8,6,6,12,0][k]*vit.br+10*vit.m1;hv=[5,2.5,3,2.2,.8][k]}
+ else{const b=[140,170,166,124,116][kh];if(fresh)hrNow=b;tg=b+[30,0,18,0,0][kh]*vit.cry*(kh||k!=2?1:.45)+[8,6,6,12,0][kh]*vit.br+10*vit.m1;hv=[5,2.5,3,2.2,.8][kh]}
  if(spo2<93)tg-=(s.hr==1&&(k==1||k==2)?.3:s.hr==1&&k==4?.6:.9)*(93-spo2); // the heart slows as the saturation falls
  if(s.hr==3&&fresh)hrNow=tg;else hrNow+=(tg-hrNow)*ex(s.hr==3?1:tg>hrNow?1.2:s.hr==2?1.8:3);
- const hr=Math.max(s.hr==1?(k==1||k==2?161:104):64,hrNow+hv*(.55*Math.sin(.9*t+1)+.3*Math.sin(.37*t+2)+.25*Math.sin(2.3*t))),
-  rr=s.resp==3?40:pb?(pb[2]?0:Math.round(53+2*Math.sin(.5*t))):Math.round(60*BRF[k]*(1+.03*Math.sin(.31*t)));
+ const hr=Math.min(s.hr==1&&!M(s,'hr')?159:999,Math.max(s.hr==1?(M(s,'hr')?162:104):64,hrNow+hv*(.55*Math.sin(.9*t+1)+.3*Math.sin(.37*t+2)+.25*Math.sin(2.3*t)))),
+  rr=s.resp==3?40:pb?(pb[2]?0:Math.round(53+2*Math.sin(.5*t))):Math.round(60*BRF[RK(s)]*(1+.03*Math.sin(.31*t)));
  return{hr,rr,pat:s.resp==3?(s.v.resp=='a'?'vent + own':'vent only'):pb?(pb[2]?'pause':'periodic'):vit.cry?'crying':rr>60?'rapid':'regular'}}
 
 /* ---------- pupil close-up ---------- */
@@ -1341,7 +1362,7 @@ stripButton.onclick=()=>{
 // advance with a natural-sounding voice (audio/<hash of the sentence>.mp3); a sentence with no recording, or a copy of
 // the page without its audio folder, falls back to the device's own speech voice. Each text is read once; a change of
 // exam or step starts afresh, and the full exam waits for the reading to finish before it moves on.
-const NARR_CLIPS=new Set('014ac399 5768cd30 20d28512 d72b52a2 0ce2e609 3fd88a7a f3f518b3 65c70b36 73d41ea7 0ab80f3e 1d14df83 f0dff538 d38693b9 6fecc3a4 393ca84a 4c6f83f1 cc6827f2 73951273 0c6e69c2 e351cb43 ba218561 a13957dc 3b5346c9 cfb9fda2 2a2ba54b 7f2041d6 0e0545fa e529fc6a 7db647cf a1f5331d af5b67b6 a55ae0e9 e5a82ae2 4fa4e369 13e04815 c78f5145 caf73289 41740f26 5089e786 c858c110 3b9ce654 9c74ce09 ee7ad93b 608f08e1 7cae7164 5fb9bbbc ace365cc 36a8c773 5c695e7b 8d0607e6 87e667db 31b4d55c fe4a1ab0 3ca3fd4b 05c5242c 0be1c92b 48e8648a c8fe6976 d6a59139 7dbdb70e 52e483d6 dc6d853e 4a5e9102 e2e0422e ba9183ee 641ef7df edfb7c76 30f1ce1d f910604c f9a6f924 2f4fbdfd 9251d3ef cc6234d7 98de7cc9 1951b758 fd5037de 6bec007f a4a51461 043ae1ea b82c7ee0 81b43171 df7b2b25 9d8a7e51 8e4a4ac5 2de8bbe9 6779868b 8adcca0d db98b1eb 0a191b39 f2d89055 5f7ac981 ddc03891 77b21445 a13a7bbd 38c45671 edc0e9ad 596653a3 872a282d c9c93f67 9847c03d 12b5f1db c53331dd c2d6f556 e0bcf693 8bca65f7 08cc4f78 e622313a 1670813e 7ce5ea63 aa591194 8aca9a99 26816d6a 72ad25ef f451bec0 f7fc5211 5c1f90eb d1f7202c 4aa9ad4a 014b2619 a7bab1b9 d13cc85e f7964da8 e3df35d3 eeddb717 d87212e8 02f14956 66e9cf55 51b1d065 ca28d54a f63b2884 a71fa58f fdbe3513 f0505804 8c8f87b2 5aa3f1b1 979354ad 4287e314 5e3a04fd cf884a12 267e9af8 8370c0df 3612bbc2 e60a1fc5 e5185e05 f649f75c 8d2c52b5 ebb075ea 30e57206 719f3b5d 32b21620 e1afd0ff'.split(' '));
+const NARR_CLIPS=new Set('014ac399 014b2619 02f14956 043ae1ea 05c5242c 08cc4f78 0a191b39 0ab80f3e 0be1c92b 0c60679f 0c6e69c2 0ce2e609 0d46a6ac 0e0545fa 0ee65990 10714431 12b5f1db 13e04815 18c2beb0 1951b758 1d14df83 20d28512 267e9af8 28a52f7a 2a2ba54b 2c94039d 2de8bbe9 2f4fbdfd 30e57206 30f1ce1d 31b4d55c 32b21620 3612bbc2 36a8c773 38c45671 38fc9469 393ca84a 3b5346c9 3b9ce654 3ca3fd4b 3fd88a7a 41740f26 4287e314 48a673c9 48e8648a 4a5e9102 4aa9ad4a 4c6f83f1 4fa4e369 5089e786 51b1d065 52e483d6 5768cd30 596653a3 5aa3f1b1 5c1f90eb 5c695e7b 5e3a04fd 5f7ac981 5fb9bbbc 608f08e1 61ef9418 63048e3e 641ef7df 65c70b36 66e9cf55 6779868b 6ad4976c 6bec007f 6fecc3a4 70844f2e 719f3b5d 73951273 73d41ea7 7645bf73 77b21445 79c9bcfc 7a42ef5f 7bd1457a 7cae7164 7d93252d 7db647cf 7dbdb70e 7f2041d6 81b43171 833de200 8370c0df 872a282d 87e667db 8adcca0d 8c8f87b2 8ca843e3 8d0607e6 8d2c52b5 8e4a4ac5 9251d3ef 979354ad 97dd7352 9847c03d 98de7cc9 9c74ce09 9d8a7e51 a13957dc a13a7bbd a1f5331d a4a51461 a55ae0e9 a71fa58f a7bab1b9 acccbcbf ace365cc af5b67b6 b82c7ee0 b85a26f5 ba218561 ba9183ee c2d6f556 c53331dd c78f5145 c858c110 c8fe6976 c9c93f67 ca28d54a caf73289 cc6234d7 cc6827f2 cf884a12 cfb9fda2 d0a56b24 d13cc85e d1f7202c d38693b9 d6a59139 d6ad972b d72b52a2 d825b674 d87212e8 db98b1eb dc6d853e dd24101a ddc03891 df7b2b25 e0bcf693 e1afd0ff e2e0422e e351cb43 e3df35d3 e5185e05 e529fc6a e5a82ae2 e60a1fc5 e622313a e778baa1 ebb075ea edc0e9ad edfb7c76 ee7ad93b eeddb717 f0505804 f0dff538 f2d89055 f3f518b3 f63b2884 f649f75c f7964da8 f7afbdf5 f7fc5211 f910604c f9a6f924 faf1e9b0 fd5037de fdbe3513 fe4a1ab0'.split(' '));
 const hasSynth='speechSynthesis' in window&&typeof SpeechSynthesisUtterance=='function',canSpeak=typeof Audio=='function'||hasSynth;
 const NARR={on:true,primed:false,unlocked:!!(navigator.userActivation&&navigator.userActivation.hasBeenActive),said:new Set(),queue:[],exam:'',step:'',busy:false,noAudio:typeof Audio!='function',tok:0,audio:null,at:0};
 const narrHash=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
@@ -1397,14 +1418,14 @@ addEventListener('pagehide',()=>{try{narrReset()}catch(e){}});
 /* ---------- captions ---------- */
 function caption(s,tau){const q=quiz&&!quiz.checked,c=(t,f,h)=>`<b>${t}</b> ${q?h:f}`,T=TONE(s);
  if(step==='observe'&&!auto&&touchState?.kind!=='foot')return c('Observation.',touchState?.kind==='cheek'?'Watch for a head turn and mouth movement. Cheek touch is an unscored demonstration.':touchState?.kind==='palm'?'Watch the individual fingers close and release. This demonstration is unscored.':'Watch the baby at rest before applying a stimulus. Compare the posture and spontaneous movement on both sides.','Watch the baby at rest. Compare both sides and assess the response to a foot stimulus.');
- if(step=='observe')return c('Observation.','A stimulus to the sole tests arousal: '+['a prompt response (alert'+(s.v.loc=='hyper'?', hyperalert and jittery':s.v.loc=='irrit'?', irritable, jittery and crying':'')+').','a delayed but complete response (lethargic).','no arousal and no movement (stupor or coma).'][s.loc-1]+' Spontaneous activity is '+(s.loc==3?'absent':['normal','decreased','absent'][s.act-1])+'; posture is '+(s.post==1?'flexed':s.post==2?{distal:'strong distal flexion',ext:'complete extension',frog:'frog-legged'}[s.v.post]:s.v.post=='decort'?'decorticate':'decerebrate')+'.','Watch arousal to the sole flick, spontaneous movement, resting posture, colour and the monitor.');
+ if(step=='observe')return c('Observation.','A stimulus to the sole tests arousal: '+['a prompt response (alert'+(s.v.loc=='hyper'?', hyperalert and jittery':s.v.loc=='irrit'?', irritable, jittery and crying':'')+').','a delayed but complete response (lethargic).','no arousal and no movement (stupor or coma).'][s.loc-1]+' Spontaneous activity is '+(s.loc==3?'absent':M(s,'act')?'slightly decreased':['normal','decreased','absent'][s.act-1])+'; posture is '+(s.post==1?(M(s,'post')?'flexed, with mild flexion of the fingers and wrists':'flexed'):s.post==2?{distal:'strong distal flexion',ext:'complete extension',frog:'frog-legged'}[s.v.post]:s.v.post=='decort'?'decorticate':'decerebrate')+'.','Watch arousal to the sole flick, spontaneous movement, resting posture, colour and the monitor.');
  if(step=='tone'){const nr=' No recoil, so the examiner returns the limb.';
-  if(tau<5)return c('Tone, scarf sign: one hand nudges the elbow toward the midline and tries to carry it across.',['The elbow reaches the midline but does not cross it, then recoils (normal).','The elbow crosses the midline with little resistance (hypotonia).'+nr,'The arm wraps across like a scarf with no resistance (flaccid).'+nr,'The arm barely moves (rigid).'][T],'Where does the elbow stop relative to the dashed midline, and does the arm recoil?');
-  if(tau<10)return c('Tone, popliteal angle: one hand holds the knee on the abdomen, the other extends the leg from behind the ankle.',['About 90°, with recoil (normal).','Wide, about 140° (hypotonia).'+nr,'The knee extends fully, about 180° (flaccid).'+nr,'The knee will not extend (rigid).'][T],'Read the angle in the side view; does the leg recoil?');
-  return c('Tone, heel to ear: one hand steadies the pelvis on the nappy; the other straightens the leg and draws the foot toward the same-side ear.',['The knee straightens and the heel passes the umbilicus before the leg recoils (normal).','The heel travels up the chest (hypotonia).'+nr,'The heel moves close to the ear with no resistance (flaccid).'+nr,'The leg cannot be lifted (rigid).'][T],'How far does the foot travel, and does the leg recoil?')}
- if(step=='suck')return c((s.resp===3?'Isolated reflex demonstration (airway equipment hidden). ':'')+(suckTool=='finger'?'Suck with a gloved finger.':'Suck with a soother.'),['Vigorous, rhythmic sucking.','Weak, poorly sustained suck with occasional biting.','No suck.'][s.suck-1],'Judge the strength and rhythm of sucking.');
- if(step=='moro')return c('Moro. The head and shoulders move down briefly with support maintained.',['Complete: arms abduct and extend with hands opening, then adduct and flex; the infant may cry.','Incomplete: partial abduction only.','Absent: no response.'][s.moro-1],'Watch the arms and hands after the release.');
- return c('Pupils: penlight to each eye.',s.pup==1?'Normal size with brisk constriction.':s.pup==2?'Constricted, still reacting.':{fixed:'Dilated and non-reactive.',skew:'Skew deviation of the eyes.',var:'Unequal in size and non-reactive.'}[s.v.pup]||'Dilated and non-reactive.','Use the close-up below the baby.')}
+  if(tau<5)return c('Tone, scarf sign: one hand nudges the elbow toward the midline and tries to carry it across.',['The elbow reaches the midline but does not cross it, then recoils (normal).','The elbow crosses the midline with little resistance (hypotonia).'+nr,'The arm wraps across like a scarf with no resistance (flaccid).'+nr,'The arm barely moves (rigid).','The elbow stops short of the midline, at about the nipple line, and recoils briskly (slightly increased tone, mild).'][T],'Where does the elbow stop relative to the dashed midline, and does the arm recoil?');
+  if(tau<10)return c('Tone, popliteal angle: one hand holds the knee on the abdomen, the other extends the leg from behind the ankle.',['About 90°, with recoil (normal).','Wide, about 140° (hypotonia).'+nr,'The knee extends fully, about 180° (flaccid).'+nr,'The knee will not extend (rigid).','Tight, clearly under 90°, with brisk recoil (slightly increased tone, mild).'][T],'Read the angle in the side view; does the leg recoil?');
+  return c('Tone, heel to ear: one hand steadies the pelvis on the nappy; the other straightens the leg and draws the foot toward the same-side ear.',['The knee straightens and the heel passes the umbilicus before the leg recoils (normal).','The heel travels up the chest (hypotonia).'+nr,'The heel moves close to the ear with no resistance (flaccid).'+nr,'The leg cannot be lifted (rigid).','The knee resists straightening and the heel stops short of the umbilicus, then the leg recoils briskly (slightly increased tone, mild).'][T],'How far does the foot travel, and does the leg recoil?')}
+ if(step=='suck')return c((s.resp===3?'Isolated reflex demonstration (airway equipment hidden). ':'')+(suckTool=='finger'?'Suck with a gloved finger.':'Suck with a soother.'),M(s,'suck')?'Weak but rhythmic suck, without biting (mild).':['Vigorous, rhythmic sucking.','Weak, poorly sustained suck with occasional biting.','No suck.'][s.suck-1],'Judge the strength and rhythm of sucking.');
+ if(step=='moro')return c('Moro. The head and shoulders move down briefly with support maintained.',M(s,'moro')?'Low threshold: the full response fires as the head is only just lifted, before the release, and it is brisk and jittery (mild).':['Complete: arms abduct and extend with hands opening, then adduct and flex; the infant may cry.','Incomplete: partial abduction only.','Absent: no response.'][s.moro-1],'Watch the arms and hands after the release.');
+ return c('Pupils: penlight to each eye.',M(s,'pup')?'Dilated, with brisk constriction to light (mydriasis, mild).':s.pup==1?'Normal size with brisk constriction.':s.pup==2?'Constricted, still reacting.':{fixed:'Dilated and non-reactive.',skew:'Skew deviation of the eyes.',var:'Unequal in size and non-reactive.'}[s.v.pup]||'Dilated and non-reactive.','Use the close-up below the baby.')}
 
 /* ---------- animation loop ---------- */
 let ampNow=0,cryNow=0,poseNow=0,easedAt=-1e9; // eased movement levels of the main picture (see 'amp' below)
@@ -1474,7 +1495,7 @@ function animateExam(s,step,t,tau,T,coma){
  const probe=palm?sm(since,.06,.61)-sm(since,2.86,3.4):0;
  const grip=palm?(sm(since,.61,.91)-sm(since,2.38,2.92))*response:0;
  const base=POSE[s.post==1?'normal':s.post==3?(s.v.post=='decort'?'decort':'decer'):(POSE[s.v.post]?s.v.post:'distal')];
- let f=coma?0:[1,.3,0][s.act-1];if(s.post==3||T==3)f*=.12;
+ let f=coma?0:M(s,'act')?.68:[1,.3,0][s.act-1];if(s.post==3||T==3)f*=.12;
  let br=0,eyeO=[1,.16,0][s.loc-1],cry=false,jit=0,stim=step=='observe'?sm(tau,.6,.95)-sm(tau,1.3,1.6):0;
  if(step=='observe'){if(s.loc==1)br=sm(tau,1.05,1.2)-sm(tau,2.8,3.8);else if(s.loc==2){br=sm(tau,2.7,3.5)-sm(tau,5.2,6.4);eyeO=.16+.62*br}}
  if(s.loc==1){if(s.v.loc=='hyper'){eyeO=1.25;jit=s.act===3?0:1;const blink=(t+.47*Math.sin(.56*t)+1)%8.7;eyeO*=1-sm(blink,0,.07)+sm(blink,.09,.20)}else if(s.v.loc=='irrit'){cry=Math.sin(t*.8)>-.75;jit=s.act===3?0:1}if(s.v.loc!='hyper'){const blink=(t+.29*Math.sin(t*.83)+1.1)%4.67;eyeO*=1-sm(blink,0,.091)+sm(blink,.124,.271)}}
@@ -1531,13 +1552,16 @@ function animateExam(s,step,t,tau,T,coma){
   if(ph==0)nudge=Math.max(0,Math.sin(6.283*1.5*u))*sm(u,.9,1.2)*(1-sm(u,2.9,3.4))}
  let support=0,drop=0;
  if(step=='moro'){
-  const start=sm(tau,1.285,1.59);
+  // mild: a low threshold. The response fires while the head is only being lifted, before it is released, and is brisk
+  // and tremulous; the arms are still out when the release comes.
+  const mm=M(s,'moro'),start=mm?sm(tau,.6,.8):sm(tau,1.285,1.59);
   m1=s.moro===1?start*(1-sm(tau,3.55,4.45)):s.moro===2?.47*start*(1-sm(tau,2.22,3.65)):0;
-  m2=s.moro===1?sm(tau,1.96,2.66)*(1-sm(tau,3.55,4.45)):0;
+  m2=s.moro===1?sm(tau,mm?1.9:1.96,mm?2.5:2.66)*(1-sm(tau,3.55,4.45)):0;
+  if(mm&&!coma)tremor=Math.max(tremor,.85*(sm(tau,.62,.8)-sm(tau,3.9,4.6)));
   support=sm(tau,.31,.98)-sm(tau,1.19,1.35);
   drop=sm(tau,1.19,1.35)-sm(tau,1.35,1.87);
   ty=-1.6*support+.65*drop;hold=sm(tau,.04,.4)-sm(tau,2.24,2.94);
-  if(s.moro===1&&s.loc===1&&tau>1.81&&tau<4.25)cry=true
+  if(s.moro===1&&s.loc===1&&tau>(mm?.9:1.81)&&tau<4.25)cry=true
  }
  const sz=s.seiz?Math.pow(1-(t*2.6%1),3):0;if(s.seiz){eyeO=.04;cry=false}
  const out={};
@@ -1562,7 +1586,7 @@ function animateExam(s,step,t,tau,T,coma){
    nz=(f,p)=>.5*Math.sin(f*tt+p)+.3*Math.sin(f*1.618*tt+2.1*p+1)+.2*Math.sin(f*2.414*tt+3.3*p+2),
    // focus: the activity drifts between the arms (toward 1) and the legs (toward 0)
    focus=.5+.62*nz(.41,6.2),part=x=>floor+(1-floor)*sm(x,.15,.95);
- const bout=s.act==1?.55+(1-.55)*sm(.5+.5*nz(.23,7.1),.2,.8):.9; // the whole baby waxes and wanes
+ const b0=M(s,'act')?.28:.55,bout=s.act==1?b0+(1-b0)*sm(.5+.5*nz(.23,7.1),.2,.8):.9; // the whole baby waxes and wanes
  // Quieter while being handled for tone and suck, and quieter still while the head is held for the Moro, so that
  // the reflex (or its absence) is not confused with the baby's own movement.
  const calm=step==='observe'||step==='pupils'?1:step==='moro'?.15:.3;
@@ -1666,6 +1690,7 @@ function animateExam(s,step,t,tau,T,coma){
    if(base.el<-90){p.el+=70*EA+5*HA;p.sh+=24*EA+13*QA+9*aA*nz(.8,6+i);p.roll+=44*QA+7*HA;p.open=mix(p.open,.7,Math.min(1,1.2*EA))}
    else{p.el=mix(p.el,Math.max(-150,p.el-40),EA);p.sh+=9*QA;p.roll+=18*QA}
    p.wr+=11*aA*nz(1.3,2.2+7*i);p.open+=.12*aA*(.5+.5*nz(1.1,3.3+i))}
+  if(M(s,'post')&&!m1){p.open=Math.min(p.open,.08);p.wr+=WRM}
   if(i==0&&sc){const g=SCARF[T];const release=p.roll>0?Math.sin(Math.PI*sc):0;
    if(p.arm){p.scarf=sc;p.resistance=T}
    p.roll=mix(p.roll,-83,sc);p.sh=mix(p.sh,g.sh,sc);p.el=mix(mix(p.el,g.el,sc),-48,release);p.sx=g.sx*sc+1.8*nudge*sc;p.wr=mix(p.wr,0,sc);p.fa=mix(p.fa,1,sc);p.open=mix(p.open,.3,sc)}
@@ -1710,7 +1735,7 @@ function animateExam(s,step,t,tau,T,coma){
    p.open=mix(p.open,.96,prep*response);p.open=mix(p.open,.04,grip);
   }
   if(step==='moro'&&s.post===1&&s.moro===1){
-   guide([14,26,54,21,-101,.24,6],.86*(sm(tau,.31,1.01)-sm(tau,1.43,1.68)))
+   guide([14,26,54,21,-101,.24,6],.86*(M(s,'moro')?sm(tau,.31,.55)-sm(tau,.58,.78):sm(tau,.31,1.01)-sm(tau,1.43,1.68)))
   }
   if(m1||m2){
    const swing=s.moro===2?m1*(i?.86:1):m1,back=m1>0?m2/m1:0;
@@ -1720,12 +1745,12 @@ function animateExam(s,step,t,tau,T,coma){
     const gathered=[15,27,53,23,-102,.24,5],opened=[102,11,-73,14,-15,1,0];
     const progress=s.moro===1?1-back:.48;
     const target=gathered.map((x,j)=>mix(x,opened[j],progress));
-    target[3]+=24*Math.sin(Math.PI*progress);
+    target[3]+=(M(s,'moro')?36:24)*Math.sin(Math.PI*progress);
     guide(target,s.moro===1?swing:Math.min(1,swing/.47))
    }else armTo({roll:mix(46,-68,back),sh:mix(108,14,back),el:mix(-9,-121,back),wr:mix(2,-6,back),
      ua:1,fa:1,open:mix(s.moro===1?1:.47,.26,back)},swing);
    p.spread=Math.max(0,m1-m2);
-   const leg=.76*p.spread;
+   const leg=(M(s,'moro')?.98:.76)*p.spread;
    armTo({hip:26,kn:-42,ank:23,tl:.8,sl:.94},leg)
   }
   p.flutter=Array.from({length:4},(_,j)=>aA*nz(3.1+j*.18,3.3+i*1.5+j*.82));
@@ -1788,10 +1813,10 @@ function animateExam(s,step,t,tau,T,coma){
   const phase=(tau-a)*frequency;
   return (sm(tau,a,a+.12)-sm(tau,b-.15,b))*(.5-.5*Math.cos(2*Math.PI*phase))
  };
- const pulse=!suckOn||bite?0:s.suck===1?suckWave(.92,2.94,2.06)+suckWave(3.29,5.76,2.02):
+ const ms=M(s,'suck'),pulse=!suckOn||bite?0:ms?.58*suckWave(1.02,2.8,1.78)+.5*suckWave(3.35,5.6,1.7):s.suck===1?suckWave(.92,2.94,2.06)+suckWave(3.29,5.76,2.02):
     s.suck===2?.41*suckWave(1.15,2.31,1.54)+.26*suckWave(4.43,5.39,1.22):0;
  const open=sm(eyeO,.04,.94)*(1-Math.max(face,shut)),crying=aff>.48;
- const latch=suckOn&&s.suck!==3&&!bite?(sm(tau,.90,1.15)-sm(tau,5.6,5.9))*(s.suck===2?.44:1):root*.74;
+ const latch=suckOn&&s.suck!==3&&!bite?(sm(tau,.90,1.15)-sm(tau,5.6,5.9))*(s.suck===2?.44:ms?.72:1):root*.74;
  const bob=-4.1*support+2.55*drop+.18*rs;
  if(isMain){vit.cry=vent?0:aff;vit.br=br;vit.m1=m1}
  E.drawBody(out,rs,{shift:roll*.82,bob,gaze:gz,open,cry:crying,affect:face,latch,
@@ -1807,7 +1832,7 @@ function animateExam(s,step,t,tau,T,coma){
  const opening=oral?sm(tau,.35,.60)-sm(tau,6.03,6.28):0;
  const mxLip=200+.64*roll+.69*gz;
  const myLip=159+HDY-24.23*HS+bob+.95*pulse;
- const seal=inside*(s.suck===1?1:s.suck===2?.44:0);
+ const seal=inside*(s.suck===1?(ms?.72:1):s.suck===2?.44:0);
  const squeeze=bite?.74:1-.09*pulse-.17*seal,ang=-47-3*approach+1.16*pulse,fingerScale=.75;
  show(E.oralSeal,opening>.01&&!useS);show(E.lipEdge,opening>.01&&!useS);
  for(const e of [E.oralSeal,E.lipEdge]){
@@ -1964,8 +1989,8 @@ function rigSync(map,ty){const r=map.rig;if(!r)return;if(ty===undefined)ty=r.ty|
 const clips=[];
 const watchClips=new IntersectionObserver(entries=>{for(const entry of entries)entry.target.clipState.visible=entry.isIntersecting});
 document.querySelectorAll('.examClip').forEach((svg,index)=>{
- const {k,c}=svg.closest('.cell').dataset,level=Number(c),prefix='clip'+index+'_';
- const state=mk(KEYS.map(()=>1));state[k]=level;
+ const {k,c,m}=svg.closest('.cell').dataset,level=Number(c),mild=m==='1',prefix='clip'+index+'_';
+ const state=mk(KEYS.map(()=>1));state[k]=level;if(mild){if(k==='loc')state.v.loc='hyper';else state.m[k]=1}
  if(k==='loc'||k==='post')state.act=level;
  if(k==='act'&&level===3)state.loc=3;
  const mode=ITEMS.find(item=>item.k===k).step;
@@ -1974,7 +1999,7 @@ document.querySelectorAll('.examClip').forEach((svg,index)=>{
  svg.innerHTML=$('baby').innerHTML.replace(/id="/g,'id="'+prefix).replace(/url\(#([^)]+)\)/g,(ref,id)=>Object.hasOwn(E,id)?'url(#'+prefix+id+')':ref);
  svg.querySelectorAll('[id]').forEach(el=>map[el.id.slice(prefix.length)]=el);
  svg.querySelectorAll('.sk').forEach(el=>el.style.fill='url(#'+prefix+'dermis)');
- svg.querySelectorAll(".gv").forEach(el=>el.style.fill="url(#"+prefix+"GL)");map.portraitDetail=k==="loc"||k==="suck";mountRig(svg,map,prefix+'surface');const clip={svg,map,state,mode,k,visible:false,front:false};clips.push(clip);svg.clipState=clip;watchClips.observe(svg)
+ svg.querySelectorAll(".gv").forEach(el=>el.style.fill="url(#"+prefix+"GL)");map.portraitDetail=k==="loc"||k==="suck";mountRig(svg,map,prefix+'surface');const clip={svg,map,state,mode,k,mild,visible:false,front:false};clips.push(clip);svg.clipState=clip;watchClips.observe(svg)
 });
 mountRig($('baby'),E,'surface');const MAINRIG=E,rigAll=()=>{rigSync(MAINRIG);for(const c of clips)rigSync(c.map)};addEventListener('resize',rigAll);
 // Table thumbnails are drawn within a small time budget per frame, in rotation, so they can never stall the main baby.
@@ -1985,7 +2010,7 @@ $('tbl').addEventListener('pointerleave',()=>{hoverClip=null});
 function updateClips(t){
  const main=E,front=legFront,t0=performance.now(),n=clips.length,order=[];
  // A five-frame-per-second thumbnail can alias the tremor to a standstill.
- const focus=!quiz&&S.loc===1&&(S.v.loc==='hyper'||S.v.loc==='irrit')&&clips.find(c=>c.visible&&c.k==='loc'&&c.state.loc===1);
+ const focus=!quiz&&S.loc===1&&(S.v.loc==='hyper'||S.v.loc==='irrit')&&clips.find(c=>c.visible&&c.k==='loc'&&c.mild);
  if(focus)order.push(focus);
  if(hoverClip&&hoverClip.visible&&hoverClip!==focus)order.push(hoverClip);
  for(let i=0;i<n;i++){const c=clips[(clipCursor+i)%n];if(c!==hoverClip&&c!==focus)order.push(c)}
@@ -1999,7 +2024,8 @@ function updateClips(t){
   clip.last=t;
   const {state,mode,k}=clip;
   E=clip.map;legFront=clip.front;
-  if(['post','tone','loc','resp'].includes(k))state.v[k]=(!quiz&&S[k]===state[k])?S.v[k]:({post:'distal',tone:'a',loc:'alert',resp:'a'})[k];
+  if(['post','tone','resp'].includes(k))state.v[k]=(!quiz&&S[k]===state[k])?S.v[k]:({post:'distal',tone:'a',resp:'a'})[k];
+  if(k==='loc')state.v.loc=clip.mild?(!quiz&&M(S,'loc')?S.v.loc:'hyper'):'alert';
   if(k==='loc'&&state.loc===1){
    const crop=state.v.loc==='hyper'?'103 58 194 203':'123 33 154 149';
    if(clip.svg.getAttribute('viewBox')!==crop)clip.svg.setAttribute('viewBox',crop)
@@ -2024,11 +2050,11 @@ function frame(now){
  mainCost+=(performance.now()-c0-mainCost)*.1;if(++mainFrames>40&&mainCost>29&&mainScale>1.25){mainScale=mainScale>1.6?1.55:1.25;E.drawBody=null;mainFrames=0;mainCost=0}
  if(!document.body.classList.contains('bedside'))updateClips(t);
  // pupils
- const pt=step==='pupils'?tau:t%5,on=pt>1.4&&pt<3.4,pv=s.pup==3?s.v.pup:'',tg=s.pup==1?(on?4.6:9.5):s.pup==2?(on?3:4.3):pv=='var'?13:pv=='skew'?9.5:14,k=1-Math.exp(-dt/(s.pup==1?.12:.4));
+ const pt=step==='pupils'?tau:t%5,on=pt>1.4&&pt<3.4,pv=s.pup==3?s.v.pup:'',tg=M(s,'pup')?(on?6.6:12.6):s.pup==1?(on?4.6:9.5):s.pup==2?(on?3:4.3):pv=='var'?13:pv=='skew'?9.5:14,k=1-Math.exp(-dt/(s.pup==1?.12:.4));
  pupL+=(tg-pupL)*k;pupR+=((pv=='var'?6:tg)-pupR)*k;PE.ppL.setAttribute('r',pupL);PE.ppR.setAttribute('r',pupR);
  PE.piL.setAttribute('transform',`translate(${pv=='skew'?-3:0} ${pv=='skew'?-8:0})`);PE.piR.setAttribute('transform',`translate(${pv=='skew'?2:0} ${pv=='skew'?7:0})`);
  PE.pgL.setAttribute('opacity',on&&pt<2.4?.5:on?.2:0);PE.pgR.setAttribute('opacity',on&&pt>=2.4?.5:on?.2:0);
- const hid=quiz&&!quiz.checked;$('pcap').textContent=(on?'Light on':'Light off')+(hid?'':': '+(s.pup==1?'brisk constriction':s.pup==2?'small, reacting':pv=='skew'?'eyes skewed, no reaction':pv=='var'?'unequal, no reaction':'dilated, no reaction'));
+ const hid=quiz&&!quiz.checked;$('pcap').textContent=(on?'Light on':'Light off')+(hid?'':': '+(M(s,'pup')?'dilated, brisk constriction':s.pup==1?'brisk constriction':s.pup==2?'small, reacting':pv=='skew'?'eyes skewed, no reaction':pv=='var'?'unequal, no reaction':'dilated, no reaction'));
  // monitor
  const V=vitals(s,t,dt),hr=monitor(t,V.hr,rs);
  if(t-rhythm.updated>=.15||rhythm.updated<0||Number($('vHR').textContent)!==Math.round(hr)){rhythm.updated=t;$('vHR').textContent=Math.round(hr);$('vSP').textContent=Math.round(spo2);$('vSP').style.color=spo2<80?'#ff6b6b':'#5cc8ff';
