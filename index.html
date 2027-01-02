@@ -437,7 +437,7 @@ function render(){
   :`<button data-seiz aria-pressed="${S.seiz}">${S.seiz?'Clonic seizure: on':'Add clonic seizure'}</button><span>Rhythmic jerking that does not stop when the limb is held</span>`;
  renderSteps()}
 function startQuiz(){allow=new Set();pending=null;notes=[];quiz={order:QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5),i:0,pick:{},pm:{},checked:false,right:0,done:0};setStep('observe');render()}
-$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i==-2)return startQuiz();quiz=null;pi=i;notes=[];allow=new Set();pending=null;S=JSON.parse(JSON.stringify(PRESET[i].s));setStep('observe');render()};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;NARR.lastSt='';NARR.due=0;if(i==-2)return startQuiz();quiz=null;pi=i;notes=[];allow=new Set();pending=null;S=JSON.parse(JSON.stringify(PRESET[i].s));setStep('observe');render()};
 $('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s=='voice')narrToggle();else if(b.dataset.s=='tool'){suckTool=suckTool=='finger'?'soother':'finger';setStep('suck')}else if(b.dataset.s=='auto'){auto=!auto;setStep('observe',auto)}else setStep(b.dataset.s)};
 $('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.q=='check'){const s=view();quiz.checked=true;quiz.done++;if(stage(qState()).g==stage(s).g||KEYS.every(k=>qOK(s,k)))quiz.right++}
@@ -450,7 +450,7 @@ let pendM=null;
 const tidyM=()=>{if(!S.m)S.m={};KEYS.forEach(k=>{if(S[k]!=1||k=='loc')delete S.m[k]})};
 function pickCell(el,vbtn){const k=el.dataset.k,c=+el.dataset.c,m=+el.dataset.m,it=ITEMS.find(i=>i.k==k);
  if(quiz){if(!quiz.checked){quiz.pick[k]=c;quiz.pm[k]=c==1?m:0;render()}return}
- pi=-1;pendM=null;
+ pi=-1;pendM=null;NARR.due=performance.now()+1200;
  if(k=='loc'&&c==1)pick(k,c,vbtn?vbtn.dataset.v:m?(S.loc==1&&S.v.loc!='alert'?S.v.loc:'hyper'):'alert');
  else pick(k,c,vbtn&&vbtn.dataset.v);
  if(k!='loc'&&c==1){if(pending)pendM={k,m};else if(S[k]==1){if(!S.m)S.m={};S.m[k]=m}}
@@ -1380,7 +1380,7 @@ function narrSpeak(txt){const tok=++NARR.tok,parts=narrSplit(txt);let i=0;NARR.b
     back=()=>{if(tok===NARR.tok&&!done){done=true;NARR.noAudio=true;i--;next()}},
     // the browser refused to play because no tap has unlocked sound yet (iPhone): wait for the next tap and start over,
     // instead of falling back to the device's synthetic voice
-    locked=()=>{if(tok===NARR.tok&&!done){done=true;NARR.tok++;NARR.busy=false;NARR.primed=false;NARR.unlocked=false;NARR.queue.length=0;NARR.said.clear();NARR.exam=''}};
+    locked=()=>{if(tok===NARR.tok&&!done){done=true;NARR.tok++;NARR.busy=false;NARR.primed=false;NARR.unlocked=false;NARR.queue.length=0;NARR.said.clear();NARR.exam='';NARR.lastSt=''}};
    a.onended=go;a.onerror=back;a.src='audio/'+h+'.mp3';try{const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==='NotAllowedError')locked();else if(e&&e.name==='AbortError'){}else back()})}catch(e){back()}}
   else if(hasSynth){try{const u=new SpeechSynthesisUtterance(p.replace(/≈/g,'about ').replace(/°/g,' degrees')),v=narrVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.96;u.onend=u.onerror=go;speechSynthesis.speak(u);setTimeout(go,1800+95*p.length)}catch(e){go()}}
   else go()};
@@ -1392,7 +1392,7 @@ function narrSpeak(txt){const tok=++NARR.tok,parts=narrSplit(txt);let i=0;NARR.b
 const NARR_SILENCE='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMQAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCQAAAAAAAAANgmVDCFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
 function narrPrime(){if(NARR.primed||typeof Audio!='function'||NARR.busy)return;
  try{const a=NARR.audio||(NARR.audio=new Audio());a.onended=a.onerror=null;a.src=NARR_SILENCE;const pr=a.play();NARR.primed=true;if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==='NotAllowedError')NARR.primed=false})}catch(e){}}
-for(const ev of ['touchend','pointerup','click','keydown'])addEventListener(ev,()=>{narrPrime();if(!NARR.unlocked){NARR.unlocked=true;NARR.exam=''}},true);
+for(const ev of ['touchend','pointerup','click','keydown'])addEventListener(ev,()=>{narrPrime();if(!NARR.unlocked){NARR.unlocked=true;NARR.exam='';NARR.lastSt=''}},true);
 const narrBox=document.createElement('div'),narrPlain=html=>{narrBox.innerHTML=html;return narrBox.textContent.replace(/\s+/g,' ').trim()};
 // Keeps the exam in step with the narrator. Each part of the exam (a step, or one of the three tone manoeuvres) waits
 // at its start until the narrator begins its explanation, and at its end until the narrator has finished it. Only the
@@ -1407,12 +1407,17 @@ function narrHold(s,el){if(!NARR.on||!NARR.unlocked||!canSpeak||frozen||(step===
  return at>=0&&cyc>at?(cyc-at)*1000:0}
 function narrTick(){if(!NARR.on||!NARR.unlocked||!canSpeak)return;
  const ex=JSON.stringify(view())+(quiz?quiz.i+'/'+quiz.checked:'');
- if(ex!==NARR.exam){NARR.exam=ex;NARR.step=step;narrReset();const st=($('stg').textContent+'. '+$('sub').textContent).trim();if(st.length>2){NARR.said.add(st);NARR.queue.push(st)}}
+ // While findings are being clicked one after another in the table, the narrator stops and waits until the scoring has
+ // paused for a moment (NARR.due, set by the table), then reads the exam as it now stands. The stage is read again only
+ // if it has changed; otherwise only the finding just chosen is explained.
+ if(ex!==NARR.exam){NARR.exam=ex;NARR.step=step;narrReset();NARR.stage=true}
  else if(step!==NARR.step){NARR.step=step;if(!auto)narrReset();else NARR.said.clear()}
+ if(performance.now()<(NARR.due||0))return;
+ if(NARR.stage){NARR.stage=false;const st=($('stg').textContent+'. '+$('sub').textContent).trim();if(st.length>2&&st!==NARR.lastSt){NARR.lastSt=st;NARR.said.add(st);NARR.queue.push(st)}}
  const txt=$('cap').textContent.replace(/\s+/g,' ').trim();
  if(txt&&!NARR.said.has(txt)){NARR.said.add(txt);NARR.queue.push(txt)}
  if(NARR.queue.length&&!NARR.busy&&performance.now()-NARR.at>280)narrSpeak(NARR.queue.shift())}
-function narrToggle(){narrPrime();NARR.unlocked=true;NARR.on=!NARR.on;NARR.exam='';narrReset();NARR.at=0;if(NARR.on)narrTick();renderSteps()}
+function narrToggle(){narrPrime();NARR.unlocked=true;NARR.on=!NARR.on;NARR.exam='';NARR.lastSt='';NARR.due=0;narrReset();NARR.at=0;if(NARR.on)narrTick();renderSteps()}
 addEventListener('pagehide',()=>{try{narrReset()}catch(e){}});
 
 /* ---------- captions ---------- */
