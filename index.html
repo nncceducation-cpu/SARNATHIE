@@ -1397,8 +1397,11 @@ const narrBox=document.createElement('div'),narrPlain=html=>{narrBox.innerHTML=h
 // Keeps the exam in step with the narrator. Each part of the exam (a step, or one of the three tone manoeuvres) waits
 // at its start until the narrator begins its explanation, and at its end until the narrator has finished it. Only the
 // manoeuvre waits: the infant goes on breathing and the monitor keeps running. Returns how long to hold back, in ms.
+// What the narrator reads from a caption. At the bedside: how the step is performed, then what it shows. On the scoring
+// sheet: only what it shows (the part after the bold heading), since the technique is taught at the bedside.
+const narrCap=html=>narrPlain(document.body.classList.contains('bedside')?html:html.replace(/<b>[\s\S]*?<\/b>/,''));
 function narrHold(s,el){if(!NARR.on||!NARR.unlocked||!canSpeak||frozen||(step==='observe'&&!auto))return 0;
- const P=PER[step],cyc=el%P,b=step==='tone'?5:P,p0=Math.floor(cyc/b)*b,p1=p0+b,txt=narrPlain(caption(s,p0+.1));let at=-1;
+ const P=PER[step],cyc=el%P,b=step==='tone'?5:P,p0=Math.floor(cyc/b)*b,p1=p0+b,txt=narrCap(caption(s,p0+.1));let at=-1;
  if(!NARR.said.has(txt)||NARR.queue.includes(txt))at=p0+.02;
  // a tone manoeuvre is held at its limit while the narrator explains it, and let go as the last sentence (what the
  // limb does on release) begins, so that the recoil is seen at its true speed while it is being described
@@ -1414,7 +1417,7 @@ function narrTick(){if(!NARR.on||!NARR.unlocked||!canSpeak)return;
  else if(step!==NARR.step){NARR.step=step;if(!auto)narrReset();else NARR.said.clear()}
  if(performance.now()<(NARR.due||0))return;
  if(NARR.stage){NARR.stage=false;const st=($('stg').textContent+'. '+$('sub').textContent).trim();if(st.length>2&&st!==NARR.lastSt){NARR.lastSt=st;NARR.said.add(st);NARR.queue.push(st)}}
- const txt=$('cap').textContent.replace(/\s+/g,' ').trim();
+ const txt=narrCap($('cap').innerHTML);
  if(txt&&!NARR.said.has(txt)){NARR.said.add(txt);NARR.queue.push(txt)}
  if(NARR.queue.length&&!NARR.busy&&performance.now()-NARR.at>280)narrSpeak(NARR.queue.shift())}
 function narrToggle(){narrPrime();NARR.unlocked=true;NARR.on=!NARR.on;NARR.exam='';NARR.lastSt='';NARR.due=0;narrReset();NARR.at=0;if(NARR.on)narrTick();renderSteps()}
